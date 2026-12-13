@@ -28,7 +28,12 @@
       "inference",
       "uncertain_hypothesis"
     ],
-    "confidence_values": ["high", "medium", "low", "unspecified"],
+    "confidence_values": [
+      "high",
+      "medium",
+      "low",
+      "unspecified"
+    ],
     "provenance_rule": "Do not add a domain claim as established knowledge without an identifiable source or explicit human attribution. Preserve uncertainty and disagreement."
   },
   "usage_constraints": [
@@ -37,5 +42,7 @@
     "A knowledge entry is not automatically a validated notation rule.",
     "Record which knowledge entry influenced each notation-system change or notation instance.",
     "Do not infer semantic meaning from pixel statistics alone."
-  ]
+  ],
+  "taxonomy_ref": "knowledge/painting-knowledge-taxonomy-v0.1.json",
+  "development_policy": "Start with cross-style task foundations, then material/technique and landscape-element knowledge, then style-specific knowledge, then reference-specific observations and feedback. This ordering is a project workflow choice, not a claim about historical priority or universal artistic structure."
 }
