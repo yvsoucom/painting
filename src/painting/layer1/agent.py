@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from painting.layer2.psr import PSRValidationError, validate_score
+from painting.layer2.psr import validate_score
 from painting.layer3.svg import InterpretationResult, SvgInterpreter
 
 
