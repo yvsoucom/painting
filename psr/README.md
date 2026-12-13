@@ -27,6 +27,16 @@ painting-psr validate examples/first-misty-landscape.psr.json
 painting-psr render examples/first-misty-landscape.psr.json --output first-misty-landscape.svg
 ```
 
+The fixed-rule Layer 1 baseline can author a score from a high-level task:
+
+```bash
+painting-agent run examples/tasks/misty-landscape.task.json \\
+  --score-output build/misty-landscape.psr.json \\
+  --svg-output build/misty-landscape.svg
+```
+
+This is a deterministic baseline, not autonomous notation engineering. See [Layer 1 documentation](../src/painting/layer1/README.md) and the [Layer 1 experiment](../experiments/layer1-rule-based-baseline.md).
+
 Alternatively, render the example:
 
 ```bash
