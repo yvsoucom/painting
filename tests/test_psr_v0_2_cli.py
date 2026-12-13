@@ -21,7 +21,7 @@ class PSR02CLITests(unittest.TestCase):
             self.assertIn("<svg", svg)
             self.assertIn('data-id="central-ridge-ink"', svg)
             self.assertIn('data-id="shore-tree-trunk"', svg)
-            self.assertEqual(svg.count("<polygon"), 9)
+            self.assertEqual(svg.count("<polygon"), 13)
 
     def test_cli_rejects_psr_01_score(self):
         with tempfile.TemporaryDirectory() as directory:
