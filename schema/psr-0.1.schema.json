@@ -187,7 +187,91 @@
               }
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "enum": [
+                    "polyline",
+                    "polygon"
+                  ]
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "required": [
+                    "points"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "geometry": {
+                  "required": [
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "polygon"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "properties": {
+                    "points": {
+                      "minItems": 3
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "primitive": {
+                  "const": "polyline"
+                }
+              },
+              "required": [
+                "primitive"
+              ]
+            },
+            "then": {
+              "properties": {
+                "style": {
+                  "properties": {
+                    "fill": {
+                      "const": null
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       }
     }
   }
