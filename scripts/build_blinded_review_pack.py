@@ -1,4 +1,5 @@
 """Build a blinded, checksum-verified reviewer package from acquired Met images."""
+# Reviewer-facing output is catalog-blinded; it is not guaranteed anonymous.
 from __future__ import annotations
 import argparse, hashlib, json, zipfile
 from pathlib import Path
