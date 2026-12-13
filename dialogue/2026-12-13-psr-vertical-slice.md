@@ -74,3 +74,18 @@ A second CI run (run 87) passed the earlier CLI import and compatibility tests. 
 ### Hosted CI verification completed
 
 The corrected code passed hosted GitHub Actions run 91 on commit `416f3e0d8131a91fe2bfdca55d0c674c34e94647`. GitHub Actions ran the complete unittest discovery command on Python 3.11: **32 tests ran, all passed**. This includes the Layer 3 registry, compatibility checks, two-resource execution, failure isolation, and Layer 1 multi-output tests. This confirms the engineering test suite, not the research hypotheses about AGI.
+
+
+## 2026-12-13 — First constrained notation-engineering cycle
+
+The user asked to continue autonomous development and save this discussion. Work remains on `research/unh-three-layer-foundation`; `main` remains the baseline.
+
+Reviewed the current PSR 0.1 validator and Layer 1 task authoring. Identified a concrete representational limitation: PSR 0.1 has four geometric primitives and a single constant `stroke_width` per operation, so it cannot directly express variable-pressure brushwork.
+
+Implemented a bounded notation-engineering baseline in `src/painting/layer1/notation_engineering.py`. It identifies one explicitly catalogued gap (`variable_pressure_brushwork`), proposes a PSR 0.2 `brush_stroke` primitive, and validates a candidate contract and sample operation. The candidate uses ordered normalized points and one normalized pressure value per point. Unknown gap classes remain unresolved. The candidate status is `validated_candidate_not_registered`; PSR 0.1 is not modified and PSR 0.2 is not yet registered.
+
+Added the proposal contract at `proposals/psr-0.2-brush-stroke/extension.json`, sample operation at `examples/proposals/brush-stroke-operation.json`, and tests for gap detection, unknown gaps, proposal generation, cardinality/range/style constraints, and end-to-end validation. Added the experiment report at `experiments/notation-engineering-psr-brush-stroke.md`.
+
+Research boundary: the detector and proposal strategy are explicit, hand-specified rules for one known feature. This is a working constrained proposal/validation cycle, not open-ended autonomous notation invention and not AGI evidence. The next engineering milestone is a separate PSR 0.2 profile/parser and a brush-stroke interpreter, followed by visual comparisons against reference brush marks.
+
+Test status at time of this entry: the new hosted workflow run has not yet completed; do not claim the expanded test suite passes until a successful Actions run is observed.
