@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -78,7 +79,7 @@ def load_candidate_artifact(
 
     candidate_image_dir = Path(candidate_image_dir)
     candidate_image_dir.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(__import__("io").BytesIO(nested_bytes)) as inner:
+    with zipfile.ZipFile(io.BytesIO(nested_bytes)) as inner:
         if CANDIDATE_MANIFEST not in inner.namelist():
             raise ValueError(f"nested archive is missing {CANDIDATE_MANIFEST}")
         manifest = _read_json(inner.read(CANDIDATE_MANIFEST), CANDIDATE_MANIFEST)
@@ -88,7 +89,7 @@ def load_candidate_artifact(
 
         for item in manifest["items"]:
             relative = _safe_archive_path(item.get("local_path", ""))
-            if relative.parts[0] != "data" or relative.parts[1] != "reference_images_v0.2":
+            if len(relative.parts) < 3 or relative.parts[0] != "data" or relative.parts[1] != "reference_images_v0.2":
                 raise ValueError(f"candidate image path is outside the expected image directory: {relative}")
             if relative.as_posix() not in inner.namelist():
                 raise ValueError(f"candidate image is missing from artifact: {relative}")
