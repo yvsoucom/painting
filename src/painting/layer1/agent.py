@@ -43,7 +43,7 @@ class RuleBasedLandscapeAgent:
 
     supported_elements = {"mountain", "water", "tree", "sun"}
 
-    def __init__(self, interpreters: list[SvgInterpreter] | None = None):
+    def __init__(self, interpreters: list[Any] | None = None):
         self.interpreters = interpreters or [SvgInterpreter(), SceneGraphInterpreter()]
 
     def analyze_task(self, task: dict[str, Any]) -> dict[str, Any]:
