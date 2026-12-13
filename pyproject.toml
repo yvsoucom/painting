@@ -7,6 +7,9 @@ name = "unh-painting"
 version = "0.1.0"
 description = "Experimental three-layer painting notation research prototype"
 requires-python = ">=3.10"
+
+[project.scripts]
+painting-psr = "painting.cli:main"
 license = { text = "MIT" }
 
 [tool.setuptools.packages.find]
