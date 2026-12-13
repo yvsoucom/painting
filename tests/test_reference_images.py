@@ -25,6 +25,10 @@ class ReferenceImageTests(unittest.TestCase):
         }
         return path, {"dataset_id": "test", "version": "0.1", "items": [item]}
 
+    def test_empty_manifest_is_rejected(self):
+        with self.assertRaises(ValueError):
+            verify_reference_manifest({"items": []})
+
     def test_manifest_integrity_reports_dimensions_and_digest(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
