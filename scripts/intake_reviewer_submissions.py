@@ -26,16 +26,17 @@ def intake_submissions(submission_paths: list[Path], manifest_path: Path, output
     existing_ids = {item["reviewer_id"] for item in existing["submissions"]}
     if existing_ids.intersection(reviewer_ids):
         raise ValueError("one or more reviewer IDs have already been received")
+    for reviewer_id in reviewer_ids:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", reviewer_id):
+            raise ValueError("reviewer_id must contain only letters, numbers, underscore, or hyphen")
+        if (output_dir / (reviewer_id + ".json")).exists():
+            raise ValueError(f"submission file already exists for {reviewer_id}")
     accepted_at = datetime.now(timezone.utc).isoformat()
     new_items = []
     for source_path, raw, record in raw_records:
         reviewer_id = record["reviewer_id"]
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", reviewer_id):
-            raise ValueError("reviewer_id must contain only letters, numbers, underscore, or hyphen")
         target_name = reviewer_id + ".json"
         target = output_dir / target_name
-        if target.exists():
-            raise ValueError(f"submission file already exists for {reviewer_id}")
         digest = hashlib.sha256(raw).hexdigest()
         target.write_bytes(raw)
         new_items.append({
