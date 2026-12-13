@@ -21,7 +21,7 @@ class PSRValidationError(ValueError):
 
 
 def _number(value: Any, name: str, minimum: float, maximum: float, *, exclusive_min: bool = False) -> None:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or (isinstance(value, float) and not math.isfinite(value)):
         raise PSRValidationError(f"{name} must be a finite number")
     if (value <= minimum if exclusive_min else value < minimum) or value > maximum:
         op = ">" if exclusive_min else ">="
@@ -75,10 +75,10 @@ def validate_score(score: Any) -> dict[str, Any]:
         if identifier in seen:
             raise PSRValidationError(f"duplicate operation id: {identifier}")
         seen.add(identifier)
-        if op["role"] not in ROLES:
+        if not isinstance(op["role"], str) or op["role"] not in ROLES:
             raise PSRValidationError(f"{prefix}.role is unsupported")
         primitive = op["primitive"]
-        if primitive not in PRIMITIVES:
+        if not isinstance(primitive, str) or primitive not in PRIMITIVES:
             raise PSRValidationError(f"{prefix}.primitive is unsupported")
         geometry = op["geometry"]
         if not isinstance(geometry, dict):
