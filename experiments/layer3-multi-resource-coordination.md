@@ -17,9 +17,9 @@ Can Layer 1 plan one notation instance and coordinate multiple independently dec
 
 ## Test coverage added
 
-The new tests cover registry discovery, duplicate registration, missing output capability, primitive incompatibility, two-resource execution, partial failure, total failure, empty requirements, Layer 1 dual-output execution, single-output execution, and rejection of unknown output formats.
+The new tests cover registry discovery, duplicate registration, missing output capability, notation-version mismatch, primitive incompatibility, two-resource execution, partial failure, total failure, empty requirements, Layer 1 dual-output execution, single-output execution, and rejection of unknown output formats.
 
-The previous baseline had 21 locally passing tests. The 11 new tests have been committed, but this session has not yet established a local test run or a hosted GitHub Actions result for the combined suite. Therefore, the new suite is **not yet reported as passing**.
+The previous baseline had 21 locally passing tests. The 12 new tests have been committed, but this session has not yet established a local test run or a hosted GitHub Actions result for the combined suite. Therefore, the new suite is **not yet reported as passing**.
 
 ## Research interpretation
 
