@@ -13,8 +13,8 @@ from PIL import Image, UnidentifiedImageError
 
 
 def verify_reference_manifest(manifest: dict[str, Any], root: Path = Path(".")) -> dict[str, Any]:
-    if not isinstance(manifest, dict) or not isinstance(manifest.get("items"), list):
-        raise ValueError("manifest must contain an items array")
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("items"), list) or not manifest["items"]:
+        raise ValueError("manifest must contain a non-empty items array")
     seen_ids: set[str] = set()
     seen_paths: set[str] = set()
     seen_hashes: dict[str, str] = {}
@@ -105,11 +105,9 @@ def analyze_reference_image(path: Path, reference_id: str, grid_size: int = 4) -
         original_size = list(image.size)
         image.thumbnail((256, 256), Image.Resampling.LANCZOS)
         width, height = image.size
-        pixels = list(image.getdata())
+        pixels = list(image.tobytes())
     values = [p / 255.0 for p in pixels]
     dark = [v < 0.5 for v in values]
-    gx = max(1, width // grid_size)
-    gy = max(1, height // grid_size)
     grid = []
     block_means = []
     for row in range(grid_size):
