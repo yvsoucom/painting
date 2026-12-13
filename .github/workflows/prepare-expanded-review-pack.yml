@@ -1,0 +1,94 @@
+name: Prepare expanded blinded painting review pack
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/unh-three-layer-foundation
+    paths:
+      - knowledge/reference-candidates-met-v0.2.json
+      - knowledge/reference-set-v0.1.acquired.json
+      - scripts/acquire_met_references.py
+      - scripts/build_blinded_review_pack.py
+      - .github/workflows/prepare-expanded-review-pack.yml
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-expanded-review-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/unh-three-layer-foundation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package and image tooling
+        run: python -m pip install -e .
+      - name: Acquire six API-confirmed public-domain candidates
+        run: |
+          python scripts/acquire_met_references.py \
+            --manifest knowledge/reference-candidates-met-v0.2.json \
+            --download-dir data/reference_images_v0.2 \
+            --output-manifest /tmp/candidates-v0.2.acquired.json
+      - name: Verify candidate image integrity
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/verify_reference_images.py \
+            --manifest /tmp/candidates-v0.2.acquired.json \
+            --root .
+      - name: Combine original four and six candidates without changing source manifests
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          baseline = json.loads(Path("knowledge/reference-set-v0.1.acquired.json").read_text())
+          expanded = json.loads(Path("/tmp/candidates-v0.2.acquired.json").read_text())
+          items = list(baseline["items"]) + list(expanded["items"])
+          ids = [item["id"] for item in items]
+          if len(items) != 10 or len(set(ids)) != 10:
+              raise SystemExit("Expected exactly ten unique acquired references")
+          merged = {
+              "dataset_id": "met-chinese-landscape-review-pool",
+              "version": "review-pool-0.2",
+              "purpose": "Temporary ordered input for a catalog-blinded ten-image pilot review pack.",
+              "items": items,
+              "research_caution": "The original four and six new candidates are convenience samples; no representativeness or evaluation split is implied."
+          }
+          Path("/tmp/review-pool-v0.2.json").write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
+          PY
+      - name: Build ten-image blinded review pack
+        run: |
+          python scripts/build_blinded_review_pack.py \
+            --manifest /tmp/review-pool-v0.2.json \
+            --output-zip /tmp/blinded-review-pack-v0.2.zip \
+            --identity-key /tmp/private/blinded-review-key-v0.2.json
+      - name: Verify package coverage and identity separation
+        run: |
+          python - <<'PY'
+          import json, zipfile
+          path = "/tmp/blinded-review-pack-v0.2.zip"
+          with zipfile.ZipFile(path) as archive:
+              names = archive.namelist()
+              images = [name for name in names if name.startswith("images/")]
+              template = json.loads(archive.read("review-template.json"))
+              assert len(images) == 10, images
+              assert len(template["images"]) == 10
+              assert [row["image_id"] for row in template["images"]] == [f"painting-{i:03d}" for i in range(1, 11)]
+              assert not any("identity" in name.lower() or "key" in name.lower() for name in names)
+          key = json.load(open("/tmp/private/blinded-review-key-v0.2.json"))
+          assert len(key["aliases"]) == 10
+          print("Verified ten blinded images; identity key remains outside reviewer artifact.")
+          PY
+      - name: Upload reviewer package only
+        uses: actions/upload-artifact@v4
+        with:
+          name: blinded-painting-review-pack-v0.2
+          path: /tmp/blinded-review-pack-v0.2.zip
+          if-no-files-found: error
+          retention-days: 30
