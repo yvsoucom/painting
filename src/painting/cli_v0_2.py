@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Command-line interface for validating and rendering provisional PSR 0.2 scores."""
 from __future__ import annotations
 
