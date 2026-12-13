@@ -18,6 +18,8 @@ from typing import Any, Callable
 MAX_IMAGE_BYTES = 50 * 1024 * 1024
 ALLOWED_HOST = "collectionapi.metmuseum.org"
 ALLOWED_PREFIX = "/api/collection/v1/iiif/"
+ALLOWED_IMAGE_HOST = "images.metmuseum.org"
+ALLOWED_IMAGE_PREFIX = "/CRDImages/"
 API_OBJECT_PREFIX = "https://collectionapi.metmuseum.org/public/collection/v1/objects/"
 
 
@@ -40,10 +42,13 @@ def _safe_image_extension(content_type: str, data: bytes) -> str:
 
 def _validate_image_uri(uri: str) -> None:
     parsed = urllib.parse.urlparse(uri)
-    if parsed.scheme != "https" or parsed.hostname != ALLOWED_HOST:
-        raise ValueError(f"image URI must use https://{ALLOWED_HOST}")
-    if not parsed.path.startswith(ALLOWED_PREFIX) or not parsed.path.endswith("/main-image"):
-        raise ValueError("image URI is not a recognized Met IIIF main-image endpoint")
+    if parsed.scheme != "https":
+        raise ValueError("image URI must use HTTPS")
+    if parsed.hostname == ALLOWED_HOST and parsed.path.startswith(ALLOWED_PREFIX) and parsed.path.endswith("/main-image"):
+        return
+    if parsed.hostname == ALLOWED_IMAGE_HOST and parsed.path.startswith(ALLOWED_IMAGE_PREFIX) and parsed.path.lower().endswith((".jpg", ".jpeg")):
+        return
+    raise ValueError("image URI is not a recognized Met IIIF or primary-image endpoint")
 
 
 def _resolve_met_image_uri(item: dict[str, Any], opener: Callable[..., Any]) -> str:
