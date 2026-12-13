@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Layer 3: specialized interpretation and implementation."""
 from .svg import InterpretationResult, SvgInterpreter, render_svg
 from .scene_graph import SceneGraphInterpreter
