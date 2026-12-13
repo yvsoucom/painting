@@ -6,7 +6,9 @@ PSR 0.1 is a deliberately restricted experimental notation profile for simple la
 
 - `schema/psr-0.1.schema.json`: JSON Schema description of the initial profile.
 - `examples/first-misty-landscape.psr.json`: an authored score.
-- `src/painting/psr.py`: dependency-free validator and deterministic SVG interpreter.
+- `src/painting/layer2/`: notation loading and validation.
+- `src/painting/layer3/`: deterministic SVG interpreter, capability description, and interpretation trace.
+- `src/painting/psr.py`: compatibility facade exposing the public PSR API.
 - `tests/test_psr.py` and `tests/test_cli.py`: validator, interpreter, and CLI tests.
 
 ## Run
@@ -41,4 +43,4 @@ PYTHONPATH=src python -c "from painting.psr import load_score, render_svg; from 
 - This interpreter creates vector geometry. It does not simulate brush loading, pressure dynamics, paper absorption, ink diffusion, or historical painting styles.
 - A valid score is not necessarily aesthetically good or semantically complete.
 
-The JSON Schema and Python validator express the same intended profile; tests are the executable conformance checks for the Python implementation. Future versions must be versioned rather than silently changing this profile.
+Layer 2 validates the score; Layer 3 declares its input/output capability and returns an interpretation trace linking each score operation to a rendered SVG primitive. The trace records execution correspondence, not aesthetic correctness or semantic understanding. The JSON Schema and Python validator express the same intended profile; tests are the executable conformance checks for the Python implementation. Future versions must be versioned rather than silently changing this profile.
