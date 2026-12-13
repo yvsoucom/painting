@@ -9,6 +9,8 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
+from painting.layer2.psr_v0_2 import validate_brush_stroke_operation
+
 
 class NotationEngineeringError(ValueError):
     """Invalid gap report or notation-extension candidate."""
@@ -88,58 +90,6 @@ def propose_extension(gap_report: dict[str, Any]) -> dict[str, Any]:
     return candidate
 
 
-def validate_brush_stroke_operation(operation: Any, constraints: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Validate one candidate PSR 0.2 brush_stroke operation."""
-    limits = constraints or BRUSHWORK_EXTENSION["constraints"]
-    if not isinstance(operation, dict):
-        raise NotationEngineeringError("operation must be an object")
-    if set(operation) != {"id", "role", "primitive", "geometry", "style"}:
-        raise NotationEngineeringError("operation must contain id, role, primitive, geometry, style")
-    if not isinstance(operation["id"], str) or not operation["id"].strip():
-        raise NotationEngineeringError("operation id must be a non-empty string")
-    if not isinstance(operation["role"], str) or not operation["role"].strip():
-        raise NotationEngineeringError("operation role must be a non-empty string")
-    if operation["primitive"] != "brush_stroke":
-        raise NotationEngineeringError("primitive must be brush_stroke")
-    geometry = operation["geometry"]
-    if not isinstance(geometry, dict) or set(geometry) != {"points", "pressure"}:
-        raise NotationEngineeringError("brush_stroke geometry requires points and pressure")
-    points, pressure = geometry["points"], geometry["pressure"]
-    if not isinstance(points, list) or not isinstance(pressure, list):
-        raise NotationEngineeringError("points and pressure must be arrays")
-    minimum, maximum = limits["minimum_points"], limits["maximum_points"]
-    if not minimum <= len(points) <= maximum:
-        raise NotationEngineeringError(f"points must contain {minimum} to {maximum} entries")
-    if len(points) != len(pressure):
-        raise NotationEngineeringError("pressure count must equal point count")
-    for index, point in enumerate(points):
-        if not isinstance(point, list) or len(point) != 2:
-            raise NotationEngineeringError(f"points[{index}] must be [x, y]")
-        for axis, value in zip(("x", "y"), point):
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
-                raise NotationEngineeringError(f"points[{index}].{axis} must be normalized to [0, 1]")
-    for index, value in enumerate(pressure):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
-            raise NotationEngineeringError(f"pressure[{index}] must be normalized to [0, 1]")
-    style = operation["style"]
-    if not isinstance(style, dict) or set(style) != {"stroke", "stroke_width", "fill", "opacity"}:
-        raise NotationEngineeringError("style must contain stroke, stroke_width, fill, opacity")
-    color = style["stroke"]
-    if not isinstance(color, str) or len(color) != 7 or not color.startswith("#"):
-        raise NotationEngineeringError("stroke must be a six-digit hex color")
-    try:
-        int(color[1:], 16)
-    except ValueError as exc:
-        raise NotationEngineeringError("stroke must be a six-digit hex color") from exc
-    width = style["stroke_width"]
-    if isinstance(width, bool) or not isinstance(width, (int, float)) or not 0 < width <= 64:
-        raise NotationEngineeringError("stroke_width must be greater than 0 and no greater than 64")
-    if style["fill"] is not None:
-        raise NotationEngineeringError("brush_stroke fill must be null")
-    opacity = style["opacity"]
-    if isinstance(opacity, bool) or not isinstance(opacity, (int, float)) or not 0 <= opacity <= 1:
-        raise NotationEngineeringError("opacity must be normalized to [0, 1]")
-    return {"valid": True, "primitive": "brush_stroke", "point_count": len(points)}
 
 
 def validate_extension_candidate(candidate: Any) -> dict[str, Any]:
