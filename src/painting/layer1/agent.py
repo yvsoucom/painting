@@ -60,7 +60,7 @@ class RuleBasedLandscapeAgent:
         if not isinstance(elements, list) or not elements or not all(isinstance(x, str) for x in elements):
             raise ValueError("elements must be a non-empty array of strings")
         output_format = task.get("output_format", "svg")
-        if output_format not in {"svg", "scene_graph_json"}:
+        if not isinstance(output_format, str) or output_format not in {"svg", "scene_graph_json"}:
             raise ValueError("output_format must be svg or scene_graph_json")
         unsupported = sorted(set(elements) - self.supported_elements)
         if unsupported:
