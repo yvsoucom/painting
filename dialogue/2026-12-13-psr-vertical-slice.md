@@ -255,3 +255,16 @@ The workflow now includes the post-review analysis path, while keeping synthetic
 - Hosted GitHub Actions run 254 passed all 77 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49111203207.
 
 No independent human submissions have been received. Therefore no empirical agreement coefficient, quality score, or evaluation split exists. The four-image sample is too small for stable reliability claims even after pilot ratings. Preserve original submissions and any later adjudication separately.
+
+
+## 2026-12-13 — Private reviewer submission intake
+
+To complete the review data lifecycle, a local-only intake path was added.
+
+- Added scripts/intake_reviewer_submissions.py. It validates an entire intake batch before writing, enforces unique pseudonymous reviewer IDs, rejects duplicate submissions, preserves exact original JSON bytes, and records SHA-256, byte size, original filename, storage path, and UTC receipt time.
+- Added .gitignore rules for private/reviewer_submissions/, the private catalog identity key, and generated ZIP output. Raw reviewer submissions and the identity key must not be committed to the public repository.
+- Added tests/test_reviewer_submission_intake.py for byte-preserving intake, hash recording, duplicate rejection, and unsafe pseudonym rejection before any output is created.
+- Added experiments/private-reviewer-submission-intake-v0.1.md and updated README/PROJECT_PLAN.
+- Hosted GitHub Actions run 265 passed all 80 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49111490253.
+
+No real reviewer submissions have been received. The intake/analysis tools are ready for use when independent reviewers return completed forms. Synthetic fixtures remain software tests only.
