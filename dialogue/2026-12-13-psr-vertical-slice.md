@@ -193,3 +193,20 @@ Following the instruction to continue and preserve the discussion, the next refe
 - Added experiments/reference-acquisition-and-annotation-schema-v0.1.md with reproduction instructions and explicit limitations.
 
 The environment could not retrieve the Met binary image endpoints. Therefore no downloaded images or real image checksums are claimed. The acquisition path is tested with a deterministic mocked response; real downloads, image inspection, human annotation, and split assignment remain pending. The annotation schema and runtime validator passed hosted CI run 201 (67 tests on Python 3.11). This milestone does not establish visual fidelity, aesthetic quality, or AGI.
+
+
+## 2026-12-13 — Met reference images acquired and committed
+
+The first acquisition attempt from the assistant's local execution environment could not retrieve the Met image endpoints. Rather than claiming success, a dedicated GitHub Actions workflow was added and run on the research branch.
+
+- Workflow: .github/workflows/acquire-met-references.yml
+- Successful acquisition run: https://github.com/yvsoucom/painting/actions/runs/49109496938
+- The workflow downloaded all four Met IIIF JPEG images, generated knowledge/reference-set-v0.1.acquired.json, and committed the image files plus acquired manifest to research/unh-three-layer-foundation.
+- Image files: data/reference_images/met-1986-267-62.jpg; met-26-114-2.jpg; met-1986-267-24.jpg; met-45-97-7.jpg.
+- The bot commit is 132a4ebe2cb5b590c74c7480414596a2726a76d6.
+- The acquired manifest records each source object, original Met IIIF URI, file path, byte size, media type, and SHA-256. Independently recomputed SHA-256 values for all four downloaded files matched the manifest exactly.
+- The images were visually sanity-checked as valid scans. No human annotations, model-generated labels, aesthetic scores, or evaluation split assignments were created; every record remains metadata_only and unassigned.
+- Added a repository test that checks all four committed image files exist and match the byte counts and SHA-256 hashes in the acquired manifest.
+- Hosted GitHub Actions run 218 passed all 68 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49109646080.
+
+The images are now durable repository assets rather than 30-day-only workflow artifacts. The separate curated source manifest remains unchanged; the acquired manifest is a distinct record of downloaded bytes and checksums. This completes acquisition/provenance, not the human annotation or benchmark-design stage.
