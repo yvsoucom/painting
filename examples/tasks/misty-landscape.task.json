@@ -1,0 +1,17 @@
+{
+  "task_version": "0.1",
+  "title": "Misty Mountain and Water",
+  "description": "Compose a restrained landscape with distant mountains, water, a small shoreline tree, and a pale sun.",
+  "canvas": {
+    "width": 800,
+    "height": 600,
+    "background": "#F4F0E6"
+  },
+  "layout": "mountains_over_water",
+  "elements": [
+    "mountain",
+    "water",
+    "sun",
+    "tree"
+  ]
+}
