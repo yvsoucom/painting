@@ -66,3 +66,6 @@ Research interpretation: this is a deterministic two-resource orchestration base
 ### CI review and correction
 
 The first hosted Actions run for the coordination work completed with 32 tests, one failure and one error. The detailed runner log showed (1) a test capability fixture advertised all PSR primitives, so the intended incompatibility test did not exercise a missing primitive, and (2) the pre-existing `test_agent_cli_can_write_scene_graph_json` test called `agent_cli_main` without importing it. Corrected the fixture to advertise only ellipse, retained a separate faulting capability for partial-failure testing, and imported the Layer 1 CLI main function. The failed run is retained as evidence; a subsequent run must verify the fixes.
+
+
+A second CI run (run 87) passed the earlier CLI import and compatibility tests. It exposed one remaining test-fixture issue: the fault-injection interpreter was rejected during primitive compatibility checks, so the intended runtime failure was never reached. Updated that fixture to declare all PSR primitives, isolating the test to the coordinator's runtime failure-handling path. A fresh CI run is pending.
