@@ -1,6 +1,6 @@
 # Painting: UNH Three-Layer AGI Research Project
 
-**Status:** Research foundation; implementation and validation not yet complete  
+**Status:** Stage 1 prototype implemented; broader semantic and autonomy validation pending  
 **Date:** 2026-12-13  
 **Primary reference:** Lican Huang, The Universal Notation Hypothesis: The Road to Artificial General Intelligence, Revision 12 (2026), LaTeX source supplied by the user.  
 **Related implementation:** https://github.com/yvsoucom/Calligraphy
