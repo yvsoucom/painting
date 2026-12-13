@@ -35,7 +35,7 @@ painting-agent run examples/tasks/misty-landscape.task.json \\
   --svg-output build/misty-landscape.svg
 ```
 
-This is a deterministic baseline, not autonomous notation engineering. See [Layer 1 documentation](../src/painting/layer1/README.md) and the [Layer 1 experiment](../experiments/layer1-rule-based-baseline.md).
+This is a deterministic baseline, not autonomous notation engineering. It can select between the SVG and scene-graph interpreters by output capability. See [Layer 1 documentation](../src/painting/layer1/README.md) and the [Layer 1 experiment](../experiments/layer1-rule-based-baseline.md).
 
 Alternatively, render the example:
 
