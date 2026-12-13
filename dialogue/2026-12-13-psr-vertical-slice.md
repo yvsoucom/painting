@@ -61,3 +61,8 @@ Added a Layer 1 multi-output path: `run_multi_output` authors one PSR score and 
 Important verification boundary: the earlier baseline had 21 locally passing tests. The 11 new tests are committed, but the combined 32-test suite has not yet been run in this session, and hosted GitHub Actions remains unverified. No test-pass claim is made for this new milestone until execution evidence is available.
 
 Research interpretation: this is a deterministic two-resource orchestration baseline and a step toward H3 coordination. It is not autonomous resource discovery, adaptive planning, autonomous notation engineering, or AGI evidence. The next action is to execute and verify the expanded suite, then add a third genuinely distinct capability with measurable behavior.
+
+
+### CI review and correction
+
+The first hosted Actions run for the coordination work completed with 32 tests, one failure and one error. The detailed runner log showed (1) a test capability fixture advertised all PSR primitives, so the intended incompatibility test did not exercise a missing primitive, and (2) the pre-existing `test_agent_cli_can_write_scene_graph_json` test called `agent_cli_main` without importing it. Corrected the fixture to advertise only ellipse, retained a separate faulting capability for partial-failure testing, and imported the Layer 1 CLI main function. The failed run is retained as evidence; a subsequent run must verify the fixes.
