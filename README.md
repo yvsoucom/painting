@@ -14,7 +14,9 @@ The initial domain is a bounded traditional Chinese landscape-painting task. Pai
 
 - [Project plan](PROJECT_PLAN.md)
 - [Reference acquisition and annotation contract](experiments/reference-acquisition-and-annotation-schema-v0.1.md)
-- [Reference collection manifest](knowledge/reference-set-v0.1.json)
+- [Reference collection manifest v0.1](knowledge/reference-set-v0.1.json)
+- [Expanded Met candidate manifest v0.2](knowledge/reference-candidates-met-v0.2.json)
+- [Expanded candidate acquisition protocol](experiments/expanded-met-reference-candidates-v0.2.md)
 - [Annotation schema](schema/annotation-0.1.schema.json)
 - [Human annotation rubric v0.1](experiments/human-annotation-rubric-v0.1.md)
 - [Machine-readable rubric](knowledge/annotation-rubric-v0.1.json)
@@ -36,6 +38,6 @@ The main branch is the stable baseline. Active research is on `research/unh-thre
 
 The research branch contains a PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, and a provisional PSR 0.2 brush-stroke profile. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate.
 
-A provenance-first starter set of four Met public-domain landscape records and their image files is committed with SHA-256 checksums. The curated source manifest remains separate from the acquired-image manifest. Provenance-separated annotation templates, a proposed five-dimension ordinal rubric, catalog-blinded reviewer-pack generation, reviewer-submission validation/agreement analysis, and private hash-preserving intake are implemented. No independent reviewer submissions or human ratings have been received; all four references remain `metadata_only` and `evaluation_split=unassigned`.
+A provenance-first starter set of four Met public-domain landscape records and their image files is committed with SHA-256 checksums. A separate v0.2 candidate manifest adds six catalogued Chinese landscape records; a dedicated workflow resolves each primary image through the Met object API only after the API confirms `isPublicDomain=true`, then verifies checksums and image metadata before publishing a temporary artifact. The curated source manifest remains separate from the acquired-image manifest. Provenance-separated annotation templates, a proposed five-dimension ordinal rubric, catalog-blinded reviewer-pack generation, reviewer-submission validation/agreement analysis, and private hash-preserving intake are implemented. No independent reviewer submissions or human ratings have been received; all four references remain `metadata_only` and `evaluation_split=unassigned`.
 
 Hosted GitHub Actions run 282 passed all 86 unit tests on Python 3.11 and successfully verified all four acquired reference images (including dimensions and SHA-256) and generated their image-space feature report. Layer 3 includes notation-derived structural analysis and reference-image integrity verification plus descriptive pixel features (luminance, thresholded dark occupancy, edge density, and coarse spatial/tonal grids). These measurements are not semantic labels, human observations, or aesthetic scores. The renderer remains a geometric approximation, not physical brush simulation. The project is not yet an autonomous painting agent, and no AGI claim is made. See the project plan and experiment records for scope and limitations.
