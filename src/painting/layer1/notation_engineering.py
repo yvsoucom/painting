@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Constrained notation-gap analysis and candidate-extension validation.
 
 This is a transparent, bounded research baseline. It does not claim general
