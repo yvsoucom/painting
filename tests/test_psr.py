@@ -44,6 +44,18 @@ class PSRTests(unittest.TestCase):
         with self.assertRaises(PSRValidationError):
             validate_score(invalid)
 
+    def test_non_string_role_is_rejected_cleanly(self):
+        invalid = copy.deepcopy(self.score)
+        invalid["operations"][0]["role"] = []
+        with self.assertRaises(PSRValidationError):
+            validate_score(invalid)
+
+    def test_non_string_primitive_is_rejected_cleanly(self):
+        invalid = copy.deepcopy(self.score)
+        invalid["operations"][0]["primitive"] = []
+        with self.assertRaises(PSRValidationError):
+            validate_score(invalid)
+
     def test_polyline_cannot_have_fill(self):
         invalid = copy.deepcopy(self.score)
         invalid["operations"][2]["style"]["fill"] = "#FFFFFF"
