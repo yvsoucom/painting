@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Layer 1 deterministic baseline for authoring simple landscape scores.
 
 This fixed-rule agent is an experimental baseline, not an autonomous AGI agent.
