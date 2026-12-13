@@ -56,7 +56,7 @@ The user approved continued autonomous development and explicitly requested that
 
 Added a Layer 3 capability registry that validates required contract fields, rejects duplicate capability IDs, and selects implementations by notation/version, output media type, and primitive coverage. Added a multi-resource coordinator that sends one validated PSR score to multiple selected implementations and records each output, trace, capability ID/version, and failure independently. Aggregate execution reports completed, partial, or failed without discarding successful sibling results.
 
-Added a Layer 1 multi-output path: `run_multi_output` authors one PSR score and requests both SVG and scene-graph JSON by default. The notation instance is shared unchanged across the two implementations. Added 11 tests covering registry behavior, compatibility, dual-resource execution, missing resources, partial failure, and Layer 1 multi-output planning.
+Added a Layer 1 multi-output path: `run_multi_output` authors one PSR score and requests both SVG and scene-graph JSON by default. The notation instance is shared unchanged across the two implementations. Added 12 tests covering registry behavior, including notation-version mismatch, compatibility, dual-resource execution, missing resources, partial failure, and Layer 1 multi-output planning.
 
 Important verification boundary: the earlier baseline had 21 locally passing tests. The 11 new tests are committed, but the combined 32-test suite has not yet been run in this session, and hosted GitHub Actions remains unverified. No test-pass claim is made for this new milestone until execution evidence is available.
 
