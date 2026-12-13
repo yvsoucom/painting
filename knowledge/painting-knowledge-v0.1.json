@@ -1,0 +1,41 @@
+{
+  "knowledge_base_id": "painting-knowledge-v0.1",
+  "title": "Human Painting Knowledge for Notation Development",
+  "version": "0.1.0",
+  "status": "empty_capture_template",
+  "domain_scope": "traditional Chinese landscape painting",
+  "purpose": "Provide traceable human-supplied domain knowledge to Layer 1 for notation-system development and painting-specific notation-instance authoring.",
+  "entries": [],
+  "entry_contract": {
+    "required_fields": [
+      "knowledge_id",
+      "topic",
+      "statement",
+      "knowledge_type",
+      "source",
+      "provider",
+      "date_recorded",
+      "scope",
+      "confidence",
+      "limitations",
+      "intended_use"
+    ],
+    "knowledge_type_values": [
+      "established_principle",
+      "technique_description",
+      "human_task_instruction",
+      "task_specific_observation",
+      "inference",
+      "uncertain_hypothesis"
+    ],
+    "confidence_values": ["high", "medium", "low", "unspecified"],
+    "provenance_rule": "Do not add a domain claim as established knowledge without an identifiable source or explicit human attribution. Preserve uncertainty and disagreement."
+  },
+  "usage_constraints": [
+    "Layer 1 may use entries to identify notation requirements and propose notation rules.",
+    "Human-supplied principles must remain distinguishable from agent-generated hypotheses and decisions.",
+    "A knowledge entry is not automatically a validated notation rule.",
+    "Record which knowledge entry influenced each notation-system change or notation instance.",
+    "Do not infer semantic meaning from pixel statistics alone."
+  ]
+}
