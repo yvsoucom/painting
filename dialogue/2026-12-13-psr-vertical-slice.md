@@ -89,3 +89,10 @@ Added the proposal contract at `proposals/psr-0.2-brush-stroke/extension.json`, 
 Research boundary: the detector and proposal strategy are explicit, hand-specified rules for one known feature. This is a working constrained proposal/validation cycle, not open-ended autonomous notation invention and not AGI evidence. The next engineering milestone is a separate PSR 0.2 profile/parser and a brush-stroke interpreter, followed by visual comparisons against reference brush marks.
 
 Test status at time of this entry: the new hosted workflow run has not yet completed; do not claim the expanded test suite passes until a successful Actions run is observed.
+
+
+### Candidate-contract hardening and hosted verification
+
+After the initial 41-test run, hardened candidate validation to check the complete primitive contract, exact constraints, source-gap provenance, and proposed status rather than merely checking the primitive name. Added tests that tampered primitive definitions and untraceable gap reports are rejected. Hosted GitHub Actions run 108 passed **43 tests** on Python 3.11 (commit `7e6851ca64e266bf11a4b4bc28bd80de1358147a`): https://github.com/yvsoucom/painting/actions/runs/49103390301.
+
+The validated state is still `validated_candidate_not_registered`. The active PSR 0.1 validator, schema, and renderers were not changed by this extension proposal. This closes a small, bounded proposal-validation experiment; it does not close the broader H1 hypothesis or establish autonomous invention.
