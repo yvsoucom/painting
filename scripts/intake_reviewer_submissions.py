@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Validate and preserve original reviewer submissions outside version control."""
 from __future__ import annotations
 import argparse, hashlib, json, re
