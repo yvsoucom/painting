@@ -15,8 +15,8 @@ license = { text = "MIT" }
 painting-psr = "painting.cli:main"
 painting-agent = "painting.layer1.cli:main"
 painting-psr-v0-2 = "painting.cli_v0_2:main"
-painting-reference-verify = "scripts.verify_reference_images:main"
-painting-reference-analyze = "scripts.analyze_reference_images:main"
+painting-reference-verify = "painting.reference_cli:verify_main"
+painting-reference-analyze = "painting.reference_cli:analyze_main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
