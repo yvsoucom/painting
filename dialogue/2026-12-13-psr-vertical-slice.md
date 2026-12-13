@@ -136,3 +136,8 @@ A post-implementation architecture review found that the CLI entry module had in
 ### PSR 0.2 landscape and CLI hosted verification
 
 After correcting the polygon-count test expectation, hosted GitHub Actions run 146 passed all **54 tests** on Python 3.11. A subsequent architecture cleanup moved the CLI module out of Layer 2 into the package application layer (`painting.cli_v0_2`), preserving the three-layer boundary. Hosted Actions run 155 then passed all **54 tests** again on the refactored branch head: https://github.com/yvsoucom/painting/actions/runs/49106780604. The tested commit was `6be290dd5313b0bf29a5f262b39ea86eaa524491`. This verifies the test suite and CLI behavior, not visual fidelity or painting quality.
+
+
+### PSR 0.2 quantitative test import correction
+
+The first CI attempt after adding quantitative pressure-width and complete-trace tests failed during test-module import: the patch had inserted a literal backslash-n between imports. Corrected it to a real line break. No product-code failure was reported in that run; the new tests had not yet executed. Fresh hosted verification is pending. Run: https://github.com/yvsoucom/painting/actions/runs/49107014890.
