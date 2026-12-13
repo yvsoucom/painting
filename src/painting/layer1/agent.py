@@ -83,7 +83,7 @@ class RuleBasedLandscapeAgent:
         if "water" in elements:
             operations.append({"id":"water","role":"water","primitive":"polygon","geometry":{"points":[[0,.67],[1,.67],[1,1],[0,1]]},"style":{"stroke":"#777F80","stroke_width":1,"fill":"#D7E0DE","opacity":.9}})
         if "sun" in elements:
-            operations.append({"id":"sun","role":"other","primitive":"ellipse","geometry":{"x":.72,"y":.12,"width":.09,"height":.09},"style":{"stroke":"#B99D70","stroke_width":1,"fill":"#E8D6AE","opacity":.85}})
+            operations.append({"id":"sun","role":"sun","primitive":"ellipse","geometry":{"x":.72,"y":.12,"width":.09,"height":.09},"style":{"stroke":"#B99D70","stroke_width":1,"fill":"#E8D6AE","opacity":.85}})
         if "tree" in elements:
             operations.append({"id":"shore-tree","role":"tree","primitive":"polyline","geometry":{"points":[[.13,.74],[.13,.54],[.08,.60],[.13,.54],[.18,.59],[.13,.54],[.10,.49],[.13,.54],[.16,.48]]},"style":{"stroke":"#414A43","stroke_width":3,"fill":None,"opacity":1}})
         return {
