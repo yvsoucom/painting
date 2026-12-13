@@ -386,3 +386,10 @@ Added `painting-knowledge-notation KNOWLEDGE.json --output REPORT.json` to the p
 The actual knowledge resource remains empty (`entries: []`); therefore the first live CLI run should report zero analyzed entries and zero candidate requirements. The current PSR capability map is an explicit engineering inventory for the existing prototype, not a validated taxonomy of painting concepts. No notation change, human comparison, or art-historical claim is made by this tool.
 
 Hosted CI has not yet been observed for this change. Do not report the new tests as passed until a successful workflow run is checked. Next step after CI: run the CLI against the empty knowledge template, then capture attributable human knowledge or source-grounded entries and analyze their representational requirements.
+
+
+### Hosted verification — Knowledge-to-Notation Agent
+
+GitHub Actions run 418 completed successfully on commit `d0c61853a9d2c1f3fb304a8b4c04b9c3ee32787e`: **104 tests passed** on Python 3.11. The seven new knowledge-to-notation tests all passed. Package installation, the full existing unit-test suite, acquired-reference integrity verification, and image-space analysis also completed successfully. Run: https://github.com/yvsoucom/painting/actions/runs/49151450587.
+
+This verifies software behavior and repository checks. The actual knowledge resource is still empty, so the hosted run did not demonstrate coverage of real human painting knowledge, notation discovery, image reconstruction quality, or human comparison. The next step remains to execute the CLI against the empty template as a smoke test and then populate the knowledge resource only with attributable human knowledge or source-grounded entries.
