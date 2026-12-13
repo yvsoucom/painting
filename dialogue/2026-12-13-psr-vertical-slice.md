@@ -105,3 +105,10 @@ Continued from the validated candidate and implemented a provisional PSR 0.2 pro
 Added a Layer 3 SVG interpreter that converts pressure samples to a variable-width polygon outline. It advertises PSR 0.2 as a separate capability and returns per-operation traces. This is a geometric approximation; it does not model brush bristles, ink, water, paper absorption, or historical calligraphy/painting styles.
 
 Added `schema/psr-0.2.schema.json` and `tests/test_psr_v0_2.py`. The first hosted run exposed a test assertion that assumed the primitive definition lived directly under a schema `properties` key; the actual schema uses `allOf`. The assertion was corrected. The current run is pending; its final test count and result will be recorded after CI completes.
+
+
+### PSR 0.2 hosted verification
+
+The corrected PSR 0.2 validator, schema, and brush-stroke interpreter passed hosted GitHub Actions run 125: **51 tests passed** on Python 3.11. Run: https://github.com/yvsoucom/painting/actions/runs/49103741247. The first failing attempt was caused by a test assertion that did not follow the schema's `allOf` nesting; the assertion was corrected and the full suite then passed.
+
+The new renderer constructs a variable-width polygon from the pressure samples. It does not yet simulate physical brush dynamics, bristles, ink spread, paper texture, or historical style. PSR 0.2 is a provisional isolated profile, not yet registered as a stable notation release. Existing PSR 0.1 validation remains strict and unchanged.
