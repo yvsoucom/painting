@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Layer 1 multi-output planning and coordinated execution."""
 from __future__ import annotations
 
