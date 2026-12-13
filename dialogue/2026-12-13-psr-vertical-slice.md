@@ -144,3 +144,8 @@ The first CI attempt after adding quantitative pressure-width and complete-trace
 
 
 A follow-up inspection showed the first automated replacement had not matched the literal escape sequence, so run 164 repeated the same import-time error. Replaced the exact literal backslash-n with a real newline and verified the source line before committing. This is recorded separately rather than silently rewriting the previous correction. Fresh CI is pending. Run 164: https://github.com/yvsoucom/painting/actions/runs/49107064681.
+
+
+### Quantitative pressure and full-score trace verification
+
+Added a numerical pressure-width test: on a 100 × 100 canvas, a 20-pixel base width with pressure samples 0.25 and 0.75 yields local full widths of 5 and 15 pixels under the current linear rule. Added a full-score test confirming deterministic repeated SVG output and a 15-entry trace in the same order as the notation operations, with every entry marked rendered. Hosted GitHub Actions run 168 passed **56 tests** on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49107143742. The test verifies the implementation's declared linear mapping, not a physical brush law or aesthetic fidelity.
