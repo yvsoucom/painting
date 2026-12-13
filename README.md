@@ -15,6 +15,8 @@ The initial domain is a bounded traditional Chinese landscape-painting task. Pai
 - [Project plan](PROJECT_PLAN.md)
 - [Human painting knowledge capture guide](experiments/painting-knowledge-capture-guide-v0.1.md)
 - [Machine-readable painting knowledge template](knowledge/painting-knowledge-v0.1.json)
+- [Knowledge-to-notation coverage agent](src/painting/layer1/knowledge_notation.py)
+- [Knowledge-to-notation coverage tests](tests/test_knowledge_notation.py)
 - [Painting knowledge topic taxonomy](knowledge/painting-knowledge-taxonomy-v0.1.json)
 - [Reference acquisition and annotation contract](experiments/reference-acquisition-and-annotation-schema-v0.1.md)
 - [Reference collection manifest v0.1](knowledge/reference-set-v0.1.json)
@@ -41,7 +43,7 @@ A generated image is not, by itself, evidence of correct notation interpretation
 
 The main branch is the stable baseline. Active research is on `research/unh-three-layer-foundation`.
 
-The research branch contains a PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, and a provisional PSR 0.2 brush-stroke profile. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate.
+The research branch contains a PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, a provisional PSR 0.2 brush-stroke profile, and a read-only Layer 1 knowledge-to-notation coverage agent. The new `painting-knowledge-notation` command validates provenance fields, maps known knowledge topics to declared PSR capabilities, distinguishes partial/unsupported/unmapped topics, and emits traceable candidate requirements. It does not modify knowledge or notation, auto-register extensions, or treat partial geometric proxies as full artistic semantics. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate.
 
 A provenance-first starter set of four Met public-domain landscape records and their image files is committed with SHA-256 checksums. A separate v0.2 candidate manifest adds six catalogued Chinese landscape records. Hosted acquisition run 2 resolved each primary image through the Met object API after `isPublicDomain=true`, verified all six images (SHA-256, size, media type, decoding and dimensions), extracted descriptive pixel features, and uploaded a time-limited artifact. The ten-image collection is retained as a small human-knowledge-guided reconstruction case set, not as a blinded reviewer panel or a representative benchmark. The active protocol uses documented human painting knowledge, agent-led notation-system development and notation-instance authoring, Layer 3 interpretation/rendering, and knowledgeable human comparison with corrective feedback. Legacy reviewer ZIP/intake/agreement utilities are archived and are not required; no human reviewer JSON submissions are expected.
 
