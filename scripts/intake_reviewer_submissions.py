@@ -57,7 +57,7 @@ def main() -> int:
     parser.add_argument("--submissions", type=Path, nargs="+", required=True)
     parser.add_argument("--manifest", type=Path, default=Path("private/reviewer_submissions/intake-manifest.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("private/reviewer_submissions/raw"))
-    parser.add_argument("--reference-manifest", type=Path, default=Path("knowledge/reference-set-v0.1.acquired.json"))
+    parser.add_argument("--reference-manifest", type=Path, default=Path("knowledge/reference-set-v0.1.acquired.json"), help="Acquired manifest matching the exact review-pack image order and count.")
     args = parser.parse_args()
     manifest = json.loads(args.reference_manifest.read_text(encoding="utf-8"))
     image_ids = {f"painting-{index:03d}" for index, _ in enumerate(manifest["items"], start=1)}
