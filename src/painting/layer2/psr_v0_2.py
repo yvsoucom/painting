@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import math
 from typing import Any
 
 from painting.layer2.psr import PSRValidationError, validate_score
+
+
 def validate_brush_stroke_operation(operation: Any, constraints: dict[str, Any] | None = None) -> dict[str, Any]:
     """Validate one pressure-sampled PSR 0.2 brush_stroke operation."""
     limits = constraints or {
