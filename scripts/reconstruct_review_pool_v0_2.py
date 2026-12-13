@@ -149,7 +149,10 @@ def reconstruct(
         private_dir = root / private_dir
     private_dir.mkdir(parents=True, exist_ok=True)
 
-    baseline = _read_json(Path(baseline_manifest_path).read_bytes(), str(baseline_manifest_path))
+    baseline_path = Path(baseline_manifest_path)
+    if not baseline_path.is_absolute():
+        baseline_path = root / baseline_path
+    baseline = _read_json(baseline_path.read_bytes(), str(baseline_path))
     candidate_manifest = load_candidate_artifact(
         artifact_path,
         private_dir / "candidate-images",
