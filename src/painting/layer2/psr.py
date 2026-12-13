@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
-ROLES = {"mountain", "water", "tree", "rock", "dwelling", "path", "boat", "cloud", "ground", "other"}
+ROLES = {"mountain", "water", "tree", "rock", "dwelling", "path", "boat", "cloud", "ground", "sun", "other"}
 PRIMITIVES = {"polyline", "polygon", "ellipse", "rect"}
 
 
