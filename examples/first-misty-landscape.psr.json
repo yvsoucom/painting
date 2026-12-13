@@ -1,0 +1,201 @@
+{
+  "psr_version": "0.1",
+  "title": "First Misty Landscape",
+  "description": "A deliberately simple landscape score used to test score-to-render correspondence.",
+  "canvas": {
+    "width": 800,
+    "height": 600,
+    "background": "#F4F0E6"
+  },
+  "operations": [
+    {
+      "id": "far-mountain",
+      "role": "mountain",
+      "primitive": "polygon",
+      "geometry": {
+        "points": [
+          [
+            0.05,
+            0.42
+          ],
+          [
+            0.24,
+            0.12
+          ],
+          [
+            0.39,
+            0.39
+          ],
+          [
+            0.54,
+            0.16
+          ],
+          [
+            0.76,
+            0.43
+          ],
+          [
+            0.95,
+            0.3
+          ],
+          [
+            0.95,
+            0.64
+          ],
+          [
+            0.05,
+            0.64
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "#555B5B",
+        "stroke_width": 2,
+        "fill": "#D9D7CD",
+        "opacity": 0.72
+      }
+    },
+    {
+      "id": "water",
+      "role": "water",
+      "primitive": "polygon",
+      "geometry": {
+        "points": [
+          [
+            0,
+            0.67
+          ],
+          [
+            1,
+            0.67
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "#777F80",
+        "stroke_width": 1,
+        "fill": "#D7E0DE",
+        "opacity": 0.9
+      }
+    },
+    {
+      "id": "near-ridge",
+      "role": "mountain",
+      "primitive": "polyline",
+      "geometry": {
+        "points": [
+          [
+            0,
+            0.74
+          ],
+          [
+            0.17,
+            0.58
+          ],
+          [
+            0.31,
+            0.7
+          ],
+          [
+            0.49,
+            0.54
+          ],
+          [
+            0.68,
+            0.72
+          ],
+          [
+            0.84,
+            0.59
+          ],
+          [
+            1,
+            0.72
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "#454B4B",
+        "stroke_width": 3,
+        "fill": null,
+        "opacity": 0.95
+      }
+    },
+    {
+      "id": "sun",
+      "role": "other",
+      "primitive": "ellipse",
+      "geometry": {
+        "x": 0.72,
+        "y": 0.12,
+        "width": 0.09,
+        "height": 0.09
+      },
+      "style": {
+        "stroke": "#B99D70",
+        "stroke_width": 1,
+        "fill": "#E8D6AE",
+        "opacity": 0.85
+      }
+    },
+    {
+      "id": "shore-tree",
+      "role": "tree",
+      "primitive": "polyline",
+      "geometry": {
+        "points": [
+          [
+            0.13,
+            0.74
+          ],
+          [
+            0.13,
+            0.54
+          ],
+          [
+            0.08,
+            0.6
+          ],
+          [
+            0.13,
+            0.54
+          ],
+          [
+            0.18,
+            0.59
+          ],
+          [
+            0.13,
+            0.54
+          ],
+          [
+            0.1,
+            0.49
+          ],
+          [
+            0.13,
+            0.54
+          ],
+          [
+            0.16,
+            0.48
+          ]
+        ]
+      },
+      "style": {
+        "stroke": "#414A43",
+        "stroke_width": 3,
+        "fill": null,
+        "opacity": 1
+      }
+    }
+  ]
+}
