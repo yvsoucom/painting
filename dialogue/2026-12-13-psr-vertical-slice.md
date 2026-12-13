@@ -349,3 +349,6 @@ Added unit tests for fixed-order composition, rejection of changed ordering/inco
 ### Hosted verification
 
 The PSR test workflow completed successfully as run 376: all 97 tests passed on Python 3.11, including an end-to-end synthetic reconstruction that generates the merged manifest, separate identity key, and reviewer ZIP for exact ordering, nested acquisition ZIP extraction, and artifact-digest rejection. The acquired four-image reference dataset verification and feature-analysis workflow steps also completed successfully. This validates the implementation and fixtures; it does not substitute for the coordinator's local execution of the full reconstruction command against the original acquisition artifact and baseline image files. The original acquisition artifact's downloaded outer ZIP SHA-256 matched the published digest. No reviewer ratings have been received.
+
+
+A final path-resolution hardening change made relative baseline-manifest paths resolve from the supplied repository root rather than the caller's current working directory. Follow-up GitHub Actions run 388 passed all 97 tests, including the end-to-end synthetic reconstruction test, and both baseline image verification and feature analysis steps completed successfully.
