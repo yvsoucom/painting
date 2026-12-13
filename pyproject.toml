@@ -13,6 +13,7 @@ license = { text = "MIT" }
 [project.scripts]
 painting-psr = "painting.cli:main"
 painting-agent = "painting.layer1.cli:main"
+painting-psr-v0-2 = "painting.layer2.cli_v0_2:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
