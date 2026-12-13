@@ -225,3 +225,20 @@ With the four source images now committed and checksum-verified, the next stage 
 - Hosted GitHub Actions run 235 passed all 70 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49110106734.
 
 The rubric is proposed for a pilot and has not been expert-validated. No human ratings have been entered. The images remain metadata_only and evaluation_split=unassigned. Next work is to seek independent reviewers, pilot the rubric, report agreement/missingness, and only then design a held-out split. This milestone does not measure aesthetic quality or establish AGI.
+
+
+## 2026-12-13 — Catalog-blinded reviewer package generated
+
+The next stage converts the annotation rubric into an operational independent-review package.
+
+- Added scripts/build_blinded_review_pack.py. It verifies every reference image against the acquired manifest's SHA-256 and byte count before packaging.
+- The reviewer ZIP contains four renamed images (painting-001 through painting-004), rubric JSON/guide, instructions, and an empty rating template. It excludes artist names, titles, dates, object numbers, source-page URLs, curatorial notes, and the identity key.
+- The alias-to-object identity key is written separately to a private runner path and is not committed or uploaded. The workflow uploads only the reviewer ZIP.
+- Added tests proving the ZIP has four images, omits catalog identifiers and curatorial text, keeps the identity key outside the archive, and rejects a checksum mismatch.
+- Added .github/workflows/prepare-blinded-review-pack.yml and experiments/blinded-review-package-v0.1.md.
+- Important limitation: this is catalog-blinding, not guaranteed anonymity. A reviewer may recognize a painting, inscriptions, seals, or identify it through external search. The reviewer instructions disclose this limitation and ask reviewers to disclose recognition and avoid lookup.
+- Successful package workflow: https://github.com/yvsoucom/painting/actions/runs/49110974340. It generated a four-image package. ZIP SHA-256: 32479859c30655728a43d3866f697991bfba3620f735181c54f1329f2d56329e.
+- Artifact: blinded-painting-review-pack-v0.1 (GitHub artifact ID 16674104693; artifact digest sha256:dd8f872283be7bbfab33310b2eb0797cdc032a216b599702ad9c9b489b1179a6; expires 2027-01-12).
+- The simultaneous hosted test run passed all 72 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49110974334.
+
+No reviewer has yet submitted ratings. The four images remain unannotated and unassigned to evaluation splits. The next work is to add a submission-validation and inter-rater analysis path, then request independent domain review. Do not infer artistic quality or AGI from package generation.
