@@ -45,3 +45,40 @@ Ten images are still a small convenience sample, not a representative benchmark.
 - Standard CI run 315 passed **90 tests** on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49134790636
 
 The first CI run 307 exposed a stale assertion that expected the agreement warning to contain the exact phrase "too few". The warning was generalized for variable-size convenience samples, preserving the warning's meaning; run 315 passed after the correction.
+
+
+## Coordinator-side deterministic reconstruction
+
+The coordinator can now recreate the exact ten-item manifest, reviewer ZIP, and alias-to-catalog key from the retained acquisition artifact. Download the artifact from [acquisition run 2](https://github.com/yvsoucom/painting/actions/runs/49132131594/artifacts/16683980665) and verify that it is the original artifact (SHA-256 `7cd34c7e46ad19b11e6000a20f4ffdc3bd4e3831e8d53c1ee3403e9c0cdfc31a`). The script verifies this digest by default, checks the expected four baseline and six candidate IDs in exact order, extracts only the six candidate image files, and delegates byte-size/SHA-256 checks to the existing blinded-pack builder.
+
+From the repository root:
+
+```bash
+python scripts/reconstruct_review_pool_v0_2.py \
+  --candidate-artifact /path/to/met-landscape-candidates-v0.2.zip
+```
+
+By default, outputs are written under the gitignored `private/coordinator-review-v0.2/` directory:
+
+- `review-pool-v0.2.acquired.json` — exact ordered ten-item manifest for intake and analysis.
+- `blinded-review-key-v0.2.json` — private alias-to-catalog identity mapping.
+- `blinded-painting-review-pack-v0.2.zip` — reproducibly rebuilt reviewer package.
+- `candidate-images/` — the six extracted, checksum-verified candidate images.
+
+Only the reviewer ZIP may be shared with reviewers. Keep the private directory encrypted/access-controlled and outside version control and shared reviewer storage. The original four image files must remain available in the repository working tree. Do not edit or reorder either acquired manifest. The script intentionally rejects a different artifact digest, missing/reordered IDs, duplicate references, unsafe archive paths, image checksum mismatches, or a package whose aliases do not run from `painting-001` to `painting-010`.
+
+Use the reconstructed manifest for intake and analysis:
+
+```bash
+python scripts/intake_reviewer_submissions.py \
+  --submissions incoming/reviewer-a.json incoming/reviewer-b.json \
+  --reference-manifest private/coordinator-review-v0.2/review-pool-v0.2.acquired.json
+
+python scripts/analyze_reviewer_submissions.py \
+  --submissions private/reviewer_submissions/raw/reviewer-a.json \
+               private/reviewer_submissions/raw/reviewer-b.json \
+  --manifest private/coordinator-review-v0.2/review-pool-v0.2.acquired.json \
+  --output private/coordinator-review-v0.2/reviewer-agreement-v0.1.json
+```
+
+The identity key is for authorized coordinator interpretation after independent ratings are locked; it is not required by intake or agreement calculations and must not be merged into reviewer-facing files. Preserve original submissions and the intake hashes unchanged. No human ratings are implied by successful reconstruction or synthetic tests.
