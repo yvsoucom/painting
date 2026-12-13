@@ -1,8 +1,8 @@
 # Painting: UNH Three-Layer AGI Research Project
 
-**Status:** PSR 0.1 baseline, two-resource coordination, and a bounded notation-extension candidate implemented; visual/semantic validation and open-ended autonomy remain pending  
+**Status:** Three-layer prototype and research-data tooling implemented; semantic validation, human evaluation, and open-ended autonomy remain pending  
 **Date:** 2026-12-13  
-**Primary reference:** Lican Huang, The Universal Notation Hypothesis: The Road to Artificial General Intelligence, Revision 12 (2026), LaTeX source supplied by the user.  
+**Primary reference:** Lican Huang, *The Universal Notation Hypothesis: The Road to Artificial General Intelligence*, Revision 12 (2026), LaTeX source supplied by the user.  
 **Related implementation:** https://github.com/yvsoucom/Calligraphy
 
 ## 1. Research objective
@@ -26,12 +26,7 @@ These are functional boundaries, not necessarily separate processes or machines.
 
 ## 3. Initial domain and PSR scope
 
-Start with traditional Chinese landscape painting and a bounded scene, not all painting. Investigate candidate concepts including:
-- objects and regions (mountains, water, trees, rocks, dwellings, paths, boats);
-- spatial relations, depth, scale, overlap, and composition;
-- contour, texture, tonal value, ink density, and color;
-- operations such as placement, drawing, washing, layering, softening, and refinement;
-- brush and material behavior where representable and testable.
+Start with traditional Chinese landscape painting and a bounded scene, not all painting. Investigate candidate concepts including objects and regions; spatial relations, depth, scale, overlap, and composition; contour, texture, tonal value, ink density, and color; operations such as placement, drawing, washing, layering, softening, and refinement; and brush/material behavior where representable and testable.
 
 Painting Score Representation (PSR) is proposed in UNH Revision 12, not a completed or validated framework. Treat its vocabulary and schema as candidates. Every symbol and semantic rule needs a definition, examples, validation behavior, and provenance. Preserve uncertainty and interpretive ambiguity rather than disguising aesthetic judgments as objective facts.
 
@@ -39,7 +34,13 @@ A notation system is distinct from a notation instance: the system defines reusa
 
 ## 4. Development stages
 
-**Current progress (2026-12-13):** The research branch contains the PSR 0.1 schema/example/validator, deterministic SVG and scene-graph interpreters, a capability registry, multi-resource coordinator, and fixed-rule Layer 1 task-to-score baseline. Hosted GitHub Actions run 91 passed 32 tests. A constrained Layer 1 notation-engineering cycle now identifies one explicit gap (variable-pressure brushwork), proposes a PSR 0.2 `brush_stroke` candidate, and validates its contract and sample operation without registering it. Hosted Actions run 108 passed 43 tests on Python 3.11. This is bounded rule-based proposal/validation, not open-ended autonomous notation invention. A separate PSR 0.2 validator and pressure-varying SVG brush-stroke interpreter now exist; hosted Actions run 168 passed 56 tests on Python 3.11, including the mixed-primitive landscape score, version-specific CLI, quantitative pressure-width scaling, deterministic output, and complete ordered traces. The renderer is a geometric approximation, not physical brush simulation. A 15-operation mixed-primitive misty-landscape score and a dedicated PSR 0.2 CLI have been added. A provenance-first starter set of four The Met public-domain landscape records is catalogued; the four source images have now been downloaded, visually sanity-checked, and committed with SHA-256 checksums; they remain unannotated and unsplit. Layer 3 now has a notation-derived structural analyzer that reports role/primitive counts, coordinate bounds, pressure/length statistics, and uncalibrated geometric proxies. It does not inspect image pixels or measure aesthetics. Hosted GitHub Actions run 235 passed all 70 tests on Python 3.11, including structural analysis, CLI tests, and checksum verification of all four committed reference images. A provenance-separated annotation schema/runtime validator and a safe Met IIIF acquisition script now exist; independent human annotations and split assignment remain pending. Four empty annotation templates and a proposed five-dimension ordinal review rubric are available. A catalog-blinded reviewer-pack builder, separate identity key, and artifact workflow have been added. Submission validation, pairwise ordinal agreement analysis, and private hash-preserving submission intake are implemented; no independent ratings have been collected. The downloader records SHA-256 and file metadata in a separate acquired manifest and never rewrites the curated source manifest. Visual fidelity, semantic adequacy, and AGI hypotheses remain untested.
+**Implemented baseline (2026-12-13):** The research branch contains PSR 0.1 schema/example/validator, deterministic SVG and scene-graph interpreters, a capability registry, multi-resource coordinator, fixed-rule Layer 1 task-to-score baseline, bounded notation-engineering proposal cycle, and a separate PSR 0.2 brush-stroke validator/interpreter. A 15-operation mixed-primitive misty-landscape score is validated and rendered. The pressure-varying stroke interpreter constructs variable-width polygon outlines; it is a geometric approximation, not physical brush simulation.
+
+The research branch also contains four acquired Met public-domain landscape images and a separate acquired manifest with SHA-256 checksums. The original curated manifest is not rewritten by acquisition. Provenance-separated annotation schema/templates, a proposed five-dimension ordinal rubric, catalog-blinded reviewer package generation, submission validation, pairwise agreement analysis, and private hash-preserving intake are implemented. No real reviewer submissions or human ratings exist; all images remain metadata-only and unsplit.
+
+Layer 3 has two distinct analysis paths:
+- **Notation-derived structural analysis:** role/primitive counts, coordinate bounds, brush length/pressure statistics, and explicitly uncalibrated geometry proxies.
+- **Image-space analysis (new v0.1):** integrity verification of file identity, decoding, dimensions and declared metadata; deterministic grayscale luminance, thresholded dark occupancy, adjacent-pixel edge density, and coarse spatial/tonal grids. These are descriptive pixel statistics, not object recognition, semantic annotation, or aesthetic ratings.
 
 ### Stage 0 — Research foundation
 Preserve UNH terminology; distinguish source claims from implementation decisions; establish repository architecture, dialogue/action records, decision records, and reproducible experiment conventions.
@@ -48,7 +49,7 @@ Preserve UNH terminology; distinguish source claims from implementation decision
 Specify a minimal PSR schema; implement parser/validator and deterministic Layer 3 renderer; author one reference score; verify serialization, validation failures, score-to-render correspondence, and deterministic output. This is a baseline, not autonomous notation engineering.
 
 ### Stage 2 — Knowledge and grounding
-Build provenance-aware painting knowledge; add visual analysis where available; distinguish sourced observations, inferences, and aesthetic judgments; establish held-out evaluation examples.
+Build provenance-aware painting knowledge; add visual analysis where available; distinguish sourced observations, inferences, and aesthetic judgments; establish held-out evaluation examples. **Current sub-milestone:** acquired-image integrity checks and descriptive image-space feature extraction are implemented. Their hosted verification is recorded in the experiment/action log. Human annotations and split assignment remain external prerequisites.
 
 ### Stage 3 — Notation-system engineering
 Have Layer 1 identify representational gaps, propose schema/rule changes, examples and migrations, and test expressiveness, consistency, interpretability, composability, and implementation support. Version accepted changes and retain rejected proposals with reasons. Test on tasks not used to design the notation.
@@ -67,19 +68,7 @@ Test held-out compositions, unfamiliar object combinations, changed constraints,
 
 ## 5. Evaluation framework
 
-Report separately:
-1. Notation validity (grammar/schema and constraints).
-2. Semantic adequacy (task-relevant content and relationships).
-3. Interpretation correctness (whether interpreter operations correspond to the score).
-4. Implementation correctness (whether execution follows interpretation).
-5. Task and visual quality (human assessment and suitable objective measures).
-6. Coordination quality (capability selection, integration, conflict handling).
-7. Adaptation (measurable improvement after feedback).
-8. Transfer (held-out/unfamiliar tasks).
-9. Autonomy (agent decisions versus human-supplied decisions or fixed workflows).
-10. Efficiency and reliability (time, compute, failures, reproducibility, recovery).
-
-Use ablations to isolate notation, Layer 1 reasoning, and Layer 3 contributions. Use blinded human review where feasible. Aesthetic quality is partly subjective; disclose evaluator limitations.
+Report separately: notation validity; semantic adequacy; interpretation correctness; implementation correctness; task and visual quality; coordination quality; adaptation; transfer; autonomy; and efficiency/reliability. Use ablations to isolate notation, Layer 1 reasoning, and Layer 3 contributions. Use blinded human review where feasible. Aesthetic quality is partly subjective; disclose evaluator limitations.
 
 ## 6. Autonomy and safety boundaries
 
@@ -87,19 +76,17 @@ The agent may research, propose, implement, test, and revise within the reposito
 
 ## 7. Dialogue and action recording
 
-- dialogue/: dated summaries of user decisions and project discussions available to this workflow.
-- logs/actions.jsonl: append-only records of research, decisions, code changes, tests, commits, failures, and tool operations.
-- decisions/: architecture and research decisions with rationale and alternatives.
-- experiments/: protocols, configurations, raw results, and evaluation reports.
-- knowledge/: sourced knowledge with citation, provenance, confidence, and review status.
+- `dialogue/`: dated summaries of user decisions and project discussions available to this workflow.
+- `logs/actions.jsonl`: append-only records of research, decisions, code changes, tests, commits, failures, and tool operations.
+- `decisions/`: architecture and research decisions with rationale and alternatives.
+- `experiments/`: protocols, configurations, raw results, and evaluation reports.
+- `knowledge/`: sourced knowledge with citation, provenance, confidence, and review status.
 
-Each action record should include stable action ID, UTC timestamp, actor, action type, objective, inputs/references, changed paths, outcome, evidence, and related commit SHA when known. Never rewrite history; append a correction/superseding event.
-
-Conversation capture limitation: repository logs can record only instructions and assistant actions actually available to this workflow. They cannot automatically capture every ChatGPT interface message unless an export or integration is implemented. Do not describe project records as a complete platform transcript.
+Each action record should include stable action ID, UTC timestamp, actor, action type, objective, inputs/references, changed paths, outcome, evidence, and related commit SHA when known. Never rewrite history; append a correction/superseding event. Repository logs cannot automatically capture every ChatGPT interface message unless an export or integration is implemented.
 
 ## 8. Branch and release policy
 
-Keep main as the stable baseline. Work on research/unh-three-layer-foundation and subsequent topic branches. Commit changes with corresponding action-log entries. Merge only after review and relevant tests. Tag only reproducible milestones, not unvalidated claims.
+Keep main as the stable baseline. Work on `research/unh-three-layer-foundation` and subsequent topic branches. Commit changes with corresponding action-log entries. Merge only after review and relevant tests. Tag only reproducible milestones, not unvalidated claims.
 
 ## 9. Initial acceptance criteria
 
@@ -109,7 +96,7 @@ Autonomous notation development and transfer are later milestones and must be de
 
 ## 10. Reference basis
 
-- Huang, Lican. The Universal Notation Hypothesis: The Road to Artificial General Intelligence. Revision 12 (2026), source supplied for this project. Relevant topics: three-layer architecture; Agentic Notation Engineering; formal framework; Worked Example II: Painting Notation System Development; staged development; hypotheses H1–H6; limitations and evaluation of generality.
-- Huang, Lican. Shu Dao: A Calligraphy Score Framework Linking Calligraphy, Music, and Performance. arXiv:2606.00001 (2026). Related code: https://github.com/yvsoucom/Calligraphy
+- Huang, Lican. *The Universal Notation Hypothesis: The Road to Artificial General Intelligence*. Revision 12 (2026), source supplied for this project.
+- Huang, Lican. *Shu Dao: A Calligraphy Score Framework Linking Calligraphy, Music, and Performance*. arXiv:2606.00001 (2026). Related code: https://github.com/yvsoucom/Calligraphy
 
 UNH Revision 12 explicitly presents PSR as a proposed research concept, not a completed or validated framework. This project starts from that status.
