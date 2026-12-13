@@ -63,6 +63,15 @@ class BrushStrokeSvgTests(unittest.TestCase):
         self.assertEqual(result.trace[0]["primitive"], "brush_stroke")
         self.assertEqual(result.trace[0]["status"], "rendered")
 
+    def test_pressure_samples_control_local_stroke_width(self):
+        outline = BrushStrokeSvgInterpreter._brush_outline(
+            [[0.2, 0.5], [0.8, 0.5]], [0.25, 0.75], 100, 100, 20
+        )
+        points = [tuple(float(axis) for axis in item.split(",")) for item in outline.split()]
+        self.assertEqual(len(points), 4)
+        self.assertAlmostEqual(points[0][1] - points[3][1], 5.0)
+        self.assertAlmostEqual(points[1][1] - points[2][1], 15.0)
+
     def test_interpreter_declares_psr_02_capability(self):
         capability = BrushStrokeSvgInterpreter().describe_capability()
         self.assertEqual(capability["input_versions"], ["0.2"])
