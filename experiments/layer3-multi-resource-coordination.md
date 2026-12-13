@@ -34,3 +34,8 @@ Both current resources still consume the same PSR 0.1 score and are simple deter
 3. Add contract tests for malformed capabilities and PSR-version mismatch.
 4. Add a third genuinely distinct resource (for example, a visual quality evaluator) only after defining its measurable input/output contract.
 5. Compare single-resource and coordinated runs under matched tasks before making claims about coordination benefit.
+
+
+## CI diagnostic update
+
+The first hosted run (run 81, commit b20cf0f) executed 32 tests and failed two: the narrow-capability fixture accidentally declared every primitive as supported, and an existing Layer 1 CLI test omitted its `main` import. Both causes have been corrected in commits 2e27f39 and 57d0945. A fresh hosted run is required before claiming the suite passes.
