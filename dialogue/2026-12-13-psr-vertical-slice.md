@@ -344,3 +344,8 @@ The coordinator reconstruction gap has been addressed in `scripts/reconstruct_re
 The script also verifies that the reviewer ZIP contains ten image files and ten template rows with aliases `painting-001` through `painting-010`, that the identity key is not inside the reviewer ZIP, and that the key has the same alias sequence. The private output directory `private/coordinator-review-v0.2/` is now gitignored. Documentation gives the reconstruction command and exact manifest paths for intake and agreement analysis.
 
 Added unit tests for fixed-order composition, rejection of changed ordering/incomplete candidate lists, nested artifact extraction, and acquisition-artifact digest mismatch. These are software tests only. The coordinator must still protect the identity key and wait until independent ratings are locked before using it to interpret aliases. No real reviewer submission or human rating has been received. Work remains on `research/unh-three-layer-foundation`; `main` is unchanged.
+
+
+### Hosted verification
+
+The PSR test workflow completed successfully as run 376: all 96 tests passed on Python 3.11, including the new coordinator reconstruction tests for exact ordering, nested acquisition ZIP extraction, and artifact-digest rejection. The acquired four-image reference dataset verification and feature-analysis workflow steps also completed successfully. This validates the implementation and fixtures; it does not substitute for the coordinator's local execution of the full reconstruction command against the original acquisition artifact and baseline image files. The original acquisition artifact's downloaded outer ZIP SHA-256 matched the published digest. No reviewer ratings have been received.
