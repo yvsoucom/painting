@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Layer 2: PSR 0.1 score loading and structural validation."""
 from __future__ import annotations
 
