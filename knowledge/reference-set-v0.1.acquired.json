@@ -1,0 +1,121 @@
+{
+  "dataset_id": "met-chinese-landscape-reference-set-0.1",
+  "version": "0.1",
+  "created": "2026-12-13",
+  "purpose": "Provenance-first starter collection for developing annotation and evaluation methods for traditional Chinese landscape painting.",
+  "source_institution": "The Metropolitan Museum of Art",
+  "source_policy": {
+    "collection_page": "https://www.metmuseum.org/art/collection",
+    "open_access_statement": "The Met states that Open Access data and public-domain images are available for unrestricted commercial and noncommercial use without permission or fee.",
+    "rights_scope": "Each listed object page identifies its image as Public Domain; this records source-declared status and is not a legal opinion.",
+    "attribution_practice": "Retain The Met object page, object number, artist/title/date/medium metadata, and direct image URI in downstream copies and publications."
+  },
+  "items": [
+    {
+      "id": "met-1986-267-62",
+      "object_number": "1986.267.62",
+      "title": "Landscape",
+      "artist": "Wu Tao",
+      "artist_lifespan": "1840–1895",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 147.3,
+        "width": 39.7
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/36177",
+      "image_uri": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/36177/2206134/main-image",
+      "image_downloaded": true,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned",
+      "local_path": "data/reference_images/met-1986-267-62.jpg",
+      "sha256": "7d165949e78f547cc2a54e1b5ff86f03a4879d10da88ecebaa190ffdc68bcd2d",
+      "byte_size": 142036,
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "met-26-114-2",
+      "object_number": "26.114.2",
+      "title": "Landscape",
+      "artist": "Unidentified artist",
+      "period": "Ming dynasty (1368–1644)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; on silk",
+      "dimensions_cm": {
+        "height": 94,
+        "width": 111.8
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/51552",
+      "image_uri": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/51552/2232563/main-image",
+      "image_downloaded": true,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned",
+      "local_path": "data/reference_images/met-26-114-2.jpg",
+      "sha256": "7d330f6934d990a75e576dd5edc4695feb7b458ae580004b1090856855d42172",
+      "byte_size": 120625,
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "met-1986-267-24",
+      "object_number": "1986.267.24",
+      "title": "Landscape",
+      "artist": "Wu Xizai",
+      "artist_lifespan": "1799–1870",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "1858",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 155.6,
+        "width": 43.7
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/49451",
+      "image_uri": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49451/2204954/main-image",
+      "curatorial_note": "The Met describes powerful, rich brushstrokes, well-defined forms, opaque voids, and influence from seal-carving aesthetics. This is institutional interpretation, not a project annotation.",
+      "image_downloaded": true,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned",
+      "local_path": "data/reference_images/met-1986-267-24.jpg",
+      "sha256": "94ed7471d8a3a9211b883864ec9d00814df7aee38e0cb7ba45000845b3c09bda",
+      "byte_size": 121102,
+      "media_type": "image/jpeg"
+    },
+    {
+      "id": "met-45-97-7",
+      "object_number": "45.97.7",
+      "title": "Landscape",
+      "artist": "Unidentified artist; in the style of Kuncan",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "1661",
+      "medium": "Hanging scroll; ink and color washes on paper",
+      "dimensions_cm": {
+        "height": 115.6,
+        "width": 33
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/53564",
+      "image_uri": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/53564/2234169/main-image",
+      "image_downloaded": true,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned",
+      "local_path": "data/reference_images/met-45-97-7.jpg",
+      "sha256": "a2dce242bdca3e211d0aa90d22e94c438f47f9f78ceea7b298e7bff1108bedbe",
+      "byte_size": 173971,
+      "media_type": "image/jpeg"
+    }
+  ],
+  "research_cautions": [
+    "Starter set only; not representative of the breadth of Chinese landscape painting.",
+    "All items remain unassigned to development/validation/test splits pending an explicit sampling and annotation protocol.",
+    "No image-derived labels or aesthetic scores have been created.",
+    "Keep curatorial descriptions, direct visual observations, and model inferences in separate fields."
+  ],
+  "acquisition": {
+    "method": "scripts/acquire_met_references.py",
+    "integrity": "SHA-256 of downloaded response bytes",
+    "images_downloaded": 4
+  }
+}
