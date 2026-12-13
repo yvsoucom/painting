@@ -1,3 +1,4 @@
+import hashlib
 import json
 import tempfile
 import unittest
@@ -102,6 +103,20 @@ class ReferenceAcquisitionTests(unittest.TestCase):
             self.assertEqual(result["items"][0]["sha256"], "8b09f90a51520ada8deb12395bfae67a822a4eb104ebda65a15f6aa36efaeaec")
             self.assertFalse(source["items"][0]["image_downloaded"])
             self.assertTrue(result["items"][0]["image_downloaded"])
+
+
+    def test_acquired_reference_images_match_committed_sha256_manifest(self):
+        manifest = json.loads((ROOT / "knowledge" / "reference-set-v0.1.acquired.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["acquisition"]["images_downloaded"], 4)
+        self.assertEqual(len(manifest["items"]), 4)
+        for item in manifest["items"]:
+            image_path = ROOT / item["local_path"]
+            self.assertTrue(image_path.is_file(), item["id"])
+            data = image_path.read_bytes()
+            self.assertEqual(len(data), item["byte_size"], item["id"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"], item["id"])
+            self.assertEqual(item["annotation_status"], "metadata_only")
+            self.assertEqual(item["evaluation_split"], "unassigned")
 
     def test_non_met_host_is_rejected(self):
         source = {"items": [{"id": "safe-id", "image_uri": "https://example.com/image.jpg"}]}
