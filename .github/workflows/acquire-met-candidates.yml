@@ -1,0 +1,63 @@
+name: Acquire expanded Met landscape candidates
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/unh-three-layer-foundation
+    paths:
+      - knowledge/reference-candidates-met-v0.2.json
+      - scripts/acquire_met_references.py
+      - .github/workflows/acquire-met-candidates.yml
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/unh-three-layer-foundation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package and image tooling
+        run: python -m pip install -e .
+      - name: Resolve Met records and download only API-confirmed public-domain images
+        run: |
+          python scripts/acquire_met_references.py \
+            --manifest knowledge/reference-candidates-met-v0.2.json \
+            --download-dir data/reference_images_v0.2 \
+            --output-manifest knowledge/reference-candidates-met-v0.2.acquired.json
+      - name: Verify image bytes and metadata
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/verify_reference_images.py \
+            --manifest knowledge/reference-candidates-met-v0.2.acquired.json \
+            --root .
+      - name: Extract descriptive image-space features
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/analyze_reference_images.py \
+            --manifest knowledge/reference-candidates-met-v0.2.acquired.json \
+            --root . \
+            --output /tmp/reference-candidates-v0.2-features.json
+      - name: Package acquired candidates and integrity manifest
+        run: |
+          zip -r /tmp/met-landscape-candidates-v0.2.zip \
+            data/reference_images_v0.2 \
+            knowledge/reference-candidates-met-v0.2.acquired.json \
+            /tmp/reference-candidates-v0.2-features.json
+      - name: Upload candidate dataset artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: met-landscape-candidates-v0.2
+          path: /tmp/met-landscape-candidates-v0.2.zip
+          if-no-files-found: error
+          retention-days: 30
