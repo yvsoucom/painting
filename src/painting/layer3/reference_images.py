@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Integrity checks and descriptive image-space features for reference images.
 
 Measurements are reproducible pixel statistics, not semantic labels or aesthetic scores.
