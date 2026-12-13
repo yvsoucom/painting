@@ -1,0 +1,1 @@
+"""Painting research prototype package."""
