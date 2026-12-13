@@ -1,0 +1,16 @@
+{
+  "annotation_version": "0.1",
+  "reference_id": "met-26-114-2",
+  "source": {
+    "institution": "The Metropolitan Museum of Art",
+    "object_number": "26.114.2",
+    "object_page": "https://www.metmuseum.org/art/collection/search/51552",
+    "image_uri": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/51552/2232563/main-image",
+    "rights": "Public Domain (as identified on the source object page)"
+  },
+  "review_status": "metadata_only",
+  "evaluation_split": "unassigned",
+  "curatorial_interpretations": [],
+  "human_annotations": [],
+  "model_inferences": []
+}
