@@ -17,7 +17,15 @@ From the repository root:
 python -m unittest discover -s tests -v
 ```
 
-Render the example:
+Install the package in editable mode and use the CLI:
+
+\`\`\`bash
+python -m pip install -e .
+painting-psr validate examples/first-misty-landscape.psr.json
+painting-psr render examples/first-misty-landscape.psr.json --output first-misty-landscape.svg
+\`\`\`
+
+Alternatively, render the example:
 
 ```bash
 PYTHONPATH=src python -c "from painting.psr import load_score, render_svg; from pathlib import Path; Path('first-misty-landscape.svg').write_text(render_svg(load_score('examples/first-misty-landscape.psr.json')), encoding='utf-8')"
