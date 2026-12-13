@@ -168,3 +168,8 @@ Added `src/painting/layer3/score_analysis.py` with `analyze_score_v0_2`. It vali
 Added unit tests and a PSR 0.2 CLI `analyze` subcommand, with a reproducible experiment note. The existing PSR 0.1 CLI is not changed. During test construction, the proxy expectations were recalculated directly from the formula (352 px² ink proxy and 375 px² filled-polygon proxy for the test fixture) before verification.
 
 Research interpretation: this creates provenance-aware evaluation infrastructure and a notation-derived feedback signal. It does not yet compare rendered output with historical references, validate visual quality, or make Layer 1 adaptive. Hosted CI is pending.
+
+
+### Structural-analysis CLI test correction
+
+Hosted Actions run 186 executed 61 tests and failed only because the CLI test expected 11 brush-stroke operations in the 15-operation landscape. Counting the score operations gives 10 brush_stroke entries; the remaining five operations are legacy primitives. Corrected the test expectation to 10. The failure was an incorrect test fixture expectation, not an analyzer runtime failure. Fresh hosted verification is pending. Run: https://github.com/yvsoucom/painting/actions/runs/49108243177.
