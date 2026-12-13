@@ -7,6 +7,7 @@ name = "unh-painting"
 version = "0.1.0"
 description = "Experimental three-layer painting notation research prototype"
 requires-python = ">=3.10"
+dependencies = ["Pillow>=10.0"]
 
 license = { text = "MIT" }
 
@@ -14,6 +15,8 @@ license = { text = "MIT" }
 painting-psr = "painting.cli:main"
 painting-agent = "painting.layer1.cli:main"
 painting-psr-v0-2 = "painting.cli_v0_2:main"
+painting-reference-verify = "scripts.verify_reference_images:main"
+painting-reference-analyze = "scripts.analyze_reference_images:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
