@@ -36,7 +36,7 @@ class MetDynamicAcquisitionTests(unittest.TestCase):
                 payload = {
                     "objectID": 12345,
                     "isPublicDomain": is_public_domain,
-                    "primaryImage": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/12345/67890/main-image",
+                    "primaryImage": "https://images.metmuseum.org/CRDImages/as/original/DP-test.jpg",
                     "objectURL": "https://www.metmuseum.org/art/collection/search/12345",
                 }
                 return FakeResponse(json.dumps(payload).encode("utf-8"))
@@ -64,7 +64,7 @@ class MetDynamicAcquisitionTests(unittest.TestCase):
             item = acquired["items"][0]
             self.assertEqual(len(calls), 2)
             self.assertIn("/public/collection/v1/objects/12345", calls[0])
-            self.assertIn("/api/collection/v1/iiif/12345/67890/main-image", calls[1])
+            self.assertIn("/CRDImages/as/original/DP-test.jpg", calls[1])
             self.assertTrue(item["image_downloaded"])
             self.assertTrue(item["met_api_verified"]["is_public_domain"])
             self.assertEqual(item["sha256"], hashlib.sha256(self.image_bytes).hexdigest())
