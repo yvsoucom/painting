@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Layer 3 deterministic SVG interpretation for PSR 0.1."""
 from __future__ import annotations
 
