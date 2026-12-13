@@ -48,3 +48,16 @@ The Layer 1 implementation remains a fixed-rule baseline. It does not autonomous
 Added a second Layer 3 implementation, a deterministic scene-graph JSON interpreter, alongside the SVG renderer. Both consume PSR 0.1 but declare different output media types. Layer 1 now selects the interpreter by matching the task's requested output format to the capability contract. The same score can be rendered to SVG or projected to structured scene-graph JSON.
 
 Added task schema support for output_format, CLI output-path flexibility, scene-graph tests, and Layer 1 selection tests. The local test suite passed 21 tests. This is limited evidence for H3's implementation-selection component only. It does not demonstrate multi-resource coordination, capability discovery, cross-domain mappings, autonomous notation engineering, or H7's controlled specialization benefit.
+
+
+## 2026-12-13 — Capability registry and multi-resource coordination
+
+The user approved continued autonomous development and explicitly requested that this discussion be saved. The work remains isolated on `research/unh-three-layer-foundation`; `main` remains the original stable baseline.
+
+Added a Layer 3 capability registry that validates required contract fields, rejects duplicate capability IDs, and selects implementations by notation/version, output media type, and primitive coverage. Added a multi-resource coordinator that sends one validated PSR score to multiple selected implementations and records each output, trace, capability ID/version, and failure independently. Aggregate execution reports completed, partial, or failed without discarding successful sibling results.
+
+Added a Layer 1 multi-output path: `run_multi_output` authors one PSR score and requests both SVG and scene-graph JSON by default. The notation instance is shared unchanged across the two implementations. Added 11 tests covering registry behavior, compatibility, dual-resource execution, missing resources, partial failure, and Layer 1 multi-output planning.
+
+Important verification boundary: the earlier baseline had 21 locally passing tests. The 11 new tests are committed, but the combined 32-test suite has not yet been run in this session, and hosted GitHub Actions remains unverified. No test-pass claim is made for this new milestone until execution evidence is available.
+
+Research interpretation: this is a deterministic two-resource orchestration baseline and a step toward H3 coordination. It is not autonomous resource discovery, adaptive planning, autonomous notation engineering, or AGI evidence. The next action is to execute and verify the expanded suite, then add a third genuinely distinct capability with measurable behavior.
