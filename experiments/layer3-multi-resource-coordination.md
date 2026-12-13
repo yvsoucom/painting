@@ -39,3 +39,6 @@ Both current resources still consume the same PSR 0.1 score and are simple deter
 ## CI diagnostic update
 
 The first hosted run (run 81, commit b20cf0f) executed 32 tests and failed two: the narrow-capability fixture accidentally declared every primitive as supported, and an existing Layer 1 CLI test omitted its `main` import. Both causes have been corrected in commits 2e27f39 and 57d0945. A fresh hosted run is required before claiming the suite passes.
+
+
+A second hosted run (run 87, commit 57d0945) confirmed the earlier CLI error and primitive-compatibility fixture were fixed. One partial-failure test still failed because the simulated faulting interpreter did not declare support for the score's primitives, so compatibility validation correctly prevented execution before the injected runtime error. The fault-injection fixture now declares all primitives; the next run will verify actual failure isolation.
