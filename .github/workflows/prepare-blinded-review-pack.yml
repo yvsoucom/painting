@@ -1,0 +1,41 @@
+name: Prepare blinded painting review pack
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/unh-three-layer-foundation
+    paths:
+      - scripts/build_blinded_review_pack.py
+      - knowledge/reference-set-v0.1.acquired.json
+      - knowledge/annotation-rubric-v0.1.json
+      - experiments/human-annotation-rubric-v0.1.md
+      - .github/workflows/prepare-blinded-review-pack.yml
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-review-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/unh-three-layer-foundation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build blinded reviewer package
+        run: |
+          python scripts/build_blinded_review_pack.py \
+            --output-zip /tmp/blinded-review-pack-v0.1.zip \
+            --identity-key /tmp/private/blinded-review-key-v0.1.json
+      - name: Upload reviewer package only
+        uses: actions/upload-artifact@v4
+        with:
+          name: blinded-painting-review-pack-v0.1
+          path: /tmp/blinded-review-pack-v0.1.zip
+          if-no-files-found: error
+          retention-days: 30
