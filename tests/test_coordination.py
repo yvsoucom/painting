@@ -39,6 +39,7 @@ class FaultyInterpreter(NarrowInterpreter):
     def describe_capability(self):
         contract = super().describe_capability()
         contract["output_media_type"] = "application/x-test-failure"
+        contract["supported_primitives"] = ["polyline", "polygon", "ellipse", "rect"]
         return contract
 
 
