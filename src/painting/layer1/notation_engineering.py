@@ -159,10 +159,19 @@ def validate_extension_candidate(candidate: Any) -> dict[str, Any]:
         raise NotationEngineeringError("base notation must be PSR 0.1")
     if candidate["target_notation"] != {"name": "PSR", "version": "0.2"}:
         raise NotationEngineeringError("target notation must be PSR 0.2")
-    if candidate["gap"].get("id") != BRUSHWORK_GAP:
+    if not isinstance(candidate["gap"], dict) or candidate["gap"].get("id") != BRUSHWORK_GAP:
         raise NotationEngineeringError("candidate does not address the identified gap")
-    if candidate["primitive"].get("name") != "brush_stroke":
-        raise NotationEngineeringError("candidate must define brush_stroke")
+    if candidate["gap"] != BRUSHWORK_EXTENSION["gap"]:
+        raise NotationEngineeringError("candidate gap definition does not match its evidence")
+    if candidate["primitive"] != BRUSHWORK_EXTENSION["primitive"]:
+        raise NotationEngineeringError("candidate primitive contract is incomplete or inconsistent")
+    if candidate["constraints"] != BRUSHWORK_EXTENSION["constraints"]:
+        raise NotationEngineeringError("candidate constraints do not match the validated profile")
+    source_gap = candidate["source_gap_report"]
+    if not isinstance(source_gap, dict) or source_gap.get("gap_id") != BRUSHWORK_GAP or source_gap.get("status") != "identified":
+        raise NotationEngineeringError("candidate must trace to an identified source gap")
+    if candidate["status"] != "proposed":
+        raise NotationEngineeringError("candidate status must be proposed before validation")
     example_result = validate_brush_stroke_operation(
         candidate["validation_example"], candidate["constraints"]
     )
