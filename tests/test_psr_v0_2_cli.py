@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from painting.layer2.cli_v0_2 import main
+from painting.cli_v0_2 import main
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORE = ROOT / "examples" / "first-misty-landscape-v0.2.psr.json"
