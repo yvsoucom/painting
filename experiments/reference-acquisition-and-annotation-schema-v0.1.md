@@ -22,9 +22,10 @@ The initial local execution environment could not retrieve the binary image endp
 
 - Schema: schema/annotation-0.1.schema.json
 - Python validation contract: painting.knowledge.annotations.validate_annotation_record
-- Empty metadata-only example: examples/annotations/met-1986-267-62.annotation.json
+- Four empty metadata-only examples: examples/annotations/*.annotation.json
+- Pilot rating rubric: experiments/human-annotation-rubric-v0.1.md and knowledge/annotation-rubric-v0.1.json
 
-The record keeps institutional source metadata, attributed curatorial interpretations, direct human annotations, and model inferences in separate fields. Human annotations include annotator identity, rubric version, timestamp, confidence, rationale, observations, and optional normalized image regions. Model inferences include model name/version, method, timestamp, confidence, and observations. A metadata-only record cannot contain human or model labels. An annotated/reviewed record requires at least one human annotation.
+The record keeps institutional source metadata, attributed curatorial interpretations, direct human annotations, and model inferences in separate fields. Human annotations include annotator identity, rubric version, timestamp, confidence, rationale, observations, and optional normalized image regions. Model inferences include model name/version, method, timestamp, confidence, and observations. A metadata-only record cannot contain human or model labels. An annotated/reviewed record requires at least one human annotation. Human annotations may carry optional ordinal ratings for the five dimensions defined by rubric v0.1; each rating requires a 1–5 integer score and a written rationale. The rubric is proposed for a pilot and is not expert-validated; no ratings have yet been entered.
 
 The schema is the interchange contract; the Python validator is the runtime validation path currently covered by tests. JSON Schema format keywords may require format-checking support in downstream validators.
 
