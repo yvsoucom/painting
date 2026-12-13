@@ -25,9 +25,9 @@ class NarrowInterpreter:
             "version": "0.1.0",
             "input_notation": "PSR",
             "input_versions": ["0.1"],
-            "output_media_type": "image/svg+xml",
+            "output_media_type": "application/x-test-failure",
             "deterministic": True,
-            "supported_primitives": ["ellipse"],
+            "supported_primitives": ["polyline", "polygon", "ellipse", "rect"],
             "limitations": [],
         }
 
@@ -87,7 +87,7 @@ class MultiResourceCoordinatorTests(unittest.TestCase):
         registry = CapabilityRegistry([SvgInterpreter(), NarrowInterpreter()])
         result = MultiResourceCoordinator(registry).execute(self.score, [
             {"name": "visual", "output_media_type": "image/svg+xml"},
-            {"name": "broken", "output_media_type": "image/svg+xml"},
+            {"name": "broken", "output_media_type": "application/x-test-failure"},
         ])
         self.assertEqual(result["status"], "partial")
         self.assertEqual(result["results"][0]["status"], "completed")
