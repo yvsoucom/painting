@@ -9,6 +9,7 @@ from typing import Any
 
 from painting.layer2.psr import validate_score
 from painting.layer3.svg import InterpretationResult, SvgInterpreter
+from painting.layer3.scene_graph import SceneGraphInterpreter
 
 
 class NotationGapError(ValueError):
@@ -43,7 +44,7 @@ class RuleBasedLandscapeAgent:
     supported_elements = {"mountain", "water", "tree", "sun"}
 
     def __init__(self, interpreters: list[SvgInterpreter] | None = None):
-        self.interpreters = interpreters or [SvgInterpreter()]
+        self.interpreters = interpreters or [SvgInterpreter(), SceneGraphInterpreter()]
 
     def analyze_task(self, task: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(task, dict):
@@ -58,6 +59,9 @@ class RuleBasedLandscapeAgent:
         elements = task.get("elements")
         if not isinstance(elements, list) or not elements or not all(isinstance(x, str) for x in elements):
             raise ValueError("elements must be a non-empty array of strings")
+        output_format = task.get("output_format", "svg")
+        if output_format not in {"svg", "scene_graph_json"}:
+            raise ValueError("output_format must be svg or scene_graph_json")
         unsupported = sorted(set(elements) - self.supported_elements)
         if unsupported:
             raise NotationGapError(unsupported)
@@ -67,6 +71,7 @@ class RuleBasedLandscapeAgent:
             "layout": task.get("layout", "mountains_over_water"),
             "notation_candidates": ["PSR 0.1"],
             "unsupported_elements": [],
+            "output_format": output_format,
         }
 
     def _author_score(self, task: dict[str, Any], analysis: dict[str, Any]) -> dict[str, Any]:
@@ -98,10 +103,18 @@ class RuleBasedLandscapeAgent:
         analysis = self.analyze_task(task)
         score = self._author_score(task, analysis)
         validate_score(score)
+        desired_media_type = {
+            "svg": "image/svg+xml",
+            "scene_graph_json": "application/json",
+        }[analysis["output_format"]]
         selected = None
         for interpreter in self.interpreters:
             capability = interpreter.describe_capability()
-            if capability["input_notation"] == "PSR" and "0.1" in capability["input_versions"]:
+            if (
+                capability["input_notation"] == "PSR"
+                and "0.1" in capability["input_versions"]
+                and capability["output_media_type"] == desired_media_type
+            ):
                 selected = interpreter
                 break
         if selected is None:
