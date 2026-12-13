@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from painting.cli_v0_2 import main\nfrom painting.layer3.svg_v0_2 import BrushStrokeSvgInterpreter
+from painting.cli_v0_2 import main
+from painting.layer3.svg_v0_2 import BrushStrokeSvgInterpreter
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORE = ROOT / "examples" / "first-misty-landscape-v0.2.psr.json"
