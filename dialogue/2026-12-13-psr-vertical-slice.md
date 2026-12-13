@@ -173,3 +173,8 @@ Research interpretation: this creates provenance-aware evaluation infrastructure
 ### Structural-analysis CLI test correction
 
 Hosted Actions run 186 executed 61 tests and failed only because the CLI test expected 11 brush-stroke operations in the 15-operation landscape. Counting the score operations gives 10 brush_stroke entries; the remaining five operations are legacy primitives. Corrected the test expectation to 10. The failure was an incorrect test fixture expectation, not an analyzer runtime failure. Fresh hosted verification is pending. Run: https://github.com/yvsoucom/painting/actions/runs/49108243177.
+
+
+### Structural analysis hosted verification
+
+After correcting the landscape's brush-stroke count expectation from 11 to 10, hosted GitHub Actions run 189 passed all **61 tests** on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49108304954. This verifies the structural analyzer and CLI against the current test fixtures. It does not validate visual fidelity or aesthetic quality. The four Met reference records remain metadata-only and unsplit.
