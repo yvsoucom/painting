@@ -1,6 +1,6 @@
 # Layer 1 — Rule-Based Landscape Baseline
 
-This module is the first executable Layer 1 baseline. It accepts a high-level task specification, checks whether the task falls within its fixed supported subset, authors a PSR 0.1 instance, selects a compatible registered interpreter, and returns the score, interpretation, execution trace, and a decision record.
+This module is the first executable Layer 1 baseline. It accepts a high-level task specification, checks whether the task falls within its fixed supported subset, authors a PSR 0.1 instance, selects a compatible registered interpreter based on requested output media type, and returns the score, interpretation, execution trace, and a decision record.
 
 ## Run
 
@@ -13,7 +13,7 @@ painting-agent run examples/tasks/misty-landscape.task.json \
 
 ## Current scope
 
-Supported elements: mountain, water, tree, and sun. Supported composition: mountains over water. The layout and geometry are fixed rules.
+Supported elements: mountain, water, tree, and sun. Supported composition: mountains over water. Supported output formats: SVG and structured scene-graph JSON. The layout and geometry are fixed rules.
 
 If an element is unsupported, the agent returns a proposed notation/composition gap with status `proposed_not_validated`. It does not silently modify the PSR schema or claim that it has engineered a new notation system.
 
