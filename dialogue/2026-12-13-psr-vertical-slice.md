@@ -268,3 +268,22 @@ To complete the review data lifecycle, a local-only intake path was added.
 - Hosted GitHub Actions run 265 passed all 80 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49111490253.
 
 No real reviewer submissions have been received. The intake/analysis tools are ready for use when independent reviewers return completed forms. Synthetic fixtures remain software tests only.
+
+
+## 2026-12-13 — Reference image integrity and image-space feature extraction
+
+Continued the Stage 2 grounding work on `research/unh-three-layer-foundation`; `main` remains the stable baseline.
+
+Added `src/painting/layer3/reference_images.py` with two separate functions:
+- `verify_reference_manifest` checks unique reference IDs/paths, safe relative paths, acquisition flags, file existence, SHA-256, byte size, image decoding, detected dimensions/format, and media type. It also reports duplicate content hashes.
+- `analyze_reference_image` extracts deterministic grayscale features: normalized luminance mean/stddev, thresholded dark-pixel occupancy, adjacent-pixel edge density, a coarse 4×4 dark-occupancy grid, and coarse tonal variation. Images are resized to a maximum 256-pixel side with Pillow LANCZOS.
+
+Added command-line scripts and installed entry points:
+- `painting-reference-verify`
+- `painting-reference-analyze --output <path>`
+
+Added synthetic PNG unit tests for checksum/size mismatches, path traversal, deterministic bounded feature output, and grid parameter validation. Pillow is now an explicit runtime dependency and CI installs the package before running tests. CI also verifies the four committed reference images and runs image-space analysis against them.
+
+Interpretation boundary: these are reproducible pixel statistics only. They do not recognize objects, infer semantic composition, distinguish brushwork from paper/compression artifacts, assess historical authenticity, or measure artistic quality. They do not create model-inference records or substitute for human annotation. All four references remain `metadata_only` and `evaluation_split=unassigned`; no human ratings or benchmark splits are claimed.
+
+The detailed protocol is recorded in `experiments/reference-image-integrity-and-features-v0.1.md`. Hosted verification and the exact test count are to be appended after the GitHub Actions run completes.
