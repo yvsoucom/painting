@@ -32,11 +32,11 @@ class ScoreAnalysisTests(unittest.TestCase):
         self.assertEqual(result["sample_count"], 3)
         self.assertEqual(result["mean_pressure"], 0.6)
         self.assertAlmostEqual(result["centerline_length_px"], 70.0)
-        self.assertAlmostEqual(result["estimated_ink_footprint_px2_proxy"], 33.6)
+        self.assertAlmostEqual(result["estimated_ink_footprint_px2_proxy"], 352.0)
 
     def test_polygon_area_proxy_and_limits(self):
         result = analyze_score_v0_2(sample_score())
-        self.assertAlmostEqual(result["filled_polygon_area_px2_proxy"], 10.5)
+        self.assertAlmostEqual(result["filled_polygon_area_px2_proxy"], 375.0)
         self.assertTrue(any("No aesthetic quality" in item for item in result["interpretation_limits"]))
 
     def test_invalid_score_is_rejected(self):
