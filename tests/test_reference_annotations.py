@@ -32,10 +32,13 @@ def metadata_only_record():
 class ReferenceAnnotationTests(unittest.TestCase):
     def test_annotation_schema_and_metadata_template_are_valid_json(self):
         schema = json.loads((ROOT / "schema" / "annotation-0.1.schema.json").read_text(encoding="utf-8"))
-        template = json.loads((ROOT / "examples" / "annotations" / "met-1986-267-62.annotation.json").read_text(encoding="utf-8"))
         self.assertEqual(schema["properties"]["annotation_version"]["const"], "0.1")
-        self.assertEqual(template["review_status"], "metadata_only")
-        self.assertEqual(validate_annotation_record(template), template)
+        templates = sorted((ROOT / "examples" / "annotations").glob("*.annotation.json"))
+        self.assertEqual(len(templates), 4)
+        for path in templates:
+            template = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(template["review_status"], "metadata_only")
+            self.assertEqual(validate_annotation_record(template), template)
 
     def test_human_and_model_evidence_are_kept_in_separate_fields(self):
         record = metadata_only_record()
@@ -117,6 +120,34 @@ class ReferenceAcquisitionTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"], item["id"])
             self.assertEqual(item["annotation_status"], "metadata_only")
             self.assertEqual(item["evaluation_split"], "unassigned")
+
+
+    def test_visual_ratings_follow_versioned_ordinal_rubric(self):
+        record = metadata_only_record()
+        record["review_status"] = "annotated"
+        record["human_annotations"] = [{
+            "annotation_id": "h1", "annotator_id": "reviewer-a", "rubric_version": "0.1",
+            "created_at": "2026-12-13T00:00:00Z", "confidence": 0.8, "rationale": "Visible evidence only.",
+            "observations": [], "regions": [],
+            "ratings": [{"dimension": "composition_coherence", "score": 4, "rationale": "Major masses form a readable hierarchy."}],
+        }]
+        self.assertIs(validate_annotation_record(record), record)
+
+    def test_visual_rating_rejects_out_of_range_and_duplicate_dimensions(self):
+        record = metadata_only_record()
+        record["review_status"] = "annotated"
+        base = {"dimension": "composition_coherence", "score": 4, "rationale": "Evidence."}
+        record["human_annotations"] = [{
+            "annotation_id": "h1", "annotator_id": "reviewer-a", "rubric_version": "0.1",
+            "created_at": "2026-12-13T00:00:00Z", "confidence": 0.8, "rationale": "Visible evidence only.",
+            "observations": [], "regions": [],
+            "ratings": [dict(base, score=6)],
+        }]
+        with self.assertRaises(AnnotationValidationError):
+            validate_annotation_record(record)
+        record["human_annotations"][0]["ratings"] = [base, dict(base)]
+        with self.assertRaises(AnnotationValidationError):
+            validate_annotation_record(record)
 
     def test_non_met_host_is_rejected(self):
         source = {"items": [{"id": "safe-id", "image_uri": "https://example.com/image.jpg"}]}
