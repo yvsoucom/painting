@@ -41,3 +41,10 @@ Added an explicit sun semantic role to the provisional PSR 0.1 role vocabulary, 
 The complete local test run now passes 18 tests, including Layer 1 score authoring, deterministic repeatability, unsupported-element gap proposals, Layer 1 CLI output, and all prior Layer 2/Layer 3 tests. The pyproject.toml metadata was parsed successfully after correcting the console-script table placement.
 
 The Layer 1 implementation remains a fixed-rule baseline. It does not autonomously invent or validate notation-system changes; unsupported concepts are only proposed for later engineering and evaluation.
+
+
+## 2026-12-13 — Second Layer 3 capability and H3 selection test
+
+Added a second Layer 3 implementation, a deterministic scene-graph JSON interpreter, alongside the SVG renderer. Both consume PSR 0.1 but declare different output media types. Layer 1 now selects the interpreter by matching the task's requested output format to the capability contract. The same score can be rendered to SVG or projected to structured scene-graph JSON.
+
+Added task schema support for output_format, CLI output-path flexibility, scene-graph tests, and Layer 1 selection tests. The local test suite passed 21 tests. This is limited evidence for H3's implementation-selection component only. It does not demonstrate multi-resource coordination, capability discovery, cross-domain mappings, autonomous notation engineering, or H7's controlled specialization benefit.
