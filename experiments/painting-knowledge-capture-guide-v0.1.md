@@ -6,7 +6,13 @@
 
 Capture explicit, attributable knowledge that Layer 1 can use to develop or adapt the painting notation system and author painting-specific notation instances. Knowledge is an input to reasoning, not a substitute for reasoning or a pre-approved notation specification.
 
-## 2. What to capture
+## 2. Recommended development order
+
+Begin with general cross-style foundations needed to describe a landscape image: composition and spatial relationships, visual elements and part-whole relations, overlap, scale/depth cues, tonal relationships, and observable mark/stroke attributes. Next capture material and technique knowledge, then knowledge about individual landscape elements. Only after this baseline should the project add style-, school-, period-, or artist-specific knowledge. Finally, record observations about each reference image and human comparison feedback. This sequence is a practical engineering choice: it avoids prematurely hard-coding one style into the initial notation. It does not imply that all Chinese painting traditions share one rule set.
+
+The machine-readable topic scaffold is `knowledge/painting-knowledge-taxonomy-v0.1.json`. Its categories are prompts for knowledge capture, not validated art-historical propositions.
+
+## 3. What to capture
 
 Capture knowledge in small, independently traceable entries, for example:
 
@@ -21,7 +27,7 @@ Capture knowledge in small, independently traceable entries, for example:
 
 These are topic categories, not claims that any particular rule is universally true. Qualify statements by style, period, medium, source, and context.
 
-## 3. Required provenance
+## 4. Required provenance
 
 Each entry in `knowledge/painting-knowledge-v0.1.json` must identify:
 
@@ -35,7 +41,7 @@ Each entry in `knowledge/painting-knowledge-v0.1.json` must identify:
 
 Do not silently upgrade an inference or personal preference into established art-historical fact. Where sources or practitioners disagree, preserve the alternatives and context.
 
-## 4. Agent workflow
+## 5. Agent workflow
 
 For each task, Layer 1 should:
 
@@ -49,7 +55,7 @@ For each task, Layer 1 should:
 
 A notation rule derived from knowledge must cite the supporting knowledge IDs and record whether the rule is proposed, tested, accepted, or rejected.
 
-## 5. Human comparison and feedback
+## 6. Human comparison and feedback
 
 After rendering, a knowledgeable human compares the original and simulated images and records concrete observations, not an unexplained score. Each observation should identify the image/run, visible region or element, discrepancy or correspondence, suggested correction, and whether the suggestion is a fact, preference, or hypothesis.
 
@@ -63,10 +69,10 @@ Layer 1 should classify the correction target:
 
 Preserve the original observation and the agent's response. Record accepted and rejected corrections with reasons, then rerun the affected stages.
 
-## 6. Evidence and limits
+## 7. Evidence and limits
 
 Keep human-supplied knowledge, agent-generated reasoning, notation artifacts, renderer behavior, machine-computed metrics, and human comparison observations separate in the experiment record. Do not claim autonomous discovery of knowledge supplied by a person. Do not treat pixel similarity as semantic or aesthetic truth. The ten current images are development cases and must not be called a held-out benchmark if they influence design or correction.
 
-## 7. Machine-readable template
+## 8. Machine-readable template
 
 Add entries to `knowledge/painting-knowledge-v0.1.json`. Keep the top-level contract and provenance fields intact. Never invent sources, provider identities, confidence values, or validation outcomes.
