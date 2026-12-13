@@ -69,3 +69,8 @@ The first hosted Actions run for the coordination work completed with 32 tests, 
 
 
 A second CI run (run 87) passed the earlier CLI import and compatibility tests. It exposed one remaining test-fixture issue: the fault-injection interpreter was rejected during primitive compatibility checks, so the intended runtime failure was never reached. Updated that fixture to declare all PSR primitives, isolating the test to the coordinator's runtime failure-handling path. A fresh CI run is pending.
+
+
+### Hosted CI verification completed
+
+The corrected code passed hosted GitHub Actions run 91 on commit `416f3e0d8131a91fe2bfdca55d0c674c34e94647`. GitHub Actions ran the complete unittest discovery command on Python 3.11: **32 tests ran, all passed**. This includes the Layer 3 registry, compatibility checks, two-resource execution, failure isolation, and Layer 1 multi-output tests. This confirms the engineering test suite, not the research hypotheses about AGI.
