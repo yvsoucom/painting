@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from painting.layer1.agent import NotationGapError, RuleBasedLandscapeAgent
+from painting.layer1.cli import main as agent_cli_main
 
 ROOT = Path(__file__).resolve().parents[1]
 
