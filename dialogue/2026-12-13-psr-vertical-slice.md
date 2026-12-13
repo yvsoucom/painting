@@ -32,3 +32,12 @@ The baseline currently supports mountain, water, tree, and sun in one mountains-
 Added a command-line entry point and tests for score authoring, deterministic repeatability, unsupported-element proposals, and CLI output. The local test run passed 18 tests across the complete suite. Project TOML parsed successfully with both CLI entry points registered. Hosted CI remains unverified.
 
 Research interpretation: this is a fixed-rule control baseline and a limited demonstration of task-to-instance authoring and capability-contract selection. It is not evidence of H1 autonomous notation engineering, H4 cross-domain coordination, H5 adaptive improvement, H6 autonomous transfer, or H7's controlled specialization benefit.
+
+
+## 2026-12-13 — PSR sun role and validation update
+
+Added an explicit sun semantic role to the provisional PSR 0.1 role vocabulary, its JSON Schema, the example score, and the Layer 1 authored instance. This avoids reducing a basic scene object to the generic other role. The profile remains provisional and may evolve before a stable release.
+
+The complete local test run now passes 18 tests, including Layer 1 score authoring, deterministic repeatability, unsupported-element gap proposals, Layer 1 CLI output, and all prior Layer 2/Layer 3 tests. The pyproject.toml metadata was parsed successfully after correcting the console-script table placement.
+
+The Layer 1 implementation remains a fixed-rule baseline. It does not autonomously invent or validate notation-system changes; unsupported concepts are only proposed for later engineering and evaluation.
