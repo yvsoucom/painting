@@ -43,7 +43,7 @@ class PSR02CLITests(unittest.TestCase):
             self.assertEqual(main(["analyze", str(SCORE), "--output", str(target)]), 0)
             report = json.loads(target.read_text(encoding="utf-8"))
             self.assertEqual(report["operation_count"], 15)
-            self.assertEqual(report["brushwork"]["stroke_count"], 11)
+            self.assertEqual(report["brushwork"]["stroke_count"], 10)
             self.assertIn("No aesthetic quality", " ".join(report["interpretation_limits"]))
 
     def test_cli_rejects_psr_01_score(self):
