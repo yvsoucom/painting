@@ -121,3 +121,8 @@ Continued autonomous development on `research/unh-three-layer-foundation`. Revie
 Added `examples/first-misty-landscape-v0.2.psr.json`, a 15-operation score combining legacy geometric regions with pressure-sampled strokes for mountain contours, mist, water marks, tree trunk/branches, and foreground contour. Added CLI tests for validation, SVG output, and rejection of PSR 0.1 input by the version-specific command. Added the reproduction and limitations report at `experiments/psr-0.2-misty-landscape-vertical-slice.md`.
 
 The score is manually authored and the SVG interpreter remains a geometric pressure-width approximation. It does not simulate brush bristles, ink/water/paper interactions, traditional painting styles, or semantic composition. No reference-image comparison or human visual-quality evaluation has been performed. These files establish a reproducible mixed-notation software slice only; they do not establish painting quality, autonomous Layer 1 behavior, or AGI. Hosted CI is pending for this commit series.
+
+
+### PSR 0.2 landscape CI test correction
+
+Hosted Actions run 145 executed 54 tests. The new landscape score validated and rendered, and 53 tests passed. The only failure was a test expectation: it counted 13 polygons but the score correctly emits 14 because the water region is also represented as a polygon. Corrected the expected count to 14. This was a test assertion error, not a renderer failure; the corrected full-suite run is pending. Run: https://github.com/yvsoucom/painting/actions/runs/49106568681.
