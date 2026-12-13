@@ -1,6 +1,6 @@
 # Painting: UNH Three-Layer AGI Research Project
 
-**Status:** Stage 1 prototype implemented; broader semantic and autonomy validation pending  
+**Status:** PSR 0.1 baseline, two-resource coordination, and a bounded notation-extension candidate implemented; visual/semantic validation and open-ended autonomy remain pending  
 **Date:** 2026-12-13  
 **Primary reference:** Lican Huang, The Universal Notation Hypothesis: The Road to Artificial General Intelligence, Revision 12 (2026), LaTeX source supplied by the user.  
 **Related implementation:** https://github.com/yvsoucom/Calligraphy
@@ -39,7 +39,7 @@ A notation system is distinct from a notation instance: the system defines reusa
 
 ## 4. Development stages
 
-**Current progress (2026-12-13):** Stage 0 documentation and repository records are established. A first Stage 1 PSR 0.1 vertical slice has been implemented on the research branch: JSON Schema, example score, Python validator, deterministic SVG interpreter, CLI, unit tests, and a GitHub Actions test workflow. A local run of the fetched source snapshot passed 9 tests. The hosted workflow has not yet been observed running; therefore CI status remains unverified. The renderer is geometric and intentionally does not simulate traditional brushwork.
+**Current progress (2026-12-13):** The research branch contains the PSR 0.1 schema/example/validator, deterministic SVG and scene-graph interpreters, a capability registry, multi-resource coordinator, and fixed-rule Layer 1 task-to-score baseline. Hosted GitHub Actions run 91 passed 32 tests. A constrained Layer 1 notation-engineering cycle now identifies one explicit gap (variable-pressure brushwork), proposes a PSR 0.2 `brush_stroke` candidate, and validates its contract and sample operation without registering it. Hosted Actions run 108 passed 43 tests on Python 3.11. This is bounded rule-based proposal/validation, not open-ended autonomous notation invention. The brush-stroke extension has no PSR 0.2 parser or renderer yet; visual fidelity, semantic adequacy, and AGI hypotheses remain untested.
 
 ### Stage 0 — Research foundation
 Preserve UNH terminology; distinguish source claims from implementation decisions; establish repository architecture, dialogue/action records, decision records, and reproducible experiment conventions.
