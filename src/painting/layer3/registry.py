@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Validated registry for discoverable Layer 3 capability contracts."""
 from __future__ import annotations
 
