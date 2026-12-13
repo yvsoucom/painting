@@ -7,7 +7,7 @@
 
 The starter set is recorded in `knowledge/reference-set-v0.1.json`. It contains four The Metropolitan Museum of Art object records. Each object page marks the image Public Domain; The Met states that Open Access data and public-domain images are available for unrestricted commercial and noncommercial use without permission or fee.
 
-The manifest records object metadata and direct IIIF image URIs, not binary images. Items remain `metadata_only`, with `image_downloaded=false` and `evaluation_split=unassigned`. This is not yet a benchmark or representative sample.
+The curated source manifest records object metadata and direct IIIF image URIs. The separate acquired manifest records the committed JPEG paths, byte sizes, media types, and SHA-256 hashes. All four images are now stored under `data/reference_images/`; items remain `metadata_only`, with `evaluation_split=unassigned`. This is not yet a benchmark or representative sample.
 
 ## Provenance discipline
 
@@ -29,7 +29,7 @@ Assess separate dimensions rather than one opaque score: compositional coherence
 
 The Layer 3 structural analyzer reports notation-derived features only: operation/role/primitive counts, per-role coordinate bounds, brush centerline length, pressure statistics, and explicitly uncalibrated geometric area proxies. It does not inspect pixels or infer aesthetics, depth, historical style, or semantic correctness.
 
-The executable acquisition and annotation contract is documented in experiments/reference-acquisition-and-annotation-schema-v0.1.md. The curated source manifest is immutable input to the downloader; a separate acquired manifest stores local paths and SHA-256 checksums. The annotation schema and runtime validator keep curatorial interpretations, human observations, and model inferences separate. No real image downloads or annotations have yet been completed.
+The executable acquisition and annotation contract is documented in experiments/reference-acquisition-and-annotation-schema-v0.1.md. The curated source manifest is immutable input to the downloader; a separate acquired manifest stores local paths and SHA-256 checksums. The annotation schema and runtime validator keep curatorial interpretations, human observations, and model inferences separate. The four image downloads and checksum verification are complete; human annotations and split assignment remain pending.
 
 ## Next acceptance criteria
 
