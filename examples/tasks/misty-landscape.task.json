@@ -13,5 +13,6 @@
     "water",
     "sun",
     "tree"
-  ]
+  ],
+  "output_format": "svg"
 }
