@@ -33,7 +33,7 @@ This is deliberately a constrained, transparent baseline. The gap detector and p
 
 ## Validation coverage
 
-Tests cover recognized and unknown gaps, malformed requirement input, proposal generation, rejection of unknown proposals, point/pressure cardinality, coordinate and pressure bounds, style constraints, and the end-to-end candidate status.
+Tests cover recognized and unknown gaps, malformed requirement input, proposal generation, rejection of unknown proposals, point/pressure cardinality, coordinate and pressure bounds, style constraints, end-to-end candidate status, primitive-contract tampering, and gap-provenance tampering. Hosted GitHub Actions run 108 passed all 43 repository tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49103390301.
 
 ## Not yet established
 
