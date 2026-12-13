@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Validate independent ordinal reviews and summarize inter-rater agreement."""
 from __future__ import annotations
 import argparse, itertools, json
