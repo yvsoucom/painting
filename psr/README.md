@@ -7,7 +7,7 @@ PSR 0.1 is a deliberately restricted experimental notation profile for simple la
 - `schema/psr-0.1.schema.json`: JSON Schema description of the initial profile.
 - `examples/first-misty-landscape.psr.json`: an authored score.
 - `src/painting/psr.py`: dependency-free validator and deterministic SVG interpreter.
-- `tests/test_psr.py`: behavioral tests.
+- `tests/test_psr.py` and `tests/test_cli.py`: validator, interpreter, and CLI tests.
 
 ## Run
 
@@ -19,11 +19,11 @@ python -m unittest discover -s tests -v
 
 Install the package in editable mode and use the CLI:
 
-\`\`\`bash
+```bash
 python -m pip install -e .
 painting-psr validate examples/first-misty-landscape.psr.json
 painting-psr render examples/first-misty-landscape.psr.json --output first-misty-landscape.svg
-\`\`\`
+```
 
 Alternatively, render the example:
 
