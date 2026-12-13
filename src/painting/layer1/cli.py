@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """CLI for the Layer 1 rule-based landscape baseline."""
 from __future__ import annotations
 
