@@ -1,0 +1,84 @@
+{
+  "rubric_id": "traditional-chinese-landscape-visual-review",
+  "version": "0.1",
+  "status": "proposed_for_pilot_not_yet_expert_validated",
+  "purpose": "A structured ordinal review instrument for observable visual organization in reference paintings. It is not a universal ranking of artistic merit or historical authenticity.",
+  "general_scale": {
+    "1": "Very weak or unclear evidence for this dimension; organization is difficult to discern or appears substantially inconsistent.",
+    "2": "Limited evidence; some relevant features are present but weakly developed or poorly integrated.",
+    "3": "Moderate evidence; the dimension is recognizable, with notable strengths and weaknesses.",
+    "4": "Strong evidence; the dimension is coherent and effectively integrated across much of the work.",
+    "5": "Exceptionally strong evidence; the dimension is highly coherent, purposeful, and sustained throughout the work."
+  },
+  "dimensions": [
+    {
+      "id": "composition_coherence",
+      "label": "Composition coherence",
+      "definition": "Organization of major visual masses, focal emphasis, balance, and movement across the image.",
+      "anchors": {
+        "1": "Major masses or focal relationships are difficult to identify; arrangement feels substantially fragmented.",
+        "2": "Some organization is visible, but balance or hierarchy is weak or inconsistent.",
+        "3": "A readable arrangement exists, though emphasis or balance is uneven.",
+        "4": "Major masses and focal hierarchy are clearly organized and generally balanced.",
+        "5": "A highly coherent, purposeful arrangement sustains visual movement and balance across the whole work."
+      }
+    },
+    {
+      "id": "spatial_legibility",
+      "label": "Spatial legibility",
+      "definition": "How clearly spatial relationships are conveyed through overlap, scale, placement, atmospheric cues, and foreground/middle-ground/background organization. Do not assume a single-point perspective system.",
+      "anchors": {
+        "1": "Spatial relationships are largely indeterminate or contradictory.",
+        "2": "A few depth cues appear, but spatial organization remains difficult to follow.",
+        "3": "Some planes or depth relationships are readable, with ambiguity or inconsistency.",
+        "4": "Multiple spatial cues work together to make the scene legible while preserving intended ambiguity.",
+        "5": "Spatial relationships are exceptionally clear and integrated, without requiring Western linear perspective."
+      }
+    },
+    {
+      "id": "brush_mark_articulation",
+      "label": "Brush-mark articulation",
+      "definition": "Observable variation, direction, rhythm, and integration of contours and brush marks with depicted forms. This is not a judgment of period authenticity or school membership.",
+      "anchors": {
+        "1": "Marks provide little readable structural or textural information, or are substantially incoherent.",
+        "2": "Some useful marks occur, but their direction or integration is inconsistent.",
+        "3": "Marks communicate some forms or textures, with mixed control or integration.",
+        "4": "Marks are generally purposeful and reinforce form, texture, or movement.",
+        "5": "Marks are highly differentiated and integrated, sustaining form, texture, and movement throughout."
+      }
+    },
+    {
+      "id": "tonal_wash_organization",
+      "label": "Tonal and wash organization",
+      "definition": "Observable organization of ink density, tonal range, wash transitions, and value relationships. Consider image reproduction quality before judging subtle tones.",
+      "anchors": {
+        "1": "Tonal relationships are difficult to distinguish or appear largely uncontrolled.",
+        "2": "A limited tonal structure is visible, but transitions or value relationships are weak.",
+        "3": "A readable tonal range exists, with uneven transitions or local inconsistencies.",
+        "4": "Tonal contrasts and washes are coherent and support form and atmosphere.",
+        "5": "Tonal and wash relationships are exceptionally integrated and nuanced across the work."
+      }
+    },
+    {
+      "id": "negative_space_integration",
+      "label": "Negative-space integration",
+      "definition": "How open areas, mist, blank regions, and pauses interact with depicted forms and overall composition.",
+      "anchors": {
+        "1": "Open areas appear disconnected or undermine the readability of the composition.",
+        "2": "Some open areas contribute, but their relationship to forms is inconsistent.",
+        "3": "Negative space is partly integrated, though some areas feel unresolved or uneven.",
+        "4": "Open areas and depicted forms generally reinforce one another.",
+        "5": "Negative space is exceptionally purposeful and integral to spatial and compositional organization."
+      }
+    }
+  ],
+  "protocol": {
+    "reviewers": "At least two independent reviewers for the pilot; submit ratings before discussion.",
+    "blinding": "Use anonymized reference IDs. Do not show artist, period, object title, or curatorial note during initial scoring. Visible inscriptions within the artwork cannot be blinded and should not be transcribed unless the task requires it.",
+    "missingness": "If a dimension cannot be assessed from the image, omit its rating and record why in the annotation rationale. Do not force a score.",
+    "regions": "Use normalized [x, y, width, height] coordinates against the full downloaded image. State whether a region refers to artwork surface, mounting, inscription, seal, or another visible area in its description.",
+    "adjudication": "Keep each independent review unchanged. Store adjudicated values separately and record the reason; never overwrite individual ratings.",
+    "analysis": "Treat scores as ordinal. Report per-dimension distributions, missingness, raw agreement, and an appropriate ordinal inter-rater statistic (for example weighted Cohen kappa for two raters or Krippendorff alpha for multiple raters). Do not collapse dimensions into a single aesthetic score without a separately justified model.",
+    "limits": "The rubric is a pilot instrument, not expert-validated. It does not measure historical authenticity, cultural importance, artist intention, or universal artistic quality."
+  }
+}
