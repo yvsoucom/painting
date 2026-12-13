@@ -46,3 +46,10 @@ Tests cover recognized and unknown gaps, malformed requirement input, proposal g
 ## Next steps
 
 Implement an isolated PSR 0.2 parser/profile and an SVG brush-stroke interpreter, preserve PSR 0.1 behavior, then compare rendered outputs with reference brush marks and add visual evaluation. Only after those tests should the candidate be considered for notation registration.
+
+
+## PSR 0.2 interpreter prototype
+
+An isolated `validate_score_v0_2` profile validator and `BrushStrokeSvgInterpreter` have now been added. The validator accepts the provisional `brush_stroke` primitive and reuses the PSR 0.1 structural checks for the legacy subset; the PSR 0.1 validator still rejects version 0.2. The SVG interpreter converts the pressure samples into a variable-width polygon outline and emits a per-operation trace. It is a geometric approximation, not physical brush simulation. New tests cover mixed legacy/brush operations, strict PSR 0.1 compatibility, non-finite pressure rejection, and renderer capability metadata.
+
+The first CI attempt found one incorrect test assertion about the JSON Schema's `allOf` structure; the schema and renderer tests otherwise passed. The assertion has been corrected. The latest hosted run is pending, so no expanded-suite pass is claimed yet.
