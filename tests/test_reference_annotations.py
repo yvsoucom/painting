@@ -99,7 +99,7 @@ class ReferenceAcquisitionTests(unittest.TestCase):
             result = download_reference_images(source, Path(directory), opener=lambda *a, **k: Response())
             saved = Path(directory) / "met-test-1.jpg"
             self.assertEqual(saved.read_bytes(), payload)
-            self.assertEqual(result["items"][0]["sha256"], "e2d7d6b3d9f2a5a1e7c8f9a5b0a7f7f9f3e6d4d2b2b4f4f4e2d2a2c2f4f4f4f4")
+            self.assertEqual(result["items"][0]["sha256"], "8b09f90a51520ada8deb12395bfae67a822a4eb104ebda65a15f6aa36efaeaec")
             self.assertFalse(source["items"][0]["image_downloaded"])
             self.assertTrue(result["items"][0]["image_downloaded"])
 
