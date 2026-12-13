@@ -178,3 +178,18 @@ Hosted Actions run 186 executed 61 tests and failed only because the CLI test ex
 ### Structural analysis hosted verification
 
 After correcting the landscape's brush-stroke count expectation from 11 to 10, hosted GitHub Actions run 189 passed all **61 tests** on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49108304954. This verifies the structural analyzer and CLI against the current test fixtures. It does not validate visual fidelity or aesthetic quality. The four Met reference records remain metadata-only and unsplit.
+
+
+## 2026-12-13 — Reference acquisition and annotation contract
+
+Following the instruction to continue and preserve the discussion, the next reference-data milestone was implemented on research/unh-three-layer-foundation.
+
+- Added schema/annotation-0.1.schema.json as a versioned JSON Schema contract.
+- Added painting.knowledge.annotations.validate_annotation_record as a dependency-free runtime validator.
+- Kept source metadata, institution-attributed curatorial interpretations, human visual annotations, and model inferences in separate fields. Human records require annotator/rubric provenance, timestamp, confidence, rationale, observations, and optional normalized regions. Model records require model/version/method provenance.
+- Added an explicitly empty metadata-only example for Met object 1986.267.62; it contains no invented human labels or model inferences.
+- Added scripts/acquire_met_references.py. It only accepts HTTPS Met IIIF main-image endpoints, constrains filenames, limits response size, checks image media type/signature, writes atomically, and records SHA-256, byte size, media type, and local path in a separate acquired manifest. It does not modify the curated source manifest or change rights/annotation/split fields.
+- Added tests for annotation provenance separation, metadata-only restrictions, normalized region bounds, image acquisition checksum metadata, source-manifest immutability, and host allowlisting.
+- Added experiments/reference-acquisition-and-annotation-schema-v0.1.md with reproduction instructions and explicit limitations.
+
+The environment could not retrieve the Met binary image endpoints. Therefore no downloaded images or real image checksums are claimed. The acquisition path is tested with a deterministic mocked response; real downloads, image inspection, human annotation, and split assignment remain pending. The annotation schema and runtime validator are implemented but require hosted CI verification. This milestone does not establish visual fidelity, aesthetic quality, or AGI.
