@@ -53,6 +53,22 @@ class ReviewerSubmissionIntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "already been received"):
                 intake_submissions([source], manifest, output, IMAGE_IDS)
 
+    def test_intake_supports_expanded_ten_image_review_manifest(self):
+        image_ids = {f"painting-{index:03d}" for index in range(1, 11)}
+        record = valid_submission("reviewer_ten")
+        record["images"] = [{
+            "image_id": image_id,
+            "ratings": [{"dimension": dimension, "score": 4, "rationale": "Synthetic intake fixture."} for dimension in sorted(DIMENSIONS)],
+            "overall_notes": "",
+            "missing_dimensions": [],
+        } for image_id in sorted(image_ids)]
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "ten-image.json"
+            source.write_text(json.dumps(record), encoding="utf-8")
+            result = intake_submissions([source], root / "private" / "manifest.json", root / "private" / "raw", image_ids)
+            self.assertEqual(result["accepted"], 1)
+
     def test_invalid_reviewer_id_is_rejected_before_any_file_is_written(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
