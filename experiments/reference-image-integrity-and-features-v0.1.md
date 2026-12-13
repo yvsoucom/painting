@@ -1,6 +1,6 @@
 # Reference Image Integrity and Pixel Feature Protocol v0.1
 
-**Status:** Implemented; hosted execution pending  
+**Status:** Implemented and hosted-verified (GitHub Actions run 282)  
 **Date:** 2026-12-13
 
 ## Purpose
@@ -48,4 +48,4 @@ The feature report is generated output and should be treated as an analysis arti
 
 ## Tests
 
-Unit tests use temporary synthetic PNG images to check successful verification, checksum/size mismatch detection, path traversal rejection, deterministic feature extraction, bounded output values, and grid-size validation. Hosted CI additionally runs both commands against the four committed Met images. The real-image results must be reported only after that workflow succeeds.
+Unit tests use temporary synthetic PNG images to check successful verification, checksum/size mismatch detection, path traversal rejection, deterministic feature extraction, bounded output values, and grid-size validation. Hosted CI additionally runs both commands against the four committed Met images. Hosted Actions run 282 passed all 86 unit tests on Python 3.11. The integrity command verified all four acquired JPEGs with no errors. Their decoded dimensions are 457×1200, 1200×900, 471×1200, and 483×1200. The image-space analysis command completed for all four. Run: https://github.com/yvsoucom/painting/actions/runs/49129402042. The JSON feature report was generated in the ephemeral CI workspace and was not committed as a dataset annotation.
