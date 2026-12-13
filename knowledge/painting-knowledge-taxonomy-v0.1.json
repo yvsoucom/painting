@@ -1,0 +1,121 @@
+{
+  "taxonomy_id": "painting-knowledge-taxonomy-v0.1",
+  "title": "Traditional Chinese Landscape Painting Knowledge Taxonomy",
+  "version": "0.1.0",
+  "status": "organizational_scaffold_not_validated_art_historical_taxonomy",
+  "purpose": "Organize human-supplied knowledge for progressive notation development. Categories are capture prompts, not assertions that any technique is universal or that all styles share identical rules.",
+  "development_sequence": [
+    {
+      "stage": 1,
+      "name": "Cross-style task foundations",
+      "topics": [
+        "composition_and_spatial_relations",
+        "visual_elements_and_part_whole_relations",
+        "overlap_and_occlusion",
+        "scale_and_depth_cues",
+        "tonal_and_ink_relationships",
+        "mark_and_stroke_attributes"
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "Material and technique knowledge",
+      "topics": [
+        "brush_handling_and_stroke_motion",
+        "line_quality_and_pressure",
+        "texture_and_surface_marks",
+        "ink_wash_and_tonal_gradation",
+        "layering_and_order",
+        "paper_and_material_interaction"
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "Landscape element knowledge",
+      "topics": [
+        "mountains_and_ridges",
+        "rocks_and_cliffs",
+        "water_and_rivers",
+        "trees_and_vegetation",
+        "clouds_and_mist",
+        "buildings_bridges_and_paths"
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "Style- and tradition-specific knowledge",
+      "topics": [
+        "style_or_school_conventions",
+        "period_and_artist_context",
+        "distinctive_brushwork",
+        "composition_conventions",
+        "medium_specific_variation"
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "Reference-specific interpretation",
+      "topics": [
+        "visible_element_inventory",
+        "spatial_layout_observations",
+        "stroke_or_texture_observations",
+        "uncertainties_and_alternative_interpretations",
+        "task_specific_constraints"
+      ]
+    },
+    {
+      "stage": 6,
+      "name": "Feedback and refinement",
+      "topics": [
+        "human_comparison_observations",
+        "correction_hypotheses",
+        "notation_coverage_gaps",
+        "renderer_capability_gaps",
+        "accepted_and_rejected_adaptations"
+      ]
+    }
+  ],
+  "topic_definitions": {
+    "composition_and_spatial_relations": "Human-supplied descriptions of placement, grouping, balance, and relationships among depicted elements.",
+    "visual_elements_and_part_whole_relations": "Descriptions of visual entities and how parts form larger depicted structures.",
+    "overlap_and_occlusion": "Descriptions of which forms appear in front of, behind, or interrupted by other forms.",
+    "scale_and_depth_cues": "Descriptions of relative size, placement, and other visible cues used to organize pictorial depth.",
+    "tonal_and_ink_relationships": "Descriptions of visible tonal contrasts and relationships; do not assume a single universal ink system.",
+    "mark_and_stroke_attributes": "Descriptions of line or mark shape, direction, width, pressure, rhythm, and texture when observable or supplied.",
+    "brush_handling_and_stroke_motion": "Human knowledge about brush movement and handling, recorded with medium and style context.",
+    "line_quality_and_pressure": "Descriptions of line variation and pressure where source or practitioner knowledge supports them.",
+    "texture_and_surface_marks": "Descriptions of marks used to suggest surface qualities, with source and context.",
+    "ink_wash_and_tonal_gradation": "Descriptions of ink or pigment washes and tonal transitions, scoped to the relevant practice.",
+    "layering_and_order": "Descriptions of sequence, superposition, and drying or layering relationships when relevant.",
+    "paper_and_material_interaction": "Descriptions of support and material effects, not inferred from pixels alone.",
+    "mountains_and_ridges": "Knowledge concerning mountain forms and their depiction.",
+    "rocks_and_cliffs": "Knowledge concerning rock and cliff forms and their depiction.",
+    "water_and_rivers": "Knowledge concerning water forms and their depiction.",
+    "trees_and_vegetation": "Knowledge concerning trees and vegetation and their depiction.",
+    "clouds_and_mist": "Knowledge concerning clouds, mist, and atmospheric forms and their depiction.",
+    "buildings_bridges_and_paths": "Knowledge concerning built structures and paths in landscape scenes.",
+    "style_or_school_conventions": "Conventions explicitly scoped to a named style, school, period, or practice.",
+    "period_and_artist_context": "Contextual information tied to an identifiable source; avoid unsupported attribution.",
+    "distinctive_brushwork": "Brushwork descriptions scoped to an identified tradition or practitioner.",
+    "composition_conventions": "Composition descriptions scoped to an identified tradition or practitioner.",
+    "medium_specific_variation": "Differences attributable to materials or medium, with source and uncertainty recorded.",
+    "visible_element_inventory": "Observations about what is visibly present in one reference image, not generalized art-historical rules.",
+    "spatial_layout_observations": "Reference-specific observations about arrangement and relative position.",
+    "stroke_or_texture_observations": "Reference-specific observations about marks or texture; distinguish direct visibility from interpretation.",
+    "uncertainties_and_alternative_interpretations": "Ambiguities and plausible alternatives retained rather than silently resolved.",
+    "task_specific_constraints": "Explicit constraints supplied for a particular reconstruction task.",
+    "human_comparison_observations": "Qualitative observations made by the knowledgeable human when comparing a reference and output.",
+    "correction_hypotheses": "Proposed explanations or fixes, not facts until supported.",
+    "notation_coverage_gaps": "Identified concepts the current notation cannot express adequately.",
+    "renderer_capability_gaps": "Identified behaviors not currently implemented by Layer 3.",
+    "accepted_and_rejected_adaptations": "Record of decisions and rationale after testing a proposed change."
+  },
+  "governance": {
+    "provenance_required": true,
+    "human_and_agent_authorship_must_be_distinguished": true,
+    "context_scope_required": true,
+    "uncertainty_must_be_preserved": true,
+    "no_universalization_without_evidence": true,
+    "no_fabricated_sources_or_expert_consensus": true
+  }
+}
