@@ -371,3 +371,18 @@ Continued the adopted human-knowledge-guided reconstruction workflow. Added `kno
 ## 2026-12-14 — Progressive painting knowledge development sequence
 
 Decided to begin with general cross-style task foundations, then add material/technique and landscape-element knowledge, followed by style-/school-/period-specific knowledge, and finally reference-specific observations and comparison feedback. This is an engineering sequence intended to avoid prematurely encoding one style as universal. Added `knowledge/painting-knowledge-taxonomy-v0.1.json` as an organizational scaffold and linked it from the knowledge capture guide, machine-readable knowledge base, README, and PROJECT_PLAN. The taxonomy labels are capture prompts, not validated art-historical propositions. The knowledge base remains empty until attributable human knowledge, sources, or explicitly labeled task instructions are supplied. No claims of expert consensus or completed human knowledge capture are made.
+
+
+## 2026-12-14 — First read-only Painting Knowledge-to-Notation Agent
+
+The user authorized continuation and saving the discussion. Work remains on `research/unh-three-layer-foundation`; `main` remains unchanged. The adopted methodology remains human-knowledge-guided reconstruction, not an independent reviewer panel.
+
+Inspected the current PSR 0.1 and 0.2 schemas/validators, Layer 1 notation-engineering baseline and task agent, Layer 3 capability registry, the mixed-primitive PSR 0.2 landscape example, knowledge capture template/taxonomy/guide, and existing tests.
+
+Implemented `src/painting/layer1/knowledge_notation.py` as a deterministic, read-only first vertical slice. It validates required provenance fields and unique knowledge IDs; maps explicitly listed topics to declared PSR affordances; reports `partial`, `unsupported`, or `unmapped`; carries source/provider/date/scope/confidence into each result; and emits candidate requirements linked to knowledge IDs. A partial mapping is explicitly a low-level representational proxy, not full semantic or artistic coverage. Unknown topics remain unmapped rather than being guessed. The analysis never edits the knowledge base, PSR schemas, or notation instances and never registers an extension.
+
+Added `painting-knowledge-notation KNOWLEDGE.json --output REPORT.json` to the package CLI entry points. Added seven tests covering an empty knowledge base, partial mapping/provenance, unsupported topic proposal status, unknown topics, duplicate IDs, missing provenance, and deterministic output. Test-only statements are synthetic fixtures and are not added to the real knowledge resource.
+
+The actual knowledge resource remains empty (`entries: []`); therefore the first live CLI run should report zero analyzed entries and zero candidate requirements. The current PSR capability map is an explicit engineering inventory for the existing prototype, not a validated taxonomy of painting concepts. No notation change, human comparison, or art-historical claim is made by this tool.
+
+Hosted CI has not yet been observed for this change. Do not report the new tests as passed until a successful workflow run is checked. Next step after CI: run the CLI against the empty knowledge template, then capture attributable human knowledge or source-grounded entries and analyze their representational requirements.
