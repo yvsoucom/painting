@@ -49,7 +49,7 @@ Preserve UNH terminology; distinguish source claims from implementation decision
 Specify a minimal PSR schema; implement parser/validator and deterministic Layer 3 renderer; author one reference score; verify serialization, validation failures, score-to-render correspondence, and deterministic output. This is a baseline, not autonomous notation engineering.
 
 ### Stage 2 — Knowledge and grounding
-Build provenance-aware painting knowledge; add visual analysis where available; distinguish sourced observations, inferences, and aesthetic judgments; establish held-out evaluation examples. **Current sub-milestone (verified):** acquired-image integrity checks and descriptive image-space feature extraction are implemented. Hosted GitHub Actions run 282 passed all 86 tests on Python 3.11 and successfully verified and analyzed all four committed reference images. Human annotations and split assignment remain external prerequisites. The expanded v0.2 candidate manifest and API-checked acquisition workflow are now in place; hosted acquisition run 2 succeeded; the artifact and checksums are documented in the v0.2 experiment record.
+Build provenance-aware painting knowledge; add visual analysis where available; distinguish sourced observations, inferences, and aesthetic judgments; establish held-out evaluation examples. **Current sub-milestone (verified):** acquired-image integrity checks and descriptive image-space feature extraction are implemented. Hosted GitHub Actions run 282 passed all 86 tests on Python 3.11 and successfully verified and analyzed all four committed reference images. Human annotations and split assignment are not prerequisites for the adopted workflow. The expanded v0.2 candidate manifest and API-checked acquisition workflow are in place; hosted acquisition run 2 succeeded; the artifact and checksums are documented in the v0.2 experiment record.
 
 ### Stage 3 — Notation-system engineering
 Have Layer 1 identify representational gaps, propose schema/rule changes, examples and migrations, and test expressiveness, consistency, interpretability, composability, and implementation support. Version accepted changes and retain rejected proposals with reasons. Test on tasks not used to design the notation.
@@ -68,7 +68,7 @@ Test held-out compositions, unfamiliar object combinations, changed constraints,
 
 ## 5. Evaluation framework
 
-Report separately: notation validity; semantic adequacy; interpretation correctness; implementation correctness; task and visual quality; coordination quality; adaptation; transfer; autonomy; and efficiency/reliability. Use ablations to isolate notation, Layer 1 reasoning, and Layer 3 contributions. Use blinded human review where feasible. Aesthetic quality is partly subjective; disclose evaluator limitations.
+Report separately: notation validity; semantic adequacy; interpretation correctness; implementation correctness; task and visual quality; coordination quality; adaptation; transfer; autonomy; and efficiency/reliability. Use ablations to isolate notation, Layer 1 reasoning, and Layer 3 contributions. Use knowledgeable human comparison as an iterative feedback step: record concrete discrepancies between each original and simulated image, the corrective knowledge supplied, and the subsequent change. This is not an independent blinded-review panel. Aesthetic judgments remain partly subjective; disclose who supplied the knowledge and feedback.
 
 ## 6. Autonomy and safety boundaries
 
