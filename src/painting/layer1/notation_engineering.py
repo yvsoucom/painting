@@ -9,7 +9,8 @@ from __future__ import annotations
 from copy import deepcopy
 from typing import Any
 
-from painting.layer2.psr_v0_2 import validate_brush_stroke_operation
+from painting.layer2.psr import PSRValidationError
+from painting.layer2.psr_v0_2 import validate_brush_stroke_operation as _validate_brush_stroke_operation
 
 
 class NotationEngineeringError(ValueError):
@@ -90,6 +91,13 @@ def propose_extension(gap_report: dict[str, Any]) -> dict[str, Any]:
     return candidate
 
 
+
+def validate_brush_stroke_operation(operation: Any, constraints: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Layer 1 proposal-validation adapter over the Layer 2 notation validator."""
+    try:
+        return _validate_brush_stroke_operation(operation, constraints)
+    except PSRValidationError as exc:
+        raise NotationEngineeringError(str(exc)) from exc
 
 
 def validate_extension_candidate(candidate: Any) -> dict[str, Any]:
