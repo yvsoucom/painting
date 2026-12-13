@@ -21,7 +21,6 @@ def intake_submissions(submission_paths: list[Path], manifest_path: Path, output
         raise ValueError("duplicate reviewer IDs in intake batch")
     output_dir = Path(output_dir)
     manifest_path = Path(manifest_path)
-    output_dir.mkdir(parents=True, exist_ok=True)
     existing = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"intake_version":"0.1","submissions":[]}
     existing_ids = {item["reviewer_id"] for item in existing["submissions"]}
     if existing_ids.intersection(reviewer_ids):
@@ -31,6 +30,7 @@ def intake_submissions(submission_paths: list[Path], manifest_path: Path, output
             raise ValueError("reviewer_id must contain only letters, numbers, underscore, or hyphen")
         if (output_dir / (reviewer_id + ".json")).exists():
             raise ValueError(f"submission file already exists for {reviewer_id}")
+    output_dir.mkdir(parents=True, exist_ok=True)
     accepted_at = datetime.now(timezone.utc).isoformat()
     new_items = []
     for source_path, raw, record in raw_records:
