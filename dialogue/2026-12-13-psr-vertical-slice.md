@@ -298,3 +298,20 @@ The acquisition script was extended so a candidate may specify a Met object ID r
 Added `tests/test_met_dynamic_acquisition.py` with mocked API/image responses for success, non-public-domain rejection before image download, and object-page mismatch rejection. Added a dedicated GitHub Actions workflow to acquire the six candidates, verify checksums and image metadata, extract the descriptive pixel features, and upload a temporary ZIP artifact. It does not commit the new image binaries or acquired manifest automatically.
 
 The six records remain candidates, not acquired/verified data, until the workflow completes. They remain `metadata_only` and `evaluation_split=unassigned`. No labels, human ratings, benchmark splits, or claims of representativeness have been added. The source candidate manifest is separate from v0.1 to preserve the original four-reference baseline.
+
+
+### Hosted acquisition result and correction (2026-12-14)
+
+The first candidate acquisition run failed before downloading images because the Met API's `primaryImage` URLs use the separate `images.metmuseum.org/CRDImages/...` CDN, not the `collectionapi.metmuseum.org` IIIF host. The failure was preserved as a useful integration finding; no image was accepted from that failed attempt.
+
+Updated the URL allowlist to support both:
+- Met IIIF `collectionapi.metmuseum.org/api/collection/v1/iiif/.../main-image`
+- Met primary image CDN `images.metmuseum.org/CRDImages/...jpg`
+
+The next hosted run 2 succeeded. The Met API confirmed `isPublicDomain=true` for all six candidates; the acquisition workflow downloaded six JPEGs, and the integrity report returned `valid=true`, `item_count=6`, `verified_count=6`. All six passed file size, SHA-256, media type, and image decoding checks; image-space analysis completed for all six. Dimensions and checksums are recorded in `experiments/expanded-met-reference-candidates-v0.2.md`.
+
+Artifact: https://github.com/yvsoucom/painting/actions/runs/49132131594/artifacts/16683980665
+Artifact ZIP SHA-256: `7cd34c7e46ad19b11e6000a20f4ffdc3bd4e3831e8d53c1ee3403e9c0cdfc31a`.
+Artifact expires 2027-01-12. The workflow artifact contains the six images, acquired manifest, and feature report; the images and acquired manifest were not committed as permanent repository assets.
+
+The standard hosted test suite also passed 89 tests on Python 3.11 in run 298. The six records remain `metadata_only` and `evaluation_split=unassigned`; no human ratings, labels, benchmark split, or quality claims were generated.
