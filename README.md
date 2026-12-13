@@ -21,6 +21,7 @@ The initial domain is a bounded traditional Chinese landscape-painting task. Pai
 - [Blinded reviewer package protocol](experiments/blinded-review-package-v0.1.md)
 - [Reviewer submission analysis protocol](experiments/reviewer-submission-analysis-v0.1.md)
 - [Private reviewer submission intake](experiments/private-reviewer-submission-intake-v0.1.md)
+- [Reference image integrity and feature protocol](experiments/reference-image-integrity-and-features-v0.1.md)
 - [Reference acquisition script](scripts/acquire_met_references.py)
 - [Dialogue record](dialogue/2026-12-13-unh-source-and-project-foundation.md)
 - [Append-only action log](logs/actions.jsonl)
@@ -31,6 +32,10 @@ A generated image is not, by itself, evidence of correct notation interpretation
 
 ## Development
 
-The main branch is the stable baseline. Active research is on research/unh-three-layer-foundation.
+The main branch is the stable baseline. Active research is on `research/unh-three-layer-foundation`.
 
-The research branch contains the PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, and a provisional PSR 0.2 brush-stroke profile. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate. A provenance-first starter set of four Met public-domain landscape records and their image files is now committed with SHA-256 checksums. A strict provenance-separated annotation contract and reproducible Met IIIF acquisition workflow are included. Four blank metadata-only annotation templates and a proposed five-dimension ordinal review rubric are available. A checksum-verifying catalog-blinded reviewer-pack builder and Actions artifact workflow are implemented. Submission validation, ordinal agreement analysis, and private hash-preserving intake are implemented; independent ratings remain pending. Layer 3 now extracts notation-derived structural features (role/primitive counts, coordinate bounds, brush pressure/length statistics, and clearly labelled geometric proxies); these are not pixel-level or aesthetic evaluations. Hosted GitHub Actions run 235 passed all 70 tests on Python 3.11, including verification of the four committed image files against their SHA-256 manifest., including the new structural analyzer and analysis CLI tests. The renderer remains a geometric approximation, not physical brush simulation. The project is not yet an autonomous painting agent, and no AGI claim is made. See the project plan and experiment records for scope and limitations.
+The research branch contains a PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, and a provisional PSR 0.2 brush-stroke profile. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate.
+
+A provenance-first starter set of four Met public-domain landscape records and their image files is committed with SHA-256 checksums. The curated source manifest remains separate from the acquired-image manifest. Provenance-separated annotation templates, a proposed five-dimension ordinal rubric, catalog-blinded reviewer-pack generation, reviewer-submission validation/agreement analysis, and private hash-preserving intake are implemented. No independent reviewer submissions or human ratings have been received; all four references remain `metadata_only` and `evaluation_split=unassigned`.
+
+Layer 3 includes notation-derived structural analysis and, in this milestone, reference-image integrity verification plus descriptive pixel features (luminance, thresholded dark occupancy, edge density, and coarse spatial/tonal grids). These measurements are not semantic labels, human observations, or aesthetic scores. The renderer remains a geometric approximation, not physical brush simulation. The project is not yet an autonomous painting agent, and no AGI claim is made. See the project plan and experiment records for scope and limitations.
