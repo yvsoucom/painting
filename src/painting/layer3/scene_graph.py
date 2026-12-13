@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Layer 3 semantic scene-graph projection for PSR 0.1."""
 from __future__ import annotations
 
