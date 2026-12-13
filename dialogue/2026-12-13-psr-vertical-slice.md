@@ -210,3 +210,18 @@ The first acquisition attempt from the assistant's local execution environment c
 - Hosted GitHub Actions run 218 passed all 68 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49109646080.
 
 The images are now durable repository assets rather than 30-day-only workflow artifacts. The separate curated source manifest remains unchanged; the acquired manifest is a distinct record of downloaded bytes and checksums. This completes acquisition/provenance, not the human annotation or benchmark-design stage.
+
+
+## 2026-12-13 — Human annotation pilot rubric prepared
+
+With the four source images now committed and checksum-verified, the next stage was prepared without inventing annotations or ratings.
+
+- Added knowledge/annotation-rubric-v0.1.json and experiments/human-annotation-rubric-v0.1.md.
+- Defined five separate ordinal dimensions: composition coherence, spatial legibility, brush-mark articulation, tonal/wash organization, and negative-space integration. Each has explicit 1–5 anchors and written-evidence requirements.
+- Added reviewer blinding guidance, independent dual-review requirements, missingness handling, region-coordinate guidance, separate adjudication records, and ordinal inter-rater analysis recommendations.
+- Extended annotation-0.1.schema.json and the Python runtime validator with optional per-dimension ratings. Scores must be integers from 1 to 5, use known rubric dimension IDs, include a rationale, and cannot duplicate a dimension within one reviewer record.
+- Added empty metadata-only annotation templates for all four Met objects. Curatorial notes remain separately attributed; none are converted into human labels.
+- Added tests for all four templates and valid/invalid rubric ratings.
+- Hosted GitHub Actions run 235 passed all 70 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49110106734.
+
+The rubric is proposed for a pilot and has not been expert-validated. No human ratings have been entered. The images remain metadata_only and evaluation_split=unassigned. Next work is to seek independent reviewers, pilot the rubric, report agreement/missingness, and only then design a held-out split. This milestone does not measure aesthetic quality or establish AGI.
