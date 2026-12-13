@@ -1,0 +1,87 @@
+{
+  "proposal_version": "0.1",
+  "extension_id": "psr.brush-stroke",
+  "base_notation": {
+    "name": "PSR",
+    "version": "0.1"
+  },
+  "target_notation": {
+    "name": "PSR",
+    "version": "0.2"
+  },
+  "gap": {
+    "id": "variable_pressure_brushwork",
+    "description": "PSR 0.1 has geometric primitives but cannot encode a brush path whose width varies with pressure along the stroke.",
+    "evidence": [
+      "PSR 0.1 primitive set is polyline, polygon, ellipse, and rect.",
+      "PSR 0.1 style has one constant stroke_width per operation."
+    ]
+  },
+  "primitive": {
+    "name": "brush_stroke",
+    "geometry_fields": [
+      "points",
+      "pressure"
+    ],
+    "style_fields": [
+      "stroke",
+      "stroke_width",
+      "fill",
+      "opacity"
+    ],
+    "semantics": "An ordered brush path. Each normalized pressure value corresponds to the point at the same index; pressure scales the base stroke width."
+  },
+  "constraints": {
+    "minimum_points": 2,
+    "maximum_points": 4096,
+    "coordinates": "finite normalized values in [0, 1]",
+    "pressure": "finite normalized values in [0, 1], one per point",
+    "stroke_width": "finite positive number no greater than 64",
+    "fill": "must be null",
+    "legacy_compatibility": "PSR 0.1 documents remain unchanged and valid"
+  },
+  "registration_policy": "validated_candidate_not_registered",
+  "status": "proposal_template_not_validated",
+  "validation_example": {
+    "id": "mist-brushstroke-01",
+    "role": "other",
+    "primitive": "brush_stroke",
+    "geometry": {
+      "points": [
+        [
+          0.12,
+          0.62
+        ],
+        [
+          0.28,
+          0.57
+        ],
+        [
+          0.46,
+          0.6
+        ],
+        [
+          0.67,
+          0.48
+        ],
+        [
+          0.88,
+          0.43
+        ]
+      ],
+      "pressure": [
+        0.2,
+        0.55,
+        0.9,
+        0.62,
+        0.25
+      ]
+    },
+    "style": {
+      "stroke": "#4B514B",
+      "stroke_width": 12,
+      "fill": null,
+      "opacity": 0.82
+    }
+  }
+}
