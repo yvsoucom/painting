@@ -1,0 +1,35 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from painting.layer2.cli_v0_2 import main
+
+ROOT = Path(__file__).resolve().parents[1]
+SCORE = ROOT / "examples" / "first-misty-landscape-v0.2.psr.json"
+
+
+class PSR02CLITests(unittest.TestCase):
+    def test_validate_landscape_score(self):
+        self.assertEqual(main(["validate", str(SCORE)]), 0)
+
+    def test_render_landscape_score(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "nested" / "landscape.svg"
+            self.assertEqual(main(["render", str(SCORE), "--output", str(target)]), 0)
+            svg = target.read_text(encoding="utf-8")
+            self.assertIn("<svg", svg)
+            self.assertIn('data-id="central-ridge-ink"', svg)
+            self.assertIn('data-id="shore-tree-trunk"', svg)
+            self.assertEqual(svg.count("<polygon"), 9)
+
+    def test_cli_rejects_psr_01_score(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "v01.json"
+            score = json.loads((ROOT / "examples" / "first-misty-landscape.psr.json").read_text(encoding="utf-8"))
+            path.write_text(json.dumps(score), encoding="utf-8")
+            self.assertEqual(main(["validate", str(path)]), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
