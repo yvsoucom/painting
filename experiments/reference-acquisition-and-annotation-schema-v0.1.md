@@ -1,0 +1,33 @@
+# Reference Acquisition and Annotation Contract v0.1
+
+**Status:** Acquisition tooling and annotation contract implemented; image acquisition and human annotation remain pending  
+**Date:** 2026-12-13
+
+## Acquisition
+
+The curated source manifest remains knowledge/reference-set-v0.1.json and is never modified by the downloader. Run from the repository root:
+
+```bash
+python scripts/acquire_met_references.py \
+  --manifest knowledge/reference-set-v0.1.json \
+  --download-dir data/reference_images \
+  --output-manifest knowledge/reference-set-v0.1.acquired.json
+```
+
+The script accepts only HTTPS Met IIIF main-image URLs on collectionapi.metmuseum.org, restricts IDs to safe filename characters, limits each response to 50 MiB, checks the declared JPEG/PNG/WEBP media type against the file signature, writes image files atomically, and records the local path, byte count, media type, and SHA-256 digest in a separate acquired manifest. It does not change rights statements, annotation status, or evaluation split. Review the generated manifest and verify the image files before using them. The downloader does not constitute a legal review or visual annotation.
+
+The current execution environment could not retrieve the binary image endpoints. Consequently no image files or real image checksums are claimed in this commit. The script's download path is tested with a deterministic mocked image response; a real acquisition run remains outstanding.
+
+## Annotation record
+
+- Schema: schema/annotation-0.1.schema.json
+- Python validation contract: painting.knowledge.annotations.validate_annotation_record
+- Empty metadata-only example: examples/annotations/met-1986-267-62.annotation.json
+
+The record keeps institutional source metadata, attributed curatorial interpretations, direct human annotations, and model inferences in separate fields. Human annotations include annotator identity, rubric version, timestamp, confidence, rationale, observations, and optional normalized image regions. Model inferences include model name/version, method, timestamp, confidence, and observations. A metadata-only record cannot contain human or model labels. An annotated/reviewed record requires at least one human annotation.
+
+The schema is the interchange contract; the Python validator is the runtime validation path currently covered by tests. JSON Schema format keywords may require format-checking support in downstream validators.
+
+## Research controls
+
+Do not assign development/validation/test splits until images have been acquired, inspected, and sampled under a written split protocol. Do not convert institutional descriptions into human observations or model labels. Do not invent annotations to fill the template. The four-object starter set is not representative and is not yet a benchmark.
