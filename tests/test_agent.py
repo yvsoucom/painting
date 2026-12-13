@@ -36,6 +36,17 @@ class Layer1BaselineTests(unittest.TestCase):
         self.assertEqual(graph["scene_graph_version"], "0.1")
         self.assertEqual(len(graph["objects"]), len(result.score["operations"]))
 
+    def test_agent_cli_can_write_scene_graph_json(self):
+        with tempfile.TemporaryDirectory() as directory:
+            task = dict(self.task)
+            task["output_format"] = "scene_graph_json"
+            task_path = Path(directory) / "task.json"
+            task_path.write_text(json.dumps(task), encoding="utf-8")
+            score_path = Path(directory) / "score.json"
+            output_path = Path(directory) / "scene-graph.json"
+            self.assertEqual(agent_cli_main(["run", str(task_path), "--score-output", str(score_path), "--output", str(output_path)]), 0)
+            self.assertEqual(json.loads(output_path.read_text(encoding="utf-8"))["scene_graph_version"], "0.1")
+
     def test_unsupported_element_produces_notation_gap_proposal(self):
         task = dict(self.task)
         task["elements"] = list(self.task["elements"]) + ["bird"]
