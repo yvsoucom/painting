@@ -8,9 +8,10 @@ from .registry import (
     CapabilityRegistryError,
 )
 from .coordinator import MultiResourceCoordinator
+from .svg_v0_2 import BrushStrokeSvgInterpreter
 
 __all__ = [
     "InterpretationResult", "SvgInterpreter", "render_svg", "SceneGraphInterpreter",
     "CapabilityRegistry", "CapabilityRegistryError", "CapabilityNotFoundError",
-    "CapabilityCompatibilityError", "MultiResourceCoordinator",
+    "CapabilityCompatibilityError", "MultiResourceCoordinator", "BrushStrokeSvgInterpreter",
 ]
