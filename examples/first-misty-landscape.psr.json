@@ -131,7 +131,7 @@
     },
     {
       "id": "sun",
-      "role": "other",
+      "role": "sun",
       "primitive": "ellipse",
       "geometry": {
         "x": 0.72,
