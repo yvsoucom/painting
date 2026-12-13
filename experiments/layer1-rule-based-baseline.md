@@ -11,7 +11,7 @@ Test a first Layer 1 to Layer 2 to Layer 3 path: accept a high-level landscape t
 
 The baseline accepts Painting Task 0.1 with a canvas, a layout identifier, and a list of scene elements. It supports exactly four elements: mountain, water, tree, and sun. It supports one fixed layout: mountains over water. The authoring rules create five geometric operations for the supplied example.
 
-The agent checks the interpreter's declared notation and version support before selecting it. The resulting run includes task analysis, notation choice, authored score, interpreter output, trace, and a compact decision record.
+The agent checks the interpreter's declared notation and version support before selecting it. The resulting run includes task analysis, notation choice, authored score, interpreter output, trace, and a compact decision record. PSR 0.1 includes an explicit sun role so the authored score preserves this basic scene concept.
 
 Unknown elements produce explicit extension proposals marked `proposed_not_validated`. The agent does not automatically approve or implement a notation extension.
 
