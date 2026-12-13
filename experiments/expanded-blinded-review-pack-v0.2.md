@@ -1,84 +1,39 @@
-# Expanded Blinded Human Review Pack v0.2
+# Historical Record: Expanded Ten-Image Blinded Reviewer Package v0.2
 
-**Status:** Hosted package generation succeeded (run 1); no independent human ratings have been received.
+**Status:** Legacy evaluation tooling. Superseded as the primary experimental workflow by [Human-Knowledge-Guided Notation Development and Painting Reconstruction v0.1](human-knowledge-guided-reconstruction-v0.1.md).
 
-## Scope
+## Research direction
 
-The v0.2 workflow creates a catalog-blinded package for ten Met landscape images in a fixed, documented order:
+The project does **not** require independent blinded reviewers, reviewer questionnaires, completed reviewer JSON files, inter-reviewer agreement, or release of an identity key. The adopted method uses human painting knowledge as an explicit knowledge source, an agent to develop/adapt notation and author notation instances, a Layer 3 interpreter/renderer to simulate the painting, and knowledgeable human comparison to identify discrepancies and provide corrective feedback.
 
-1. The four checksum-verified v0.1 reference images.
-2. The six v0.2 candidates, reacquired from the Met object API after confirming the object ID and `isPublicDomain=true`.
+The ten-image collection remains useful as a small reconstruction case set, subject to the provenance and limitations below. The earlier reviewer package is not the active experiment deliverable. Do not wait for reviewer submissions or populate `incoming/reviewer-submissions/` for the current research plan.
 
-The workflow does not modify either source manifest or commit acquired image binaries. It combines the two acquired manifests in a temporary runner file, verifies the ten unique records, and passes that ordered manifest to the existing checksum-verifying package builder. Reviewer aliases are assigned as `painting-001` through `painting-010`.
+## Historical artifact provenance
 
-## Artifact and identity key
+The v0.2 workflow created a catalog-blinded package for ten Met landscape images in a fixed order:
 
-The workflow `.github/workflows/prepare-expanded-review-pack.yml` uploads only `blinded-painting-review-pack-v0.2.zip` as a 30-day Actions artifact. The alias-to-catalog identity key is written to a separate ephemeral runner path and is not uploaded. The workflow checks that the ZIP contains exactly ten images and ten template rows and that the identity key is not in the archive.
+1. Four checksum-verified v0.1 reference images.
+2. Six v0.2 candidates reacquired from the Met object API after confirming object IDs and `isPublicDomain=true`.
 
-The package is catalog-blinded, not guaranteed anonymous. Reviewers may recognize works, inscriptions, seals, or external images. Reviewers should disclose recognition and not search for identities before submitting independent ratings.
+The original source manifests remain separate. The ten images are a small convenience sample, not a representative benchmark or a held-out set if used for notation/rendering development.
 
-## Submission intake
+- Candidate acquisition run 2: https://github.com/yvsoucom/painting/actions/runs/49132131594
+- Candidate artifact: https://github.com/yvsoucom/painting/actions/runs/49132131594/artifacts/16683980665
+- Expanded reviewer-package workflow run 1: https://github.com/yvsoucom/painting/actions/runs/49134610177
+- Historical reviewer ZIP artifact: https://github.com/yvsoucom/painting/actions/runs/49134610177/artifacts/16683809641
+- Historical reviewer ZIP SHA-256: `de4a2b5ffa912d9b0ceaf1a13cdaac92e5a7fee9ab2ca630359bb78cd3628dd6`
+- Candidate acquisition outer ZIP SHA-256: `7cd34c7e46ad19b11e6000a20f4ffdc3bd4e3831e8d53c1ee3403e9c0cdfc31a`
 
-The intake function already accepts an explicit expected image-ID set. Its CLI now documents that the supplied reference manifest must match the package's exact image order and count. For this v0.2 package, provide a merged acquired manifest with the same ten-item order and use:
+The coordinator reconstruction script and private identity key were implemented to support the old intake workflow. They are not required for the current reconstruction loop. Retain any locally acquired files only under the applicable source and rights conditions; keep private coordinator material out of Git and do not distribute an identity key.
 
-```bash
-python scripts/intake_reviewer_submissions.py \
-  --submissions incoming/reviewer-a.json incoming/reviewer-b.json \
-  --reference-manifest private/review-pool-v0.2.json
-```
+## Historical implementation and verification
 
-The workflow's temporary merged manifest and identity key are not uploaded. For later intake, reconstruct the exact ordered manifest by concatenating the committed four-item v0.1 acquired manifest with the six-item v0.2 acquired manifest from the candidate-acquisition artifact, preserving their original item order. Keep that merged manifest and a locally regenerated alias key in approved private storage. The key can be regenerated by running the package builder locally against the reconstructed manifest; its deterministic order recreates painting-001 through painting-010. Never expose the identity key to reviewers. The candidate acquisition artifact is time-limited, so retain a permitted private copy of the acquired images and manifest before expiry.
+The earlier reviewer package used aliases `painting-001` through `painting-010`, with the alias key kept separate from the reviewer ZIP. Local structural verification later confirmed ten image files, ten template rows, and the expected alias sequence. Hosted CI run 388 passed 97 software tests, including synthetic coordinator reconstruction tests.
 
-## Interpretation limits
+These results establish package structure and software behavior only. They do not establish painting reconstruction quality, semantic adequacy, artistic validity, or human ratings. No independent reviewer submissions or ratings were received.
 
-Ten images are still a small convenience sample, not a representative benchmark. No development/validation/test split is assigned. Do not tune notation or rendering against these references and then describe them as held-out evaluation data. The rubric remains proposed and not expert-validated. Synthetic tests are software fixtures, not human observations or empirical ratings.
+## Current use of the ten images
 
+Use the ten references as cases in the human-knowledge-guided reconstruction protocol. For each case, preserve source/checksum information, the human painting-knowledge inputs, notation-system and notation-instance versions, renderer configuration/output, machine measurements actually implemented, human comparison observations, corrective feedback, and each subsequent iteration. Do not describe this development set as held-out evaluation data.
 
-## Hosted verification
-
-- Review-pack workflow run 1 succeeded: https://github.com/yvsoucom/painting/actions/runs/49134610177
-- Artifact: https://github.com/yvsoucom/painting/actions/runs/49134610177/artifacts/16683809641
-- Artifact name: `blinded-painting-review-pack-v0.2`
-- Artifact SHA-256: `de4a2b5ffa912d9b0ceaf1a13cdaac92e5a7fee9ab2ca630359bb78cd3628dd6`
-- Retention: 30 days from upload.
-- The workflow reacquired all six candidates, verified their integrity, combined them with the original four, asserted ten unique images and ten ordered template rows, and uploaded only the reviewer ZIP.
-- Standard CI run 315 passed **90 tests** on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49134790636
-
-The first CI run 307 exposed a stale assertion that expected the agreement warning to contain the exact phrase "too few". The warning was generalized for variable-size convenience samples, preserving the warning's meaning; run 315 passed after the correction.
-
-
-## Coordinator-side deterministic reconstruction
-
-The coordinator can now recreate the exact ten-item manifest, reviewer ZIP, and alias-to-catalog key from the retained acquisition artifact. Download the artifact from [acquisition run 2](https://github.com/yvsoucom/painting/actions/runs/49132131594/artifacts/16683980665) and verify that it is the original artifact (SHA-256 `7cd34c7e46ad19b11e6000a20f4ffdc3bd4e3831e8d53c1ee3403e9c0cdfc31a`). The script verifies this digest by default, checks the expected four baseline and six candidate IDs in exact order, extracts only the six candidate image files, and delegates byte-size/SHA-256 checks to the existing blinded-pack builder.
-
-From the repository root:
-
-```bash
-python scripts/reconstruct_review_pool_v0_2.py \
-  --candidate-artifact /path/to/met-landscape-candidates-v0.2.zip
-```
-
-By default, outputs are written under the gitignored `private/coordinator-review-v0.2/` directory:
-
-- `review-pool-v0.2.acquired.json` — exact ordered ten-item manifest for intake and analysis.
-- `blinded-review-key-v0.2.json` — private alias-to-catalog identity mapping.
-- `blinded-painting-review-pack-v0.2.zip` — reproducibly rebuilt reviewer package.
-- `candidate-images/` — the six extracted, checksum-verified candidate images.
-
-Only the reviewer ZIP may be shared with reviewers. Keep the private directory encrypted/access-controlled and outside version control and shared reviewer storage. The original four image files must remain available in the repository working tree. Do not edit or reorder either acquired manifest. The script intentionally rejects a different artifact digest, missing/reordered IDs, duplicate references, unsafe archive paths, image checksum mismatches, or a package whose aliases do not run from `painting-001` to `painting-010`.
-
-Use the reconstructed manifest for intake and analysis:
-
-```bash
-python scripts/intake_reviewer_submissions.py \
-  --submissions incoming/reviewer-a.json incoming/reviewer-b.json \
-  --reference-manifest private/coordinator-review-v0.2/review-pool-v0.2.acquired.json
-
-python scripts/analyze_reviewer_submissions.py \
-  --submissions private/reviewer_submissions/raw/reviewer-a.json \
-               private/reviewer_submissions/raw/reviewer-b.json \
-  --manifest private/coordinator-review-v0.2/review-pool-v0.2.acquired.json \
-  --output private/coordinator-review-v0.2/reviewer-agreement-v0.1.json
-```
-
-The identity key is for authorized coordinator interpretation after independent ratings are locked; it is not required by intake or agreement calculations and must not be merged into reviewer-facing files. Preserve original submissions and the intake hashes unchanged. Hosted CI run 376 passed all 96 tests, including five coordinator reconstruction tests. Follow-up CI run 383 passed all 97 tests, including an end-to-end synthetic reconstruction that builds the merged manifest, identity key, and reviewer ZIP. The artifact was downloaded and its published outer ZIP SHA-256 was checked against the recorded digest. This CI run validates the script and test fixtures; a complete reconstruction against the original baseline image files must be run by the coordinator in the repository working tree. No human ratings are implied by successful reconstruction or synthetic tests.
+The old reviewer ZIP, templates, identity key, intake scripts, and agreement scripts may remain in the repository for historical reproducibility. They are optional legacy utilities, not prerequisites or the primary evaluation method.
