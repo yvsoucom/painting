@@ -21,3 +21,14 @@ The initial PSR schema was hardened so polygon point counts, primitive-specific 
 Research decision: retain this minimal score-to-render baseline and do not introduce an LLM/image-generation dependency yet. First establish traceable semantics and reproducible interpreter behavior. The next milestone is to add interpretation traces and stronger semantic constraints, then introduce a Layer 1 agent that authors scores against the same validator and renderer.
 
 No claim of autonomous notation engineering, expert painting quality, or AGI is made.
+
+
+## 2026-12-13 — Layer 1 task-to-score baseline
+
+Added a transparent fixed-rule Layer 1 agent and task schema. The agent accepts a high-level scene request with a canvas, layout, and element list; checks its supported subset; authors a PSR 0.1 instance; selects a compatible Layer 3 interpreter through its declared capability contract; and returns a score, SVG output, interpretation trace, and decision record.
+
+The baseline currently supports mountain, water, tree, and sun in one mountains-over-water layout. Unsupported elements result in explicit notation-gap proposals marked proposed_not_validated. The system does not yet create or validate new notation rules.
+
+Added a command-line entry point and tests for score authoring, deterministic repeatability, unsupported-element proposals, and CLI output. The local test run passed 18 tests across the complete suite. Project TOML parsed successfully with both CLI entry points registered. Hosted CI remains unverified.
+
+Research interpretation: this is a fixed-rule control baseline and a limited demonstration of task-to-instance authoring and capability-contract selection. It is not evidence of H1 autonomous notation engineering, H4 cross-domain coordination, H5 adaptive improvement, H6 autonomous transfer, or H7's controlled specialization benefit.
