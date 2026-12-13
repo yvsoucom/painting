@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 import unittest
 from painting.layer3.score_analysis import analyze_score_v0_2
 
