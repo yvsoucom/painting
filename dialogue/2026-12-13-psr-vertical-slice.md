@@ -96,3 +96,12 @@ Test status at time of this entry: the new hosted workflow run has not yet compl
 After the initial 41-test run, hardened candidate validation to check the complete primitive contract, exact constraints, source-gap provenance, and proposed status rather than merely checking the primitive name. Added tests that tampered primitive definitions and untraceable gap reports are rejected. Hosted GitHub Actions run 108 passed **43 tests** on Python 3.11 (commit `7e6851ca64e266bf11a4b4bc28bd80de1358147a`): https://github.com/yvsoucom/painting/actions/runs/49103390301.
 
 The validated state is still `validated_candidate_not_registered`. The active PSR 0.1 validator, schema, and renderers were not changed by this extension proposal. This closes a small, bounded proposal-validation experiment; it does not close the broader H1 hypothesis or establish autonomous invention.
+
+
+## 2026-12-13 — Isolated PSR 0.2 validator and brush-stroke SVG interpreter
+
+Continued from the validated candidate and implemented a provisional PSR 0.2 profile in a separate module, leaving PSR 0.1 validation unchanged. Layer 2 now validates `brush_stroke` operations with ordered normalized points, one pressure value per point, finite/range checks, non-duplicate consecutive points, positive base width, and null fill. Existing PSR 0.1 primitives are accepted within a PSR 0.2 score using the existing stable validator's structural rules.
+
+Added a Layer 3 SVG interpreter that converts pressure samples to a variable-width polygon outline. It advertises PSR 0.2 as a separate capability and returns per-operation traces. This is a geometric approximation; it does not model brush bristles, ink, water, paper absorption, or historical calligraphy/painting styles.
+
+Added `schema/psr-0.2.schema.json` and `tests/test_psr_v0_2.py`. The first hosted run exposed a test assertion that assumed the primitive definition lived directly under a schema `properties` key; the actual schema uses `allOf`. The assertion was corrected. The current run is pending; its final test count and result will be recorded after CI completes.
