@@ -27,6 +27,15 @@ class Layer1BaselineTests(unittest.TestCase):
         self.assertEqual(first.score, second.score)
         self.assertEqual(first.interpretation.output, second.interpretation.output)
 
+    def test_agent_selects_scene_graph_interpreter_when_requested(self):
+        task = dict(self.task)
+        task["output_format"] = "scene_graph_json"
+        result = self.agent.run(task)
+        graph = json.loads(result.interpretation.output)
+        self.assertEqual(result.interpretation.capability_id, "painting.scene_graph.reference")
+        self.assertEqual(graph["scene_graph_version"], "0.1")
+        self.assertEqual(len(graph["objects"]), len(result.score["operations"]))
+
     def test_unsupported_element_produces_notation_gap_proposal(self):
         task = dict(self.task)
         task["elements"] = list(self.task["elements"]) + ["bird"]
