@@ -1,0 +1,21 @@
+{
+  "annotation_version": "0.1",
+  "reference_id": "met-1986-267-24",
+  "source": {
+    "institution": "The Metropolitan Museum of Art",
+    "object_number": "1986.267.24",
+    "object_page": "https://www.metmuseum.org/art/collection/search/49451",
+    "image_uri": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/49451/2204954/main-image",
+    "rights": "Public Domain (as identified on the source object page)"
+  },
+  "review_status": "metadata_only",
+  "evaluation_split": "unassigned",
+  "curatorial_interpretations": [
+    {
+      "source": "The Metropolitan Museum of Art",
+      "text": "The Met describes powerful, rich brushstrokes, well-defined forms, opaque voids, and influence from seal-carving aesthetics."
+    }
+  ],
+  "human_annotations": [],
+  "model_inferences": []
+}
