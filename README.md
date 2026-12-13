@@ -13,6 +13,8 @@ The initial domain is a bounded traditional Chinese landscape-painting task. Pai
 ## Project documents
 
 - [Project plan](PROJECT_PLAN.md)
+- [Human painting knowledge capture guide](experiments/painting-knowledge-capture-guide-v0.1.md)
+- [Machine-readable painting knowledge template](knowledge/painting-knowledge-v0.1.json)
 - [Reference acquisition and annotation contract](experiments/reference-acquisition-and-annotation-schema-v0.1.md)
 - [Reference collection manifest v0.1](knowledge/reference-set-v0.1.json)
 - [Expanded Met candidate manifest v0.2](knowledge/reference-candidates-met-v0.2.json)
