@@ -113,7 +113,7 @@ def analyze_submissions(records: list[dict[str, Any]], expected_image_ids: set[s
         "dimensions": sorted(DIMENSIONS),
         "missingness_by_reviewer": missingness,
         "pairwise_agreement": comparisons,
-        "interpretation_warning": "Pilot descriptive statistics only. Four images are too few for stable reliability claims. Weighted kappa is undefined when expected disagreement is zero; null is reported in that case. Do not treat agreement as validity or artistic quality.",
+        "interpretation_warning": "Pilot descriptive statistics only. Interpret reliability estimates cautiously for small or convenience samples; report the image count and sampling limits. Weighted kappa is undefined when expected disagreement is zero; null is reported in that case. Do not treat agreement as validity or artistic quality.",
     }
 
 def main() -> int:
