@@ -49,6 +49,8 @@ Preserve UNH terminology; distinguish source claims from implementation decision
 Specify a minimal PSR schema; implement parser/validator and deterministic Layer 3 renderer; author one reference score; verify serialization, validation failures, score-to-render correspondence, and deterministic output. This is a baseline, not autonomous notation engineering.
 
 ### Stage 2 — Knowledge and grounding
+
+The active workflow now uses a provenance-aware human painting-knowledge resource. `knowledge/painting-knowledge-v0.1.json` is an intentionally empty capture template, not a populated or validated knowledge base; `experiments/painting-knowledge-capture-guide-v0.1.md` defines entry provenance, uncertainty labels, Layer 1 use, and the human comparison/correction loop. Populate entries only from attributable human knowledge or explicitly labeled task instructions. Track each knowledge entry through notation decisions and experiment runs.
 Build provenance-aware painting knowledge; add visual analysis where available; distinguish sourced observations, inferences, and aesthetic judgments; establish held-out evaluation examples. **Current sub-milestone (verified):** acquired-image integrity checks and descriptive image-space feature extraction are implemented. Hosted GitHub Actions run 282 passed all 86 tests on Python 3.11 and successfully verified and analyzed all four committed reference images. Human annotations and split assignment are not prerequisites for the adopted workflow. The expanded v0.2 candidate manifest and API-checked acquisition workflow are in place; hosted acquisition run 2 succeeded; the artifact and checksums are documented in the v0.2 experiment record.
 
 ### Stage 3 — Notation-system engineering
