@@ -1,0 +1,38 @@
+# Reference Collection and Evaluation Protocol v0.1
+
+**Status:** Starter references curated; annotation and evaluation not yet performed  
+**Date:** 2026-12-13
+
+## Reference collection
+
+The starter set is recorded in `knowledge/reference-set-v0.1.json`. It contains four The Metropolitan Museum of Art object records. Each object page marks the image Public Domain; The Met states that Open Access data and public-domain images are available for unrestricted commercial and noncommercial use without permission or fee.
+
+The manifest records object metadata and direct IIIF image URIs, not binary images. Items remain `metadata_only`, with `image_downloaded=false` and `evaluation_split=unassigned`. This is not yet a benchmark or representative sample.
+
+## Provenance discipline
+
+Keep separate: (1) institutional metadata, (2) curatorial interpretation attributed to the institution, (3) direct visual annotation by named human annotators, and (4) model inference with algorithm/version/confidence. Preserve uncertain or unidentified attributions exactly as the source states them.
+
+## Evaluation split
+
+Do not assign development/validation/test membership yet. Acquire and inspect images first, assess variation, then create a versioned split with at least one held-out work. Do not use held-out annotations for notation design or parameter tuning.
+
+## Human annotation dimensions
+
+Record observable evidence separately for composition/spatial organization; foreground/middle-ground/background cues; visible motifs; contour and brush-mark characteristics; ink tonal range, washes and texture; negative space and mist; overlap, scale cues and balance. Include region coordinates, annotator ID, rubric version, confidence, and rationale. Do not force every work into every category.
+
+## Quality assessment
+
+Assess separate dimensions rather than one opaque score: compositional coherence, spatial legibility, brush-mark appropriateness, tonal/wash control, and task-specific fidelity. Define 1–5 anchors before annotation. Use at least two independent reviewers in the pilot and report disagreement. Pixel metrics alone do not measure Chinese painting quality.
+
+## Current machine-analysis boundary
+
+The Layer 3 structural analyzer reports notation-derived features only: operation/role/primitive counts, per-role coordinate bounds, brush centerline length, pressure statistics, and explicitly uncalibrated geometric area proxies. It does not inspect pixels or infer aesthetics, depth, historical style, or semantic correctness.
+
+## Next acceptance criteria
+
+- Acquire and checksum the four image files without altering rights metadata.
+- Add human-reviewed annotations with provenance and confidence.
+- Establish an explicit held-out split.
+- Implement image-space feature extraction after the annotation protocol is stable.
+- Compare score-derived predictions with human annotations and report errors.
