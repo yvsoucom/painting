@@ -352,3 +352,12 @@ The PSR test workflow completed successfully as run 376: all 97 tests passed on 
 
 
 A final path-resolution hardening change made relative baseline-manifest paths resolve from the supplied repository root rather than the caller's current working directory. Follow-up GitHub Actions run 388 passed all 97 tests, including the end-to-end synthetic reconstruction test, and both baseline image verification and feature analysis steps completed successfully.
+
+
+## 2026-12-14 — Adopt human-knowledge-guided notation development and reconstruction; retire reviewer intake as the primary method
+
+The user clarified the intended experiment: no independent human-review panel and no reviewer JSON submissions. Humans contribute established painting knowledge; the Layer 1 agent uses that knowledge to develop/adapt the notation system and author painting-specific notation instances; Layer 2 stores the formal notation and instances; Layer 3 interprets and simulates the painting; then a knowledgeable human compares the original and simulated images, identifies concrete discrepancies, and supplies corrective knowledge. The agent determines whether each correction calls for a notation-system change, notation-instance change, implementation/capability change, or revised plan, and the experiment preserves the iterations.
+
+This is a human-knowledge-guided development and iterative reconstruction evaluation loop, not a blinded-rating study. Human-provided knowledge and feedback must be attributed and distinguished from agent-generated decisions. Human comparison observations are qualitative evidence tied to image pairs and iterations; do not invent numeric ratings or claim independent expert validation. The ten-image collection remains a small development/reconstruction case set, not a representative or held-out benchmark if used for tuning.
+
+Created `experiments/human-knowledge-guided-reconstruction-v0.1.md` as the active protocol. Updated README and PROJECT_PLAN to make this the primary workflow and remove reviewer intake/ratings as prerequisites. Recast the expanded blinded-package record as historical/legacy tooling. Reviewer ZIP generation, identity key, intake scripts, and agreement analysis are retained for reproducibility but are not part of the active experiment. No reviewer JSON files are expected; `incoming/reviewer-submissions/` may remain absent or empty.
