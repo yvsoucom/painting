@@ -43,6 +43,22 @@ class NotationProposalTests(unittest.TestCase):
         self.assertEqual(report["target_version"], "0.2")
         self.assertEqual(report["status"], "validated_candidate_not_registered")
 
+    def test_candidate_rejects_modified_primitive_contract(self):
+        gap = identify_notation_gaps([BRUSHWORK_GAP])[0]
+        candidate = propose_extension(gap)
+        candidate["validation_example"] = deepcopy(EXAMPLE)
+        candidate["primitive"]["geometry_fields"] = ["points"]
+        with self.assertRaises(NotationEngineeringError):
+            validate_extension_candidate(candidate)
+
+    def test_candidate_requires_traceable_gap_provenance(self):
+        gap = identify_notation_gaps([BRUSHWORK_GAP])[0]
+        candidate = propose_extension(gap)
+        candidate["validation_example"] = deepcopy(EXAMPLE)
+        candidate["source_gap_report"]["status"] = "unclassified"
+        with self.assertRaises(NotationEngineeringError):
+            validate_extension_candidate(candidate)
+
     def test_unknown_gap_cannot_be_proposed(self):
         gap = identify_notation_gaps(["unknown"])[0]
         with self.assertRaises(NotationEngineeringError):
