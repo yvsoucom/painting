@@ -3,3 +3,4 @@ private/reviewer_submissions/
 private/blinded-review-key-v0.1.json
 # Generated reviewer packages.
 dist/blinded-review-pack-v0.1.zip
+private/coordinator-review-v0.2/
