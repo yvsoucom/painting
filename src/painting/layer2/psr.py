@@ -1,8 +1,4 @@
-"""PSR 0.1 validation and deterministic SVG interpretation.
-
-This is a deliberately limited reference interpreter, not a complete
-traditional Chinese painting simulator.
-"""
+"""Layer 2: PSR 0.1 score loading and structural validation."""
 from __future__ import annotations
 
 import json
