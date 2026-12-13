@@ -55,6 +55,13 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "output_format": {
+      "enum": [
+        "svg",
+        "scene_graph_json"
+      ],
+      "default": "svg"
     }
   }
 }
