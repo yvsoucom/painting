@@ -29,6 +29,8 @@ Assess separate dimensions rather than one opaque score: compositional coherence
 
 The Layer 3 structural analyzer reports notation-derived features only: operation/role/primitive counts, per-role coordinate bounds, brush centerline length, pressure statistics, and explicitly uncalibrated geometric area proxies. It does not inspect pixels or infer aesthetics, depth, historical style, or semantic correctness.
 
+The executable acquisition and annotation contract is documented in experiments/reference-acquisition-and-annotation-schema-v0.1.md. The curated source manifest is immutable input to the downloader; a separate acquired manifest stores local paths and SHA-256 checksums. The annotation schema and runtime validator keep curatorial interpretations, human observations, and model inferences separate. No real image downloads or annotations have yet been completed.
+
 ## Next acceptance criteria
 
 - Acquire and checksum the four image files without altering rights metadata.
