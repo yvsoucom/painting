@@ -13,6 +13,10 @@ The initial domain is a bounded traditional Chinese landscape-painting task. Pai
 ## Project documents
 
 - [Project plan](PROJECT_PLAN.md)
+- [Reference acquisition and annotation contract](experiments/reference-acquisition-and-annotation-schema-v0.1.md)
+- [Reference collection manifest](knowledge/reference-set-v0.1.json)
+- [Annotation schema](schema/annotation-0.1.schema.json)
+- [Reference acquisition script](scripts/acquire_met_references.py)
 - [Dialogue record](dialogue/2026-12-13-unh-source-and-project-foundation.md)
 - [Append-only action log](logs/actions.jsonl)
 
@@ -24,4 +28,4 @@ A generated image is not, by itself, evidence of correct notation interpretation
 
 The main branch is the stable baseline. Active research is on research/unh-three-layer-foundation.
 
-The research branch contains the PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, and a provisional PSR 0.2 brush-stroke profile. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate. A provenance-first starter set of four Met public-domain landscape records and an annotation protocol have been added. Layer 3 now extracts notation-derived structural features (role/primitive counts, coordinate bounds, brush pressure/length statistics, and clearly labelled geometric proxies); these are not pixel-level or aesthetic evaluations. Hosted Hosted GitHub Actions run 189 passed all 61 tests on Python 3.11, including the new structural analyzer and analysis CLI tests. The renderer remains a geometric approximation, not physical brush simulation. The project is not yet an autonomous painting agent, and no AGI claim is made. See the project plan and experiment records for scope and limitations.
+The research branch contains the PSR 0.1 baseline, capability registry, multi-resource coordination, bounded notation engineering, and a provisional PSR 0.2 brush-stroke profile. A 15-operation mixed-primitive landscape score is validated and rendered by the dedicated `painting-psr-v0-2` command; the existing `painting-psr` PSR 0.1 command remains separate. A provenance-first starter set of four Met public-domain landscape records, a strict provenance-separated annotation contract, and a checksum-recording acquisition script have been added. Actual image acquisition and human annotation remain pending. Layer 3 now extracts notation-derived structural features (role/primitive counts, coordinate bounds, brush pressure/length statistics, and clearly labelled geometric proxies); these are not pixel-level or aesthetic evaluations. Hosted GitHub Actions run 191 passed all 61 tests on Python 3.11, including the new structural analyzer and analysis CLI tests. The renderer remains a geometric approximation, not physical brush simulation. The project is not yet an autonomous painting agent, and no AGI claim is made. See the project plan and experiment records for scope and limitations.
