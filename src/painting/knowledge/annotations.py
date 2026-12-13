@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Validation helpers for provenance-separated painting annotations."""
 from __future__ import annotations
 
