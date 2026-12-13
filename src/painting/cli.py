@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Command-line interface for the PSR 0.1 reference interpreter."""
 from __future__ import annotations
 
