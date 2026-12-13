@@ -1,6 +1,6 @@
 # Expanded Met Landscape Candidate Set v0.2
 
-**Status:** Six catalog records curated; image acquisition and API Open Access verification pending hosted workflow  
+**Status:** Six catalog records curated, acquired, checksum-verified, decoded, and feature-analyzed in hosted workflow run 2; downloadable artifact retained for 30 days  
 **Date:** 2026-12-14
 
 ## Purpose
@@ -24,7 +24,7 @@ The catalog page, artist, date/period, medium, dimensions, and object number are
 
 ## Dynamic image resolution and rights check
 
-The candidate manifest stores each Met object ID rather than guessing an IIIF image identifier. During acquisition, `scripts/acquire_met_references.py`:
+The candidate manifest stores each Met object ID rather than guessing an IIIF image identifier. The Met API returns primary-image URLs on `images.metmuseum.org` (not the IIIF API host); the acquisition adapter validates that CDN host and the `/CRDImages/` path separately from the IIIF endpoint. During acquisition, `scripts/acquire_met_references.py`:
 1. requests the official Met object API record;
 2. requires the returned object ID to match;
 3. requires `isPublicDomain=true`;
