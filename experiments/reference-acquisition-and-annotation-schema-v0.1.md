@@ -16,7 +16,7 @@ python scripts/acquire_met_references.py \
 
 The script accepts only HTTPS Met IIIF main-image URLs on collectionapi.metmuseum.org, restricts IDs to safe filename characters, limits each response to 50 MiB, checks the declared JPEG/PNG/WEBP media type against the file signature, writes image files atomically, and records the local path, byte count, media type, and SHA-256 digest in a separate acquired manifest. It does not change rights statements, annotation status, or evaluation split. Review the generated manifest and verify the image files before using them. The downloader does not constitute a legal review or visual annotation.
 
-The current execution environment could not retrieve the binary image endpoints. Consequently no image files or real image checksums are claimed in this commit. The script's download path is tested with a deterministic mocked image response; a real acquisition run remains outstanding.
+The initial local execution environment could not retrieve the binary image endpoints. The dedicated GitHub Actions acquisition workflow then downloaded all four JPEGs, generated the acquired manifest, and committed the images and manifest to the research branch. The images were visually sanity-checked and each committed file's byte count and SHA-256 were independently verified against the acquired manifest. The CI test suite now checks the committed bytes against all four recorded hashes. No human visual annotations or evaluation split assignments have been created.
 
 ## Annotation record
 
