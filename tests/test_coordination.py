@@ -25,7 +25,7 @@ class NarrowInterpreter:
             "version": "0.1.0",
             "input_notation": "PSR",
             "input_versions": ["0.1"],
-            "output_media_type": "application/x-test-failure",
+            "output_media_type": "image/svg+xml",
             "deterministic": True,
             "supported_primitives": ["polyline", "polygon", "ellipse", "rect"],
             "limitations": [],
@@ -33,6 +33,13 @@ class NarrowInterpreter:
 
     def interpret(self, score):
         raise RuntimeError("simulated implementation fault")
+
+
+class FaultyInterpreter(NarrowInterpreter):
+    def describe_capability(self):
+        contract = super().describe_capability()
+        contract["output_media_type"] = "application/x-test-failure"
+        return contract
 
 
 class CapabilityRegistryTests(unittest.TestCase):
@@ -54,6 +61,14 @@ class CapabilityRegistryTests(unittest.TestCase):
             registry.select(
                 notation="PSR", notation_version="0.1",
                 output_media_type="image/png", required_primitives={"polygon"},
+            )
+
+    def test_notation_version_mismatch_is_reported(self):
+        registry = CapabilityRegistry([SvgInterpreter()])
+        with self.assertRaises(CapabilityNotFoundError):
+            registry.select(
+                notation="PSR", notation_version="9.9",
+                output_media_type="image/svg+xml", required_primitives={"polygon"},
             )
 
     def test_incompatible_primitive_set_is_reported(self):
@@ -84,7 +99,7 @@ class MultiResourceCoordinatorTests(unittest.TestCase):
         self.assertEqual(json.loads(result["results"][1]["output"])["title"], self.score["title"])
 
     def test_partial_failure_preserves_successful_output_and_error(self):
-        registry = CapabilityRegistry([SvgInterpreter(), NarrowInterpreter()])
+        registry = CapabilityRegistry([SvgInterpreter(), FaultyInterpreter()])
         result = MultiResourceCoordinator(registry).execute(self.score, [
             {"name": "visual", "output_media_type": "image/svg+xml"},
             {"name": "broken", "output_media_type": "application/x-test-failure"},
