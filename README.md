@@ -24,4 +24,4 @@ A generated image is not, by itself, evidence of correct notation interpretation
 
 The main branch is the stable baseline. Active research is on research/unh-three-layer-foundation.
 
-No implementation milestone or experiment is claimed complete yet. See the project plan for staged acceptance criteria.
+The first PSR 0.1 vertical slice is now present on the research branch: a provisional JSON Schema, an example landscape score, a dependency-free validator, a deterministic SVG interpreter, a CLI, and unit tests. A local run of the fetched source snapshot passed 9 tests. The project is not yet an autonomous painting agent, and no AGI claim is made. See the project plan and experiment record for exact scope and limitations.
