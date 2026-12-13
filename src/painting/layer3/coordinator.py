@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Multi-resource Layer 3 execution with per-resource provenance and failure isolation."""
 from __future__ import annotations
 
