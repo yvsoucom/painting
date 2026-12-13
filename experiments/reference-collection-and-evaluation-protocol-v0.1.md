@@ -23,7 +23,7 @@ Record observable evidence separately for composition/spatial organization; fore
 
 ## Quality assessment
 
-Assess separate dimensions rather than one opaque score: compositional coherence, spatial legibility, brush-mark appropriateness, tonal/wash control, and task-specific fidelity. Define 1–5 anchors before annotation. Use at least two independent reviewers in the pilot and report disagreement. Pixel metrics alone do not measure Chinese painting quality.
+Use the proposed five-dimension ordinal instrument in experiments/human-annotation-rubric-v0.1.md and knowledge/annotation-rubric-v0.1.json: composition coherence, spatial legibility, brush-mark articulation, tonal/wash organization, and negative-space integration. Each dimension has explicit 1–5 anchors. Use at least two independent reviewers in the pilot, retain independent ratings, and report disagreement and missingness. Do not force a rating when a dimension is not assessable. The rubric is not yet expert-validated, and no ratings have been assigned. Pixel metrics alone do not measure Chinese painting quality.
 
 ## Current machine-analysis boundary
 
