@@ -72,6 +72,23 @@ def validate_annotation_record(record: dict[str, Any]) -> dict[str, Any]:
         _confidence(item.get("confidence"), f"{prefix}.confidence")
         _require(isinstance(item.get("observations"), list), f"{prefix}.observations must be an array")
         _require(isinstance(item.get("regions"), list), f"{prefix}.regions must be an array")
+        ratings = item.get("ratings", [])
+        _require(isinstance(ratings, list), f"{prefix}.ratings must be an array")
+        allowed_dimensions = {
+            "composition_coherence", "spatial_legibility", "brush_mark_articulation",
+            "tonal_wash_organization", "negative_space_integration",
+        }
+        seen_dimensions = set()
+        for j, rating in enumerate(ratings):
+            _require(isinstance(rating, dict), f"{prefix}.ratings[{j}] must be an object")
+            dimension = rating.get("dimension")
+            _require(dimension in allowed_dimensions, f"{prefix}.ratings[{j}].dimension is not in rubric v0.1")
+            _require(dimension not in seen_dimensions, f"{prefix}.ratings contains duplicate dimension {dimension}")
+            seen_dimensions.add(dimension)
+            score = rating.get("score")
+            _require(isinstance(score, int) and not isinstance(score, bool) and 1 <= score <= 5,
+                     f"{prefix}.ratings[{j}].score must be an integer in [1, 5]")
+            _nonempty(rating.get("rationale"), f"{prefix}.ratings[{j}].rationale")
         for j, observation in enumerate(item["observations"]):
             _require(isinstance(observation, dict), f"{prefix}.observations[{j}] must be an object")
             _nonempty(observation.get("dimension"), f"{prefix}.observations[{j}].dimension")
