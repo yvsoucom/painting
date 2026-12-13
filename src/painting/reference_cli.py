@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Console entry points for acquired reference image quality-control tools."""
 from __future__ import annotations
 
