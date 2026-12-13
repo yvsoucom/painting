@@ -51,7 +51,7 @@ class PSR02ValidationTests(unittest.TestCase):
     def test_psr_02_schema_is_valid_json_and_declares_brush_stroke(self):
         schema = json.loads((ROOT / "schema" / "psr-0.2.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(schema["properties"]["psr_version"]["const"], "0.2")
-        self.assertEqual(schema["$defs"]["brushStroke"]["properties"]["primitive"]["const"], "brush_stroke")
+        self.assertEqual(schema["$defs"]["brushStroke"]["allOf"][1]["properties"]["primitive"]["const"], "brush_stroke")
 
 
 class BrushStrokeSvgTests(unittest.TestCase):
