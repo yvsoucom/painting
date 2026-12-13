@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from painting.cli_v0_2 import main
+from painting.cli_v0_2 import main\nfrom painting.layer3.svg_v0_2 import BrushStrokeSvgInterpreter
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORE = ROOT / "examples" / "first-misty-landscape-v0.2.psr.json"
@@ -22,6 +22,19 @@ class PSR02CLITests(unittest.TestCase):
             self.assertIn('data-id="central-ridge-ink"', svg)
             self.assertIn('data-id="shore-tree-trunk"', svg)
             self.assertEqual(svg.count("<polygon"), 14)
+
+    def test_landscape_render_is_deterministic_and_trace_is_complete(self):
+        score = json.loads(SCORE.read_text(encoding="utf-8"))
+        interpreter = BrushStrokeSvgInterpreter()
+        first = interpreter.interpret(score)
+        second = interpreter.interpret(score)
+        self.assertEqual(first.output, second.output)
+        self.assertEqual(len(first.trace), len(score["operations"]))
+        self.assertEqual(
+            [item["operation_id"] for item in first.trace],
+            [item["id"] for item in score["operations"]],
+        )
+        self.assertTrue(all(item["status"] == "rendered" for item in first.trace))
 
     def test_cli_rejects_psr_01_score(self):
         with tempfile.TemporaryDirectory() as directory:
