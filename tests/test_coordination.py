@@ -27,7 +27,7 @@ class NarrowInterpreter:
             "input_versions": ["0.1"],
             "output_media_type": "image/svg+xml",
             "deterministic": True,
-            "supported_primitives": ["polyline", "polygon", "ellipse", "rect"],
+            "supported_primitives": ["ellipse"],
             "limitations": [],
         }
 
