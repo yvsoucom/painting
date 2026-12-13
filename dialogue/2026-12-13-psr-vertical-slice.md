@@ -112,3 +112,12 @@ Added `schema/psr-0.2.schema.json` and `tests/test_psr_v0_2.py`. The first hoste
 The corrected PSR 0.2 validator, schema, and brush-stroke interpreter passed hosted GitHub Actions run 125: **51 tests passed** on Python 3.11. Run: https://github.com/yvsoucom/painting/actions/runs/49103741247. The first failing attempt was caused by a test assertion that did not follow the schema's `allOf` nesting; the assertion was corrected and the full suite then passed.
 
 The new renderer constructs a variable-width polygon from the pressure samples. It does not yet simulate physical brush dynamics, bristles, ink spread, paper texture, or historical style. PSR 0.2 is a provisional isolated profile, not yet registered as a stable notation release. Existing PSR 0.1 validation remains strict and unchanged.
+
+
+## 2026-12-13 — Mixed-primitive PSR 0.2 misty-landscape score and CLI
+
+Continued autonomous development on `research/unh-three-layer-foundation`. Reviewed the current package entry points and confirmed that `painting-psr` is explicitly tied to PSR 0.1. To preserve compatibility, added a separate `painting-psr-v0-2` command backed by `painting.layer2.cli_v0_2`; it validates scores with the Layer 2 PSR 0.2 validator and renders through the Layer 3 brush-stroke interpreter. Registered the new command in `pyproject.toml` without changing the existing PSR 0.1 command.
+
+Added `examples/first-misty-landscape-v0.2.psr.json`, a 15-operation score combining legacy geometric regions with pressure-sampled strokes for mountain contours, mist, water marks, tree trunk/branches, and foreground contour. Added CLI tests for validation, SVG output, and rejection of PSR 0.1 input by the version-specific command. Added the reproduction and limitations report at `experiments/psr-0.2-misty-landscape-vertical-slice.md`.
+
+The score is manually authored and the SVG interpreter remains a geometric pressure-width approximation. It does not simulate brush bristles, ink/water/paper interactions, traditional painting styles, or semantic composition. No reference-image comparison or human visual-quality evaluation has been performed. These files establish a reproducible mixed-notation software slice only; they do not establish painting quality, autonomous Layer 1 behavior, or AGI. Hosted CI is pending for this commit series.
