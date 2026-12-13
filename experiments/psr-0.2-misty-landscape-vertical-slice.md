@@ -24,6 +24,14 @@ painting-psr-v0-2 render examples/first-misty-landscape-v0.2.psr.json --output b
 
 The renderer is deterministic and emits a per-operation trace through its Python API. The SVG contains polygons for pressure-sampled strokes and retains IDs/roles for inspection.
 
+## Pressure-width behavior check
+
+The reference interpreter computes each sample radius as:
+
+`radius = base_stroke_width × pressure / 2`
+
+A unit test uses a horizontal two-point stroke on a 100 × 100 canvas with base width 20 and pressure samples 0.25 and 0.75. The resulting local full widths are 5 and 15 pixels respectively. This verifies the implemented linear mapping, not a physical brush-pressure law.
+
 ## What this demonstrates
 
 - A single PSR 0.2 score can mix legacy geometric operations and the new pressure-sampled brush operation.
