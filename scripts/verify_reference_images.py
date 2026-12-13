@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Verify acquired reference image bytes and decoded image metadata."""
 from __future__ import annotations
 import argparse
