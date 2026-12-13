@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/painting/blob/main/schema/annotation-0.1.schema.json",
+  "title": "Painting Reference Annotation 0.1",
+  "description": "Provenance-separated human visual annotations and model observations for a catalogued painting reference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["annotation_version", "reference_id", "source", "review_status", "evaluation_split", "curatorial_interpretations", "human_annotations", "model_inferences"],
+  "properties": {
+    "annotation_version": {"const": "0.1"},
+    "reference_id": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["institution", "object_page", "image_uri", "rights"],
+      "properties": {
+        "institution": {"type": "string", "minLength": 1},
+        "object_page": {"type": "string", "format": "uri"},
+        "image_uri": {"type": "string", "format": "uri"},
+        "rights": {"type": "string", "minLength": 1},
+        "object_number": {"type": "string"}
+      }
+    },
+    "review_status": {"enum": ["metadata_only", "annotation_in_progress", "annotated", "reviewed"]},
+    "evaluation_split": {"enum": ["unassigned", "development", "validation", "test"]},
+    "curatorial_interpretations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["source", "text"],
+        "properties": {"source": {"type": "string", "minLength": 1}, "text": {"type": "string", "minLength": 1}}
+      }
+    },
+    "human_annotations": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["annotation_id", "annotator_id", "rubric_version", "created_at", "confidence", "rationale", "observations", "regions"],
+        "properties": {
+          "annotation_id": {"type": "string", "minLength": 1},
+          "annotator_id": {"type": "string", "minLength": 1},
+          "rubric_version": {"type": "string", "minLength": 1},
+          "created_at": {"type": "string", "format": "date-time"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "rationale": {"type": "string"},
+          "observations": {"type": "array", "items": {"type": "object", "required": ["dimension", "description"], "properties": {"dimension": {"type": "string", "minLength": 1}, "description": {"type": "string", "minLength": 1}}, "additionalProperties": false}},
+          "regions": {"type": "array", "items": {"type": "object", "required": ["region_id", "bbox_normalized", "description"], "properties": {"region_id": {"type": "string", "minLength": 1}, "bbox_normalized": {"type": "array", "prefixItems": [{"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "minimum": 0, "maximum": 1}, {"type": "number", "exclusiveMinimum": 0, "maximum": 1}, {"type": "number", "exclusiveMinimum": 0, "maximum": 1}], "minItems": 4, "maxItems": 4}, "description": {"type": "string", "minLength": 1}}, "additionalProperties": false}}
+        }
+      }
+    },
+    "model_inferences": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["inference_id", "model_name", "model_version", "method", "created_at", "confidence", "observations"],
+        "properties": {
+          "inference_id": {"type": "string", "minLength": 1},
+          "model_name": {"type": "string", "minLength": 1},
+          "model_version": {"type": "string", "minLength": 1},
+          "method": {"type": "string", "minLength": 1},
+          "created_at": {"type": "string", "format": "date-time"},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "observations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}
