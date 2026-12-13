@@ -39,6 +39,8 @@ A notation system is distinct from a notation instance: the system defines reusa
 
 ## 4. Development stages
 
+**Current progress (2026-12-13):** Stage 0 documentation and repository records are established. A first Stage 1 PSR 0.1 vertical slice has been implemented on the research branch: JSON Schema, example score, Python validator, deterministic SVG interpreter, CLI, unit tests, and a GitHub Actions test workflow. A local run of the fetched source snapshot passed 9 tests. The hosted workflow has not yet been observed running; therefore CI status remains unverified. The renderer is geometric and intentionally does not simulate traditional brushwork.
+
 ### Stage 0 — Research foundation
 Preserve UNH terminology; distinguish source claims from implementation decisions; establish repository architecture, dialogue/action records, decision records, and reproducible experiment conventions.
 
