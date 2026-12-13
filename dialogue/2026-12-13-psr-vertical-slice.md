@@ -315,3 +315,14 @@ Artifact ZIP SHA-256: `7cd34c7e46ad19b11e6000a20f4ffdc3bd4e3831e8d53c1ee3403e9c0
 Artifact expires 2027-01-12. The workflow artifact contains the six images, acquired manifest, and feature report; the images and acquired manifest were not committed as permanent repository assets.
 
 The standard hosted test suite also passed 89 tests on Python 3.11 in run 298. The six records remain `metadata_only` and `evaluation_split=unassigned`; no human ratings, labels, benchmark split, or quality claims were generated.
+
+
+## 2026-12-14 — Expanded ten-image blinded human-review workflow
+
+Following the user's instruction to continue and save the work, extended the review-preparation pipeline without fabricating human annotations.
+
+Added a dedicated GitHub Actions workflow that reacquires the six v0.2 Met candidates through the existing API-checked public-domain acquisition script, verifies their image integrity, combines their acquired manifest with the original four-image v0.1 acquired manifest in a temporary ordered review pool, and invokes the existing checksum-verifying blinded-package builder. The workflow asserts exactly ten unique images and ten review-template rows, assigns aliases painting-001 through painting-010, and uploads only the reviewer ZIP. The catalog identity key remains in a separate ephemeral runner path and is not uploaded.
+
+Generalized reviewer intake CLI documentation to use an explicit manifest matching the exact package image order and count. Added a ten-image synthetic intake test and generalized the agreement-analysis warning so it no longer assumes every future review set contains four images.
+
+The v0.2 package is a catalog-blinded convenience-sample pilot, not guaranteed anonymity and not a representative benchmark. The original four-image and six-candidate manifests remain separate; no source manifest was rewritten, no evaluation split was assigned, and no human rating was created. The coordinator must preserve the exact ten-item merged manifest privately with the identity key for later submission intake. Hosted workflow execution is the next verification step.
