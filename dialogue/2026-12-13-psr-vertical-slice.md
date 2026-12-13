@@ -242,3 +242,16 @@ The next stage converts the annotation rubric into an operational independent-re
 - The simultaneous hosted test run passed all 72 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49110974334.
 
 No reviewer has yet submitted ratings. The four images remain unannotated and unassigned to evaluation splits. The next work is to add a submission-validation and inter-rater analysis path, then request independent domain review. Do not infer artistic quality or AGI from package generation.
+
+
+## 2026-12-13 — Reviewer submission validation and agreement analysis
+
+The workflow now includes the post-review analysis path, while keeping synthetic test fixtures separate from real research observations.
+
+- Added scripts/analyze_reviewer_submissions.py. It validates reviewer pseudonyms, rubric version, timezone-aware timestamp, independent-review confirmation, exact image coverage, unique image IDs, valid 1–5 ratings with rationales, and explicit missingness for every unrated dimension.
+- Added pairwise, dimension-specific raw agreement and quadratic weighted Cohen's kappa using pairwise complete ratings. Missing values are not imputed; kappa is null when expected disagreement is zero or no pairs are available.
+- Added tests/test_reviewer_submission_analysis.py with synthetic fixtures for valid reviews, missingness, incomplete/invalid submissions, duplicate reviewers, unknown images, and the constant-rating kappa edge case. These fixtures test software only and are not empirical painting assessments.
+- Added experiments/reviewer-submission-analysis-v0.1.md and updated README/PROJECT_PLAN.
+- Hosted GitHub Actions run 254 passed all 77 tests on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49111203207.
+
+No independent human submissions have been received. Therefore no empirical agreement coefficient, quality score, or evaluation split exists. The four-image sample is too small for stable reliability claims even after pilot ratings. Preserve original submissions and any later adjudication separately.
