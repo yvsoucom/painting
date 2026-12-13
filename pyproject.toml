@@ -8,10 +8,11 @@ version = "0.1.0"
 description = "Experimental three-layer painting notation research prototype"
 requires-python = ">=3.10"
 
+license = { text = "MIT" }
+
 [project.scripts]
 painting-psr = "painting.cli:main"
 painting-agent = "painting.layer1.cli:main"
-license = { text = "MIT" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
