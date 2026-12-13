@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Extract descriptive pixel statistics from acquired reference images."""
 from __future__ import annotations
 import argparse
