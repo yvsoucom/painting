@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Deterministic structural feature analysis for PSR 0.2 scores.
 
 These are notation-derived measurements and proxies, not aesthetic judgments
