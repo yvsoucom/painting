@@ -1,0 +1,36 @@
+# Layer 3 Registry and Multi-Resource Coordination
+
+**Date:** 2026-12-13  
+**Status:** Implemented on the research branch; test execution and hosted CI are pending verification.
+
+## Research question
+
+Can Layer 1 plan one notation instance and coordinate multiple independently declared Layer 3 capabilities, retaining a separate result, trace, and provenance record for each resource?
+
+## Implementation
+
+- `CapabilityRegistry` registers interpreters through their declared capability contracts and rejects malformed or duplicate identifiers.
+- Selection matches notation name/version and output media type, then checks that the capability supports every primitive present in the PSR score.
+- `MultiResourceCoordinator` validates one PSR score, executes each requested output independently, and aggregates per-resource output, trace, capability version, and error.
+- Aggregate status is `completed`, `partial`, or `failed`; a failed resource does not erase successful sibling outputs.
+- Layer 1's `run_multi_output` authors one PSR instance and routes it to both SVG and scene-graph implementations, without changing the notation instance between executions.
+
+## Test coverage added
+
+The new tests cover registry discovery, duplicate registration, missing output capability, primitive incompatibility, two-resource execution, partial failure, total failure, empty requirements, Layer 1 dual-output execution, single-output execution, and rejection of unknown output formats.
+
+The previous baseline had 21 locally passing tests. The 11 new tests have been committed, but this session has not yet established a local test run or a hosted GitHub Actions result for the combined suite. Therefore, the new suite is **not yet reported as passing**.
+
+## Research interpretation
+
+This advances the engineering interface for H3 (coordination of specialized implementations) from single-resource selection to a two-resource execution path with provenance and failure isolation. It remains a deterministic orchestration baseline. It does not demonstrate autonomous capability discovery, dynamic planning, learned coordination, semantic cross-notation mapping, autonomous notation-system engineering, or the controlled benefit required by H7.
+
+Both current resources still consume the same PSR 0.1 score and are simple deterministic implementations. The scene graph is a structural projection, not an independent visual understanding system.
+
+## Next validation
+
+1. Run the complete test suite and fix any failures.
+2. Verify hosted CI and record the exact run.
+3. Add contract tests for malformed capabilities and PSR-version mismatch.
+4. Add a third genuinely distinct resource (for example, a visual quality evaluator) only after defining its measurable input/output contract.
+5. Compare single-resource and coordinated runs under matched tasks before making claims about coordination benefit.
