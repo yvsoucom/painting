@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Build a blinded, checksum-verified reviewer package from acquired Met images."""
 # Reviewer-facing output is catalog-blinded; it is not guaranteed anonymous.
 from __future__ import annotations
