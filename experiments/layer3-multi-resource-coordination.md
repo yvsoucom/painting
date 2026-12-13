@@ -42,3 +42,8 @@ The first hosted run (run 81, commit b20cf0f) executed 32 tests and failed two: 
 
 
 A second hosted run (run 87, commit 57d0945) confirmed the earlier CLI error and primitive-compatibility fixture were fixed. One partial-failure test still failed because the simulated faulting interpreter did not declare support for the score's primitives, so compatibility validation correctly prevented execution before the injected runtime error. The fault-injection fixture now declares all primitives; the next run will verify actual failure isolation.
+
+
+## Verification result
+
+Hosted GitHub Actions run 91 completed successfully on commit `416f3e0d8131a91fe2bfdca55d0c674c34e94647`. The workflow ran `python -m unittest discover -s tests -v` on Python 3.11 and reported **32 tests, all passing**. The earlier failed runs remain documented as diagnostic history; run 91 is the successful verification result for the corrected code.
