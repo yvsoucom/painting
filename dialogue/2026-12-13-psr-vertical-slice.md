@@ -141,3 +141,6 @@ After correcting the polygon-count test expectation, hosted GitHub Actions run 1
 ### PSR 0.2 quantitative test import correction
 
 The first CI attempt after adding quantitative pressure-width and complete-trace tests failed during test-module import: the patch had inserted a literal backslash-n between imports. Corrected it to a real line break. No product-code failure was reported in that run; the new tests had not yet executed. Fresh hosted verification is pending. Run: https://github.com/yvsoucom/painting/actions/runs/49107014890.
+
+
+A follow-up inspection showed the first automated replacement had not matched the literal escape sequence, so run 164 repeated the same import-time error. Replaced the exact literal backslash-n with a real newline and verified the source line before committing. This is recorded separately rather than silently rewriting the previous correction. Fresh CI is pending. Run 164: https://github.com/yvsoucom/painting/actions/runs/49107064681.
