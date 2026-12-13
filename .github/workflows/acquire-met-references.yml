@@ -1,0 +1,40 @@
+name: Acquire Met reference images
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/unh-three-layer-foundation
+    paths:
+      - .github/workflows/acquire-met-references.yml
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/unh-three-layer-foundation
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download and checksum Met images
+        run: |
+          python scripts/acquire_met_references.py \
+            --manifest knowledge/reference-set-v0.1.json \
+            --download-dir data/reference_images \
+            --output-manifest knowledge/reference-set-v0.1.acquired.json
+      - name: Upload images and acquired manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: met-reference-images-and-checksums
+          path: |
+            data/reference_images/
+            knowledge/reference-set-v0.1.acquired.json
+          if-no-files-found: error
+          retention-days: 30
