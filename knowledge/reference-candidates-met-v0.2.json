@@ -1,0 +1,143 @@
+{
+  "dataset_id": "met-chinese-landscape-reference-candidates-0.2",
+  "version": "0.2",
+  "created": "2026-12-14",
+  "purpose": "Expanded candidate set of Chinese landscape paintings from The Metropolitan Museum of Art Open Access collection. This manifest records catalog metadata and Met object IDs; image URLs are resolved and Open Access status rechecked at acquisition time.",
+  "source_institution": "The Metropolitan Museum of Art",
+  "source_policy": {
+    "collection_page": "https://www.metmuseum.org/art/collection",
+    "open_access_statement": "The Met states that Open Access data and public-domain images are available for unrestricted commercial and noncommercial use without permission or fee.",
+    "rights_scope": "The linked object pages identify the records as Public Domain. Acquisition rechecks the Met API isPublicDomain field; this is not a legal opinion.",
+    "attribution_practice": "Retain The Met object page, object number, artist/title/date/medium metadata, and API-resolved primary image URI in downstream copies and publications.",
+    "api_endpoint": "https://collectionapi.metmuseum.org/public/collection/v1/objects/{met_object_id}"
+  },
+  "items": [
+    {
+      "id": "met-2024-549-44",
+      "met_object_id": 737778,
+      "object_number": "2024.549.44",
+      "title": "Landscape",
+      "artist": "Wu Guxiang",
+      "artist_lifespan": "1848–1903",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 144.5,
+        "width": 38.7
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/737778",
+      "image_downloaded": false,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned"
+    },
+    {
+      "id": "met-2024-549-14",
+      "met_object_id": 737742,
+      "object_number": "2024.549.14",
+      "title": "Landscape",
+      "artist": "Hu Zhang",
+      "artist_lifespan": "1848–1899",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 121,
+        "width": 64
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/737742",
+      "image_downloaded": false,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned"
+    },
+    {
+      "id": "met-2024-549-31",
+      "met_object_id": 737762,
+      "object_number": "2024.549.31",
+      "title": "Landscape",
+      "artist": "Ren Xiong",
+      "artist_lifespan": "1823–1857",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 132,
+        "width": 29.8
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/737762",
+      "image_downloaded": false,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned"
+    },
+    {
+      "id": "met-1986-267-11",
+      "met_object_id": 36151,
+      "object_number": "1986.267.11",
+      "title": "Landscape",
+      "artist": "Tang Yifen",
+      "artist_lifespan": "1778–1853",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 131.4,
+        "width": 32.1
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/36151",
+      "image_downloaded": false,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned"
+    },
+    {
+      "id": "met-1986-267-34",
+      "met_object_id": 36163,
+      "object_number": "1986.267.34",
+      "title": "Landscape",
+      "artist": "Hu Yuan",
+      "artist_lifespan": "1823–1886",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "Not specified on object page",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 148.6,
+        "width": 39.4
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/36163",
+      "image_downloaded": false,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned"
+    },
+    {
+      "id": "met-1986-267-67",
+      "met_object_id": 36180,
+      "object_number": "1986.267.67",
+      "title": "Landscape",
+      "artist": "Xu Xiang",
+      "artist_lifespan": "1850–1899",
+      "period": "Qing dynasty (1644–1911)",
+      "date": "1889",
+      "medium": "Hanging scroll; ink and color on paper",
+      "dimensions_cm": {
+        "height": 119.7,
+        "width": 48.9
+      },
+      "rights": "Public Domain",
+      "source_page": "https://www.metmuseum.org/art/collection/search/36180",
+      "image_downloaded": false,
+      "annotation_status": "metadata_only",
+      "evaluation_split": "unassigned"
+    }
+  ],
+  "research_cautions": [
+    "These six records are candidate additions and have not yet been downloaded or image-integrity verified.",
+    "The linked Met object pages report Public Domain status; the acquisition script independently rechecks isPublicDomain=true from the Met API before downloading each image.",
+    "The candidate set is not representative of the breadth of Chinese landscape painting and must not be treated as a benchmark.",
+    "All records remain metadata_only and evaluation_split=unassigned; no visual labels, human annotations, or aesthetic scores have been created.",
+    "Artist, period, and medium are institutional catalog metadata, not image-derived observations."
+  ]
+}
