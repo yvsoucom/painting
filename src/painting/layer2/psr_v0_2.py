@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+
 """Isolated PSR 0.2 profile validation; PSR 0.1 remains unchanged."""
 from __future__ import annotations
 
