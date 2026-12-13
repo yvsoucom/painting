@@ -326,3 +326,12 @@ Added a dedicated GitHub Actions workflow that reacquires the six v0.2 Met candi
 Generalized reviewer intake CLI documentation to use an explicit manifest matching the exact package image order and count. Added a ten-image synthetic intake test and generalized the agreement-analysis warning so it no longer assumes every future review set contains four images.
 
 The v0.2 package is a catalog-blinded convenience-sample pilot, not guaranteed anonymity and not a representative benchmark. The original four-image and six-candidate manifests remain separate; no source manifest was rewritten, no evaluation split was assigned, and no human rating was created. The coordinator must preserve the exact ten-item merged manifest privately with the identity key for later submission intake. Hosted workflow execution is the next verification step.
+
+
+### Hosted verification and correction
+
+The expanded reviewer-package workflow completed successfully as GitHub Actions run 1. It reacquired and integrity-checked the six v0.2 candidates, combined them with the four v0.1 references in a temporary manifest, built the ten-image package, asserted ten images and ten ordered template entries, and uploaded only the reviewer ZIP. Artifact SHA-256: de4a2b5ffa912d9b0ceaf1a13cdaac92e5a7fee9ab2ca630359bb78cd3628dd6; artifact URL: https://github.com/yvsoucom/painting/actions/runs/49134610177/artifacts/16683809641; 30-day retention.
+
+The first standard CI run (307) found one stale test assertion tied to the exact wording of the old four-image reliability warning. The warning was generalized to variable-size small/convenience samples while retaining the caution; standard CI run 315 then passed all 90 tests on Python 3.11. The expanded review workflow remained successful.
+
+Operational note: the temporary merged manifest and identity key are deliberately not uploaded. Before accepting reviews, the coordinator must reconstruct the exact item order from the original four-item acquired manifest plus the six-item acquired candidate artifact, then regenerate and securely retain the alias key locally. The artifact contains no identity key. No human ratings or evaluation split have been created.
