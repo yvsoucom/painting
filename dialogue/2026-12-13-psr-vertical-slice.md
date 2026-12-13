@@ -116,7 +116,7 @@ The new renderer constructs a variable-width polygon from the pressure samples. 
 
 ## 2026-12-13 — Mixed-primitive PSR 0.2 misty-landscape score and CLI
 
-Continued autonomous development on `research/unh-three-layer-foundation`. Reviewed the current package entry points and confirmed that `painting-psr` is explicitly tied to PSR 0.1. To preserve compatibility, added a separate `painting-psr-v0-2` command backed by `painting.layer2.cli_v0_2`; it validates scores with the Layer 2 PSR 0.2 validator and renders through the Layer 3 brush-stroke interpreter. Registered the new command in `pyproject.toml` without changing the existing PSR 0.1 command.
+Continued autonomous development on `research/unh-three-layer-foundation`. Reviewed the current package entry points and confirmed that `painting-psr` is explicitly tied to PSR 0.1. To preserve compatibility, added a separate `painting-psr-v0-2` command backed by `painting.cli_v0_2` at the package application layer; it validates scores with the Layer 2 PSR 0.2 validator and renders through the Layer 3 brush-stroke interpreter. Registered the new command in `pyproject.toml` without changing the existing PSR 0.1 command.
 
 Added `examples/first-misty-landscape-v0.2.psr.json`, a 15-operation score combining legacy geometric regions with pressure-sampled strokes for mountain contours, mist, water marks, tree trunk/branches, and foreground contour. Added CLI tests for validation, SVG output, and rejection of PSR 0.1 input by the version-specific command. Added the reproduction and limitations report at `experiments/psr-0.2-misty-landscape-vertical-slice.md`.
 
@@ -126,3 +126,8 @@ The score is manually authored and the SVG interpreter remains a geometric press
 ### PSR 0.2 landscape CI test correction
 
 Hosted Actions run 145 executed 54 tests. The new landscape score validated and rendered, and 53 tests passed. The only failure was a test expectation: it counted 13 polygons but the score correctly emits 14 because the water region is also represented as a polygon. Corrected the expected count to 14. This was a test assertion error, not a renderer failure; the corrected full-suite run is pending. Run: https://github.com/yvsoucom/painting/actions/runs/49106568681.
+
+
+### PSR 0.2 CLI layer-boundary correction
+
+A post-implementation architecture review found that the CLI entry module had initially been placed under the Layer 2 package even though it orchestrates Layer 2 validation and Layer 3 interpretation. Moved it to the package application layer as `painting.cli_v0_2`, updated the console-script entry point and tests, and removed the misplaced module. This keeps Layer 2 focused on notation validation and Layer 3 focused on interpretation. The functional behavior is unchanged; hosted CI for the refactor is pending.
