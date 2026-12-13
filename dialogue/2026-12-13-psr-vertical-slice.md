@@ -149,3 +149,22 @@ A follow-up inspection showed the first automated replacement had not matched th
 ### Quantitative pressure and full-score trace verification
 
 Added a numerical pressure-width test: on a 100 × 100 canvas, a 20-pixel base width with pressure samples 0.25 and 0.75 yields local full widths of 5 and 15 pixels under the current linear rule. Added a full-score test confirming deterministic repeated SVG output and a 15-entry trace in the same order as the notation operations, with every entry marked rendered. Hosted GitHub Actions run 168 passed **56 tests** on Python 3.11: https://github.com/yvsoucom/painting/actions/runs/49107143742. The test verifies the implementation's declared linear mapping, not a physical brush law or aesthetic fidelity.
+
+
+## 2026-12-13 — Provenance-first reference set and notation-derived structural analysis
+
+Continued autonomous work on `research/unh-three-layer-foundation`; `main` remains the baseline. Reviewed the PSR 0.2 validator, renderer, CLI, Layer 1 baseline, project plan, and existing tests before choosing the next step.
+
+### Reference collection
+
+Researched public-domain Chinese landscape records in The Metropolitan Museum of Art Open Access collection. Added `knowledge/reference-set-v0.1.json` with four object records and direct IIIF image URIs: Wu Tao, object 1986.267.62; an unidentified Ming-period landscape, object 26.114.2; Wu Xizai, object 1986.267.24; and an unidentified work in the style of Kuncan, object 45.97.7. Each source page marks its image Public Domain. The manifest preserves artist/date/medium/dimensions and distinguishes the Met's curatorial note from future project annotations. Images have not been downloaded into the repository; annotation status remains metadata_only and evaluation_split remains unassigned. This is a starter set, not a representative benchmark.
+
+Added `experiments/reference-collection-and-evaluation-protocol-v0.1.md` defining provenance classes, a future held-out split, annotation dimensions, and separate human quality dimensions. No visual labels or aesthetic ratings have been fabricated.
+
+### Layer 3 structural analyzer
+
+Added `src/painting/layer3/score_analysis.py` with `analyze_score_v0_2`. It validates the PSR 0.2 score and emits operation/role/primitive counts, normalized per-role bounds and sequence positions, brush centerline length, pressure mean/standard deviation, and explicitly uncalibrated geometric ink/filled-area proxies. The ink proxy integrates segment length × base width × mean endpoint pressure × opacity; filled polygon area is summed without overlap correction. These metrics derive from the notation instance, not pixels, and are not aesthetic, depth, historical-style, or semantic judgments.
+
+Added unit tests and a PSR 0.2 CLI `analyze` subcommand, with a reproducible experiment note. The existing PSR 0.1 CLI is not changed. During test construction, the proxy expectations were recalculated directly from the formula (352 px² ink proxy and 375 px² filled-polygon proxy for the test fixture) before verification.
+
+Research interpretation: this creates provenance-aware evaluation infrastructure and a notation-derived feedback signal. It does not yet compare rendered output with historical references, validate visual quality, or make Layer 1 adaptive. Hosted CI is pending.
